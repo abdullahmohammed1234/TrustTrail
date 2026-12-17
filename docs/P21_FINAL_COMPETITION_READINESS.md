@@ -6,7 +6,7 @@
 |---|---|
 | Baseline SHA (P17–P20 sprint) | `68c562821d3870eb6b8dfc13652b311fe77c3fa1` |
 | Branch | `main` |
-| Final SHA | Set after commit (this report updated in-commit) |
+| Final SHA | 6a218cf9140e43982fda57ffc4c70fc924bb0325 |
 | Detection engine | Frozen — no weight/threshold changes |
 | Push / deploy | Not performed |
 
