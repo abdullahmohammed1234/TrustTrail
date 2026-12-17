@@ -7,7 +7,7 @@ export function Header({ apiOnline, apiVersion }: HeaderProps) {
   return (
     <header className="border-b border-line/80 bg-obsidian/70 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-        <div className="flex items-baseline gap-3">
+        <div className="flex min-w-0 items-baseline gap-3">
           <span className="font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
             TrustTrail
           </span>

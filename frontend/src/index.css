@@ -10,7 +10,7 @@
   --color-slate-panel: #1a222d;
   --color-slate-elevated: #222c3a;
   --color-line: #2a3545;
-  --color-mist: #9aa8b8;
+  --color-mist: #b6c2d0;
   --color-ink: #e8eef5;
   --color-emerald: #10b981;
   --color-emerald-dim: #0d9f6e;
@@ -42,6 +42,28 @@
 
   ::selection {
     background: rgba(16, 185, 129, 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 50;
+    border-radius: 999px;
+    background: var(--color-emerald);
+    color: var(--color-obsidian);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
   }
 }
 
@@ -138,5 +160,17 @@
 
   .animate-pulse-soft {
     animation: pulse-soft 1.4s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-pulse-soft {
+      animation: none !important;
+    }
+
+    * {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

@@ -209,6 +209,39 @@ describe("App journeys", () => {
     });
   });
 
+  it("surfaces rate limit errors from the API", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).endsWith("/api/health")) {
+          return { ok: true, status: 200, json: async () => healthOk };
+        }
+        return {
+          ok: false,
+          status: 429,
+          json: async () => ({
+            error: {
+              code: "RATE_LIMITED",
+              message: "Too many investigation requests. Please wait and try again.",
+              details: [],
+            },
+          }),
+        };
+      }),
+    );
+
+    render(<App />);
+    await waitForApiOnline();
+    await user.click(screen.getByRole("button", { name: /campus newsletter/i }));
+    await user.click(submitButton());
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/could not complete/i);
+    });
+    expect(screen.getByText(/Too many investigation requests/i)).toBeInTheDocument();
+  });
+
   it("surfaces API unreachable errors", async () => {
     const user = userEvent.setup();
     vi.stubGlobal(

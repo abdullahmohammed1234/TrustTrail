@@ -5,6 +5,7 @@ import type {
   InvestigationResponse,
 } from "./types";
 import { ApiClientError } from "./types";
+import { isValidInvestigationResponse } from "./validate";
 
 const DEFAULT_BASE = "http://127.0.0.1:5000";
 
@@ -74,8 +75,18 @@ export async function investigate(
     throw await parseError(res);
   }
 
-  const data = (await res.json()) as InvestigationResponse;
-  if (!data || typeof data.riskScore !== "number" || !data.severity) {
+  let data: unknown;
+  try {
+    data = await res.json();
+  } catch {
+    throw new ApiClientError(
+      "INTERNAL_ERROR",
+      "Received a non-JSON response from the investigation service.",
+      res.status,
+    );
+  }
+
+  if (!isValidInvestigationResponse(data)) {
     throw new ApiClientError(
       "INTERNAL_ERROR",
       "Received an unexpected response from the investigation service.",

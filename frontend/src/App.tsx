@@ -67,17 +67,20 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Header apiOnline={apiOnline} apiVersion={apiVersion} />
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-        <section className="mb-8 max-w-3xl animate-fade-up">
+      <main id="main-content" className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10" tabIndex={-1}>
+        <section className="mb-6 max-w-3xl animate-fade-up sm:mb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald">
             Student digital investigation
           </p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
             TrustTrail
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-mist sm:text-lg">
+          <p className="mt-4 text-sm leading-relaxed text-mist sm:text-lg">
             Investigate suspicious messages and URLs with explainable, evidence-backed indicators.
             TrustTrail does not store submissions, does not visit links, and does not claim
             confirmed malice.
@@ -91,36 +94,38 @@ export default function App() {
               apiOnline={apiOnline}
               onSubmit={handleSubmit}
             />
-            {loading ? (
-              <StatusBanner tone="info" title="Running deterministic analysis…">
-                Rules evaluate text and URL structure only. No remote page fetch.
-              </StatusBanner>
-            ) : null}
-            {error ? (
-              <StatusBanner tone="error" title="Investigation could not complete">
-                <p>{error}</p>
-                {errorDetails.length > 0 ? (
-                  <ul className="mt-2 list-disc pl-4">
-                    {errorDetails.map((d) => (
-                      <li key={d}>{d}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </StatusBanner>
-            ) : null}
-            {!loading && !error && !report ? (
-              <StatusBanner tone="info" title="Awaiting investigation">
-                Load an example or paste content, then choose Investigate. Results appear here with
-                evidence and recommendations.
-              </StatusBanner>
-            ) : null}
+            <div aria-live="polite" aria-atomic="true" className="space-y-4">
+              {loading ? (
+                <StatusBanner tone="info" title="Running deterministic analysis…">
+                  Rules evaluate text and URL structure only. No remote page fetch.
+                </StatusBanner>
+              ) : null}
+              {error ? (
+                <StatusBanner tone="error" title="Investigation could not complete">
+                  <p>{error}</p>
+                  {errorDetails.length > 0 ? (
+                    <ul className="mt-2 list-disc pl-4">
+                      {errorDetails.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </StatusBanner>
+              ) : null}
+              {!loading && !error && !report ? (
+                <StatusBanner tone="info" title="Awaiting investigation">
+                  Load an example or paste content, then choose Investigate. Results appear here with
+                  evidence and recommendations.
+                </StatusBanner>
+              ) : null}
+            </div>
           </div>
 
-          <div>
+          <div aria-live="polite">
             {report ? (
               <InvestigationReport report={report} analyzedMessage={analyzedMessage} />
             ) : (
-              <div className="panel flex min-h-64 items-center justify-center p-6 text-center text-sm text-mist">
+              <div className="panel flex min-h-48 items-center justify-center p-6 text-center text-sm text-mist sm:min-h-64">
                 Results will render in this panel after a successful investigation.
               </div>
             )}
@@ -128,7 +133,7 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="border-t border-line/70 py-6 text-center text-xs text-mist">
+      <footer className="border-t border-line/70 px-4 py-6 text-center text-xs text-mist">
         TrustTrail · heuristic investigation for education · no message storage · no URL visitation
       </footer>
     </div>

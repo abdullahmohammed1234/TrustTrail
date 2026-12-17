@@ -47,6 +47,16 @@ export function InvestigationReport({ report, analyzedMessage }: InvestigationRe
         />
       ) : null}
 
+      {report.mode === "message" &&
+      analyzedMessage &&
+      report.findings.length > 0 &&
+      report.highlights.length === 0 ? (
+        <p className="text-sm text-mist" role="status">
+          Findings are listed below. No text-span highlights were returned for this message
+          (for example, URL-only or structural evidence).
+        </p>
+      ) : null}
+
       <section className="panel p-4 sm:p-5" aria-label="Findings">
         <h3 className="font-display text-lg font-bold text-ink">
           Findings ({report.findings.length})

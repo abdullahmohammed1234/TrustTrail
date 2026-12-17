@@ -6,12 +6,14 @@ import pytest
 
 from app import create_app
 from app.config import TestConfig
+from app.rate_limit import limiter
 
 SAMPLES = Path(__file__).resolve().parents[2] / "samples"
 
 
 @pytest.fixture()
 def app():
+    limiter.reset()
     application = create_app(TestConfig)
     application.config["MAX_CONTENT_LENGTH"] = 64 * 1024
     return application

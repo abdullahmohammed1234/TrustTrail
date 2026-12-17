@@ -88,4 +88,41 @@ describe("api client", () => {
       investigate({ mode: "message", message: "hello" }),
     ).rejects.toBeInstanceOf(ApiClientError);
   });
+
+  it("rejects malformed success payloads", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => ({ severity: "high" }),
+      }),
+    );
+
+    await expect(
+      investigate({ mode: "message", message: "hello" }),
+    ).rejects.toMatchObject({ code: "INTERNAL_ERROR" });
+  });
+
+  it("maps rate limit errors", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 429,
+        json: async () => ({
+          error: {
+            code: "RATE_LIMITED",
+            message: "Too many investigation requests. Please wait and try again.",
+            details: [],
+          },
+        }),
+      }),
+    );
+
+    await expect(
+      investigate({ mode: "message", message: "hello" }),
+    ).rejects.toMatchObject({ code: "RATE_LIMITED", status: 429 });
+  });
 });
+

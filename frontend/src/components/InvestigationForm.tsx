@@ -21,6 +21,8 @@ const CHANNELS: Channel[] = ["sms", "email", "chat", "other"];
 export function InvestigationForm({ loading, apiOnline, onSubmit }: InvestigationFormProps) {
   const messageId = useId();
   const urlId = useId();
+  const channelId = useId();
+  const errorId = useId();
   const [mode, setMode] = useState<InvestigationMode>("message");
   const [message, setMessage] = useState("");
   const [url, setUrl] = useState("");
@@ -82,8 +84,13 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
   const disabled = loading || apiOnline === false;
 
   return (
-    <form className="panel p-4 sm:p-6" onSubmit={handleSubmit} noValidate>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <form
+      className="panel p-4 sm:p-6"
+      onSubmit={handleSubmit}
+      noValidate
+      aria-busy={loading}
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <fieldset>
           <legend className="sr-only">Investigation mode</legend>
           <div className="inline-flex rounded-full border border-line bg-obsidian/50 p-1">
@@ -108,9 +115,10 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
           </div>
         </fieldset>
 
-        <label className="flex items-center gap-2 text-sm text-mist">
-          <span>Channel</span>
+        <div className="flex items-center gap-2 text-sm text-mist">
+          <label htmlFor={channelId}>Channel</label>
           <select
+            id={channelId}
             className="rounded-lg border border-line bg-charcoal px-2 py-1.5 text-ink"
             value={channel}
             onChange={(e) => setChannel(e.target.value as Channel | "")}
@@ -123,7 +131,7 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
               </option>
             ))}
           </select>
-        </label>
+        </div>
       </div>
 
       {mode === "message" ? (
@@ -133,16 +141,18 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
           </label>
           <textarea
             id={messageId}
-            className="mt-2 min-h-40 w-full resize-y rounded-xl border border-line bg-obsidian/70 px-3 py-3 text-sm leading-relaxed text-ink outline-none ring-emerald/40 placeholder:text-mist/60 focus:ring-2"
+            className="mt-2 min-h-36 w-full resize-y rounded-xl border border-line bg-obsidian/70 px-3 py-3 text-sm leading-relaxed text-ink placeholder:text-mist/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald sm:min-h-40"
             placeholder="Paste an SMS, email body, or chat message…"
             value={message}
             maxLength={MAX_MESSAGE_CHARS}
             onChange={(e) => setMessage(e.target.value)}
             disabled={loading}
+            aria-invalid={Boolean(localError)}
+            aria-describedby={localError ? errorId : undefined}
           />
-          <div className="mt-1 flex justify-between text-xs text-mist">
+          <div className="mt-1 flex flex-col gap-1 text-xs text-mist sm:flex-row sm:justify-between">
             <span>Not stored. Analyzed in memory only.</span>
-            <span className="font-mono">
+            <span className="font-mono tabular-nums">
               {message.trim().length}/{MAX_MESSAGE_CHARS}
             </span>
           </div>
@@ -155,13 +165,16 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
           <input
             id={urlId}
             type="url"
-            className="mt-2 w-full rounded-xl border border-line bg-obsidian/70 px-3 py-3 font-mono text-sm text-ink outline-none ring-emerald/40 placeholder:text-mist/60 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-line bg-obsidian/70 px-3 py-3 font-mono text-sm text-ink break-all placeholder:text-mist/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
             placeholder="https://…"
             value={url}
             maxLength={MAX_URL_CHARS}
             onChange={(e) => setUrl(e.target.value)}
             disabled={loading}
             autoComplete="off"
+            spellCheck={false}
+            aria-invalid={Boolean(localError)}
+            aria-describedby={localError ? errorId : undefined}
           />
           <p className="mt-1 text-xs text-mist">
             Structural analysis only — TrustTrail never visits submitted URLs.
@@ -170,16 +183,18 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
       )}
 
       <div className="mt-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mist">Examples</p>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mist" id="examples-label">
+          Examples
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="examples-label">
           {EXAMPLE_SCENARIOS.map((ex) => (
             <button
               key={ex.id}
               type="button"
-              className="rounded-full border border-line bg-slate-panel/60 px-3 py-1 text-xs text-mist transition hover:border-emerald/40 hover:text-ink"
+              className="rounded-full border border-line bg-slate-panel/60 px-3 py-1.5 text-xs text-mist transition hover:border-emerald/40 hover:text-ink"
               onClick={() => loadExample(ex.id)}
               disabled={loading}
-              title={ex.description}
+              aria-label={`Load example: ${ex.title}. ${ex.description}`}
             >
               {ex.title}
             </button>
@@ -188,7 +203,7 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
       </div>
 
       {localError ? (
-        <p className="mt-4 text-sm text-red" role="alert">
+        <p id={errorId} className="mt-4 text-sm text-red" role="alert">
           {localError}
         </p>
       ) : null}
@@ -199,7 +214,7 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
         </p>
       ) : null}
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <button
           type="submit"
           disabled={disabled}

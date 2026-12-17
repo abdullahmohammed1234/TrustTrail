@@ -55,4 +55,16 @@ describe("codePoints", () => {
     expect(highlighted).toHaveLength(1);
     expect(highlighted[0]?.text).toBe("password");
   });
+
+  it("skips overlapping highlights rather than double-marking", () => {
+    const text = "abcdefghij";
+    const segments = buildHighlightedSegments(text, [
+      { start: 0, end: 5, findingId: "a", category: "urgency" },
+      { start: 3, end: 8, findingId: "b", category: "credential_harvest" },
+    ]);
+    const highlighted = segments.filter((s) => s.highlight);
+    expect(highlighted).toHaveLength(1);
+    expect(highlighted[0]?.text).toBe("abcde");
+  });
 });
+
