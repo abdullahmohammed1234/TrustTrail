@@ -88,6 +88,11 @@ export function WorkspacePage({
           Paste suspicious content for an evidence-backed heuristic review. TrustTrail does not
           store submissions, visit links, or claim confirmed malice.
         </p>
+        <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm text-mist">
+          <li>Choose message or URL mode and optional channel.</li>
+          <li>Paste content or load a labelled synthetic demo scenario.</li>
+          <li>Investigate — then use Act and Transparency on the report.</li>
+        </ol>
       </section>
 
       <div className="mx-auto max-w-2xl space-y-4">

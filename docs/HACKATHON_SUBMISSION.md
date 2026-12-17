@@ -28,12 +28,15 @@ University and college students, plus peer mentors who help classmates triage su
 
 ## Solution
 
-TrustTrail is a locally runnable web application with a public-style product site and a two-stage investigation experience:
+TrustTrail is a locally runnable web application with a public-style product site and an investigation journey:
+
+**Investigate → Understand → Act → Learn → Verify**
 
 1. **Workspace** (`/investigate`) — paste a message or URL, or load a curated student demo scenario.
-2. **Report** (`/report`) — tabbed overview, evidence, recommendations, learn, and technical details.
+2. **Report** (`/report`) — overview, evidence, **Action Center**, learn, detection transparency, and technical details.
+3. **Academy** (`/academy`) — interactive recognition challenges that call the same live investigation API.
 
-Analysis is deterministic and evidence-backed. Results are held in memory only for the session.
+Analysis is deterministic and evidence-backed. Results and Academy progress are held in memory only for the session.
 
 ## How to run for judges / demo
 
@@ -59,6 +62,8 @@ Repository: clone this project and follow `README.md` / `docs/LOCAL_DEMO.md`.
 - Unicode-safe suspicious-text highlighting
 - Transparent weighted scoring with visible contributions
 - Educational technique explanations
+- **Action Center** — contextual next steps derived from actual findings (never “confirmed malicious”)
+- **Detection Transparency Center** — what can be checked, what was found, what cannot be verified
 - **TrustTrail Academy** — interactive scam-recognition challenges that call the real investigation API, plus a student digital safety guide (session-only progress)
 - Curated student demo journey (live API — never hardcoded results)
 - Privacy-first architecture: no accounts, no database, no message storage, no URL fetching

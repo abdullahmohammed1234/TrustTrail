@@ -120,7 +120,9 @@ export function AcademyPage() {
                   </p>
                   <h3 className="mt-2 font-display text-xl font-bold text-ink">{challenge.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist">{challenge.blurb}</p>
-                  <p className="mt-2 text-xs text-mist">{challenge.categoryLabel}</p>
+                  <p className="mt-2 text-xs text-mist">
+                    {challenge.categoryLabel} · {challenge.difficulty}
+                  </p>
                   <Link
                     to={`/academy/challenge/${challenge.id}`}
                     className="mt-4 inline-flex rounded-full border border-line px-4 py-2 text-sm font-semibold text-mist hover:border-emerald/40 hover:text-ink"

@@ -51,26 +51,46 @@ export async function checkHealth(signal?: AbortSignal): Promise<HealthResponse>
   return (await res.json()) as HealthResponse;
 }
 
+const INVESTIGATE_TIMEOUT_MS = 20_000;
+
 export async function investigate(
   request: InvestigationRequest,
   signal?: AbortSignal,
 ): Promise<InvestigationResponse> {
   const url = `${getApiBaseUrl()}/api/investigate`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), INVESTIGATE_TIMEOUT_MS);
+  const onOuterAbort = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener("abort", onOuterAbort, { once: true });
+  }
+
   let res: Response;
   try {
     res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
-      signal,
+      signal: controller.signal,
     });
   } catch (err) {
     if (signal?.aborted) throw err;
+    if (controller.signal.aborted && !signal?.aborted) {
+      throw new ApiClientError(
+        "NETWORK_ERROR",
+        "The investigation request timed out. Confirm the Flask API is running and try again.",
+        0,
+      );
+    }
     throw new ApiClientError(
       "NETWORK_ERROR",
       "Cannot reach the TrustTrail API. Confirm the backend is running and VITE_API_BASE_URL is correct.",
       0,
     );
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onOuterAbort);
   }
 
   if (!res.ok) {

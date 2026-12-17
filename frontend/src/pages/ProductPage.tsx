@@ -40,20 +40,24 @@ export function ProductPage() {
             <h2 className="font-display text-2xl font-bold text-ink">Investigation report</h2>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-mist">
               <li>
-                <strong className="text-ink">Overview</strong> — severity, heuristic score,
-                key findings, primary next step.
+                <strong className="text-ink">Overview</strong> — severity, heuristic score, key
+                findings, and “Before you act” closeout.
               </li>
               <li>
                 <strong className="text-ink">Evidence</strong> — highlighted spans and expandable
                 finding details with quotes and offsets.
               </li>
               <li>
-                <strong className="text-ink">Recommendations</strong> — prioritized practical
-                actions.
+                <strong className="text-ink">Act</strong> — Action Center next steps tied to
+                findings, plus Academy or safety links.
               </li>
               <li>
-                <strong className="text-ink">Learn</strong> — technique explanations for detected
-                patterns.
+                <strong className="text-ink">Learn</strong> — technique explanations and engine
+                recommendations.
+              </li>
+              <li>
+                <strong className="text-ink">Transparency</strong> — what can be checked, what was
+                found, and what cannot be verified.
               </li>
               <li>
                 <strong className="text-ink">Technical</strong> — score contributions and URL

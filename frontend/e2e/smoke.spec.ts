@@ -16,7 +16,7 @@ test.describe("TrustTrail smoke", () => {
     await expect(page.getByText(/online/i).first()).toBeVisible({ timeout: 15_000 });
     await page.getByRole("button", { name: /Campus newsletter/i }).click();
     await page.getByRole("button", { name: /^Investigate$/i }).click();
-    await expect(page.getByRole("heading", { name: /results overview/i })).toBeVisible({
+    await expect(page.getByRole("heading", { name: /what trusttrail found/i })).toBeVisible({
       timeout: 15_000,
     });
     await expect(page.getByRole("tablist")).toBeVisible();
@@ -27,12 +27,14 @@ test.describe("TrustTrail smoke", () => {
     await expect(page.getByText(/online/i).first()).toBeVisible({ timeout: 15_000 });
     await page.getByRole("button", { name: /Fake account suspension/i }).click();
     await page.getByRole("button", { name: /^Investigate$/i }).click();
-    await expect(page.getByRole("heading", { name: /results overview/i })).toBeVisible({
+    await expect(page.getByRole("heading", { name: /what trusttrail found/i })).toBeVisible({
       timeout: 15_000,
     });
-    await expect(page.getByText(/key findings/i)).toBeVisible();
-    await page.getByRole("tab", { name: /recommendations/i }).click();
-    await expect(page.getByText(/recommended actions/i)).toBeVisible();
+    await expect(page.getByText(/why it matters/i)).toBeVisible();
+    await page.getByRole("tab", { name: /^act$/i }).click();
+    await expect(page.getByRole("heading", { name: /investigate → understand → act/i })).toBeVisible();
+    await page.getByRole("tab", { name: /transparency/i }).click();
+    await expect(page.getByRole("heading", { name: /detection transparency center/i })).toBeVisible();
   });
 
   test("URL investigation and back navigation preserve report", async ({ page }) => {
@@ -40,17 +42,17 @@ test.describe("TrustTrail smoke", () => {
     await expect(page.getByText(/online/i).first()).toBeVisible({ timeout: 15_000 });
     await page.getByRole("button", { name: /IP-literal URL/i }).click();
     await page.getByRole("button", { name: /^Investigate$/i }).click();
-    await expect(page.getByRole("heading", { name: /results overview/i })).toBeVisible({
+    await expect(page.getByRole("heading", { name: /what trusttrail found/i })).toBeVisible({
       timeout: 15_000,
     });
     await page.getByRole("tab", { name: /technical/i }).click();
-    await expect(page.getByText(/URL structural analysis/i )).toBeVisible();
+    await expect(page.getByText(/URL structural analysis/i)).toBeVisible();
 
     await page.getByRole("link", { name: /back to investigate/i }).click();
     await expect(page.getByRole("heading", { name: /check a message or url/i })).toBeVisible();
     await expect(page.getByText(/previous report available/i)).toBeVisible();
     await page.getByRole("button", { name: /open report/i }).click();
-    await expect(page.getByRole("heading", { name: /results overview/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /what trusttrail found/i })).toBeVisible();
   });
 
   test("marketing routes render", async ({ page }) => {

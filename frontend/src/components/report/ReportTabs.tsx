@@ -4,8 +4,9 @@ import type { ReactNode } from "react";
 export type ReportTabId =
   | "overview"
   | "evidence"
-  | "recommendations"
+  | "act"
   | "learn"
+  | "transparency"
   | "technical";
 
 interface TabDef {

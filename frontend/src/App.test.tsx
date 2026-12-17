@@ -167,11 +167,11 @@ describe("two-stage investigation UX", () => {
     await user.click(submitButton());
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: /results overview/i })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: /what trusttrail found/i })).toBeInTheDocument();
     });
     expect(screen.getByText("72")).toBeInTheDocument();
     expect(screen.getByRole("tablist")).toBeInTheDocument();
-    expect(screen.getByText(/Do not enter passwords from this message/i)).toBeInTheDocument();
+    expect(screen.getByText(/before you act/i)).toBeInTheDocument();
   });
 
   it("preserves report when returning to workspace and reopening", async () => {
@@ -190,7 +190,7 @@ describe("two-stage investigation UX", () => {
     await waitForApiOnline();
     await user.click(screen.getByRole("button", { name: /campus newsletter/i }));
     await user.click(submitButton());
-    await waitFor(() => screen.getByRole("heading", { name: /results overview/i }));
+    await waitFor(() => screen.getByRole("heading", { name: /what trusttrail found/i }));
 
     await user.click(screen.getByRole("link", { name: /back to investigate/i }));
     expect(screen.getByRole("heading", { name: /check a message or url/i })).toBeInTheDocument();
@@ -198,7 +198,7 @@ describe("two-stage investigation UX", () => {
 
     await user.click(screen.getByRole("button", { name: /open report/i }));
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: /results overview/i })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: /what trusttrail found/i })).toBeInTheDocument();
     });
   });
 
@@ -223,6 +223,17 @@ describe("two-stage investigation UX", () => {
     await user.click(screen.getByRole("tab", { name: /learn/i }));
     expect(screen.getByRole("heading", { name: /techniques explained/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /^credential harvesting$/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /^act$/i }));
+    expect(
+      screen.getByRole("heading", { name: /investigate → understand → act/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/do not share passwords/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /transparency/i }));
+    expect(
+      screen.getByRole("heading", { name: /detection transparency center/i }),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole("tab", { name: /technical/i }));
     expect(screen.getByRole("heading", { name: /score contributions/i })).toBeInTheDocument();

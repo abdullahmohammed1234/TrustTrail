@@ -252,6 +252,22 @@ export function AcademyChallengePage() {
               <p className="mt-2 text-sm leading-relaxed text-mist">{challenge.recommendation}</p>
             </section>
 
+            <section className="rounded-xl border border-line bg-charcoal/30 p-4 text-sm text-mist">
+              <h2 className="font-display text-base font-bold text-ink">
+                Two different signals
+              </h2>
+              <ul className="mt-2 list-disc space-y-1 pl-5">
+                <li>
+                  <strong className="text-ink">Your quiz answers</strong> are pedagogical — written
+                  for teaching, including distractors.
+                </li>
+                <li>
+                  <strong className="text-ink">Engine findings</strong> below come from the live
+                  Flask API only. They are related but not interchangeable.
+                </li>
+              </ul>
+            </section>
+
             <EngineAnalysisPanel
               loading={engineLoading}
               error={engineError}

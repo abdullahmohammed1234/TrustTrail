@@ -15,11 +15,14 @@ export interface ChallengeIndicator {
   explanation: string;
 }
 
+export type ChallengeDifficulty = "foundation" | "intermediate";
+
 export interface AcademyChallenge {
   id: string;
   title: string;
   category: AcademyCategory;
   categoryLabel: string;
+  difficulty: ChallengeDifficulty;
   blurb: string;
   channel: Channel;
   message: string;
@@ -68,6 +71,7 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     title: "Fake university account suspension",
     category: "account_impersonation",
     categoryLabel: "Account warnings",
+    difficulty: "foundation",
     blurb: "An SMS claims your student portal will lock unless you verify secrets immediately.",
     channel: "sms",
     message:
@@ -120,6 +124,7 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     title: "Fake scholarship processing fee",
     category: "scholarship",
     categoryLabel: "Aid & scholarships",
+    difficulty: "foundation",
     blurb: "An email promises a guaranteed award if you pay a processing fee with gift cards.",
     channel: "email",
     message:
@@ -170,6 +175,7 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     title: "Fraudulent internship offer",
     category: "internship",
     categoryLabel: "Jobs & internships",
+    difficulty: "intermediate",
     blurb: "A chat message offers a remote internship and asks for banking details up front.",
     channel: "chat",
     message:
@@ -219,6 +225,7 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     title: "Marketplace payment scam",
     category: "marketplace",
     categoryLabel: "Campus marketplace",
+    difficulty: "intermediate",
     blurb: "A buyer wants textbooks but asks you to skip checkout and take gift cards instead.",
     channel: "chat",
     message:

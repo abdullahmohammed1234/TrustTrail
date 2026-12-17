@@ -51,6 +51,8 @@ Local demo only: Vite (:5173) + Flask (:5000). Not publicly deployed.
 - Transparent weighted risk score with contribution breakdown
 - Practical safety recommendations and educational technique cards
 - Curated student demo scenarios (always executed against the live API)
+- Action Center: contextual next steps from actual findings
+- Detection Transparency Center: checked / found / cannot verify
 - TrustTrail Academy: interactive challenges + student digital safety guide (session-only progress)
 - Privacy-first design: no accounts, no database, no message history
 

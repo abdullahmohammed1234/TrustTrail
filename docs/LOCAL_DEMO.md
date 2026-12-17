@@ -100,6 +100,20 @@ Route: http://127.0.0.1:5173/academy
 
 What is **not** validated: Academy quizzes are teaching aids — selecting the “right” indicators is not an independent accuracy benchmark for the detection engine.
 
+## Action Center & Transparency
+
+After any investigation, open report tabs:
+
+- **Act** — finding-based and general next steps + Academy/safety link
+- **Transparency** — engine capabilities, this result’s findings, honest limitations
+- **Before you act** (Overview) — compact closeout (not a second score)
+
+## Domains to emphasize for judges
+
+- **Primary:** Cybersecurity & Digital Privacy
+- **Additional:** Education & Learning Innovation
+- **Impact:** Student digital safety / scam awareness
+
 ## Video recording checklist
 
 Record only when ready. Do **not** claim a video exists until captured.
