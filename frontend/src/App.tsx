@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { InvestigationProvider } from "./context/InvestigationContext";
+import { AboutPage } from "./pages/AboutPage";
+import { HowItWorksPage } from "./pages/HowItWorksPage";
+import { LandingPage } from "./pages/LandingPage";
+import { PrivacyPage } from "./pages/PrivacyPage";
+import { ProductPage } from "./pages/ProductPage";
 import { ReportPage } from "./pages/ReportPage";
 import { WorkspacePage } from "./pages/WorkspacePage";
 
@@ -11,8 +16,13 @@ export default function App() {
   return (
     <InvestigationProvider>
       <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/product" element={<ProductPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route
-          path="/"
+          path="/investigate"
           element={
             <WorkspacePage
               apiOnline={apiOnline}

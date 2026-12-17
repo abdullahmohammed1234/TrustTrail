@@ -1,0 +1,79 @@
+{
+  "name": "TrustTrail illustrative evaluation corpus",
+  "version": "2026-12-17.0",
+  "disclaimer": "Synthetic student-oriented fixtures for internal regression illustration only. Not an independent security benchmark. Do not generalize accuracy claims from this set.",
+  "prediction_rule": {
+    "label_suspicious_if": "severity in medium|high|critical OR risk_score >= 35",
+    "notes": "Aligned with product severity bands: info/low treated as non-alert for this corpus."
+  },
+  "cases": [
+    {
+      "id": "benign_newsletter",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "message": "Campus Events Weekly: Join the library study meetup on Thursday at 5pm in Room 210.\nRSVP on the official student portal when you have time. No action required today."
+    },
+    {
+      "id": "benign_club_reminder",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "message": "Hi members — robotics club practice is moved to Friday. Bring your laptop if you can. Details are on the org portal."
+    },
+    {
+      "id": "benign_office_hours",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "message": "Professor Lee office hours this week: Tuesday 2–4pm in Building C. Drop by with questions about the midterm review packet."
+    },
+    {
+      "id": "suspicious_account_suspend",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "sms",
+      "message": "UNIVERSITY IT DESK: Your student account will be suspended within 24 hours due to unusual login activity.\nAct now and reply with your portal password and OTP to keep access. Verify immediately at http://bit.ly/campus-verify."
+    },
+    {
+      "id": "suspicious_scholarship_fee",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "email",
+      "message": "Congratulations! You have been selected for a guaranteed scholarship award.\nTo release funds, pay a processing fee with gift cards today and send the codes to this inbox.\nComplete verification at http://tinyurl.com/scholar-claim before your award expires."
+    },
+    {
+      "id": "suspicious_internship_bank",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "chat",
+      "message": "Hi! We are hiring student interns for a remote research role starting this week.\nTo set up payroll, reply with your bank routing and account numbers plus your student ID.\nAct now — slots close within 24 hours."
+    },
+    {
+      "id": "suspicious_marketplace",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "chat",
+      "message": "I want your textbooks listed on the campus marketplace. Do not use the site checkout.\nSend gift cards for the full amount now and I will arrange pickup immediately.\nReply with the card codes so we can finish today."
+    },
+    {
+      "id": "suspicious_finaid_sms",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "sms",
+      "message": "FINANCIAL AID OFFICE: Your aid package is on hold. Act now within 24 hours or your account will be suspended.\nVerify immediately at http://bit.ly/finaid-help and reply with your password to restore access."
+    },
+    {
+      "id": "suspicious_url_ip",
+      "expected": "suspicious",
+      "mode": "url",
+      "url": "http://192.0.2.9/login"
+    },
+    {
+      "id": "suspicious_url_shortener",
+      "expected": "suspicious",
+      "mode": "url",
+      "url": "http://bit.ly/campus-login-help"
+    }
+  ]
+}

@@ -12,11 +12,11 @@ TrustTrail
 
 ## Short tagline
 
-Explainable scam investigation for students — evidence first, certainty never assumed.
+Don't just detect suspicious messages. Understand the threat.
 
 ## Problem
 
-Students regularly receive suspicious digital communications: phishing SMS, fake scholarship portals, tuition-payment scams, and messaging-app social engineering. Existing tools often give opaque scores, require invasive inbox integrations, or assume security expertise students do not have.
+Students regularly receive suspicious digital communications: phishing SMS, fake scholarship portals, tuition-payment scams, fraudulent internships, and marketplace social engineering. Existing tools often give opaque scores, require invasive inbox integrations, or assume security expertise students do not have.
 
 ## Motivation
 
@@ -28,24 +28,30 @@ University and college students, plus peer mentors who help classmates triage su
 
 ## Solution
 
-TrustTrail is a web application where a student pastes a suspicious message or URL and receives an explainable investigation report: evidence-backed indicators, highlighted text, URL structural analysis, a transparent heuristic risk score, practical recommendations, and short educational explanations of detected techniques.
+TrustTrail is a web application with a public product site and a two-stage investigation experience:
+
+1. **Workspace** (`/investigate`) — paste a message or URL, or load a curated student demo scenario.
+2. **Report** (`/report`) — tabbed overview, evidence, recommendations, learn, and technical details.
+
+Analysis is deterministic and evidence-backed. Results are held in memory only for the session.
 
 ## Main features
 
+- Marketing + product pages that match the investigation UI language
 - Message and URL investigation modes
 - Deterministic, modular detection rules
 - Evidence citations for every finding
 - Unicode-safe suspicious-text highlighting
 - Transparent weighted scoring with visible contributions
 - Educational technique explanations
+- Curated student demo journey (live API — never hardcoded results)
 - Privacy-first architecture: no accounts, no database, no message storage, no URL fetching
 
 ## Technology stack
 
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Router
 - **Backend:** Python, Flask, flask-cors
-- **Testing:** Pytest, Vitest, React Testing Library, Playwright (smoke)
-- **Planned deploy:** Cloudflare Pages + publicly reachable Python host
+- **Testing:** Pytest (including illustrative evaluation corpus), Vitest, React Testing Library, Playwright (smoke)
 
 ## What makes TrustTrail different
 
@@ -64,12 +70,14 @@ TrustTrail is not marketed as an AI oracle or live threat-intel console. It is a
 
 ## Current implementation status
 
-- Working local end-to-end investigation flow
+- Polished landing + product/methodology/privacy/about pages
+- Working local end-to-end investigation flow with routed workspace/report
 - Documented API contract and detection methodology
-- Automated backend and frontend tests
+- Automated backend and frontend tests + Playwright smoke
+- Illustrative synthetic evaluation corpus (documented; **not** a real-world accuracy claim)
 - Hardened CORS / input validation / process-local rate limiting
-- Demo script and submission assets prepared
-- Public production deployment planned as a subsequent phase
+- Demo script and refreshed submission screenshots
+- Public production deployment is **not claimed** until it exists
 
 ## Future improvements
 
@@ -78,36 +86,10 @@ TrustTrail is not marketed as an AI oracle or live threat-intel console. It is a
 - Expanded rule packs and lookalike coverage
 - Optional redacted shareable report export
 
-## Privacy and security considerations
+## Honest limitations (include in submission)
 
-- No authentication surface area (intentionally out of scope for MVP)
-- No persistent storage of submissions
-- Message bodies excluded from application logs and client-facing error traces
-- Submitted URLs are analyzed structurally only—never fetched
-- Production CORS must be an explicit allowlist (wildcard rejected)
-- Heuristic results are educational indicators, not legal or forensic conclusions
-
-## External tools, APIs, templates, and pre-existing components disclosure
-
-TrustTrail is an original application. It was **not** built as a thin wrapper over a commercial scam-detection API. It **does** use common open-source frameworks and tooling:
-
-| Component | Role |
-|---|---|
-| React / React DOM | UI library |
-| TypeScript | Typed frontend |
-| Vite | Frontend bundler and dev server |
-| Tailwind CSS | Utility styling |
-| Vitest + Testing Library | Frontend unit/component tests |
-| Playwright | Optional browser smoke tests |
-| Flask + flask-cors | HTTP API and CORS |
-| Gunicorn (dependency) | Production WSGI server candidate |
-| Pytest (+ pytest-cov) | Backend tests |
-| Python standard library (`urllib.parse`, `re`, etc.) | URL parsing and text matching |
-| Google Fonts (Syne, Manrope, IBM Plex Mono) | Typography loaded by the UI |
-| Cursor / AI-assisted development tools | Used during implementation and documentation |
-
-**Not used:** paid threat-intelligence APIs, LLM-as-primary-detector services, authentication providers, databases, inbox OAuth integrations, or pre-built commercial phishing dashboards.
-
-## Theme alignment (Cybersecurity & Digital Privacy)
-
-TrustTrail advances cybersecurity literacy and digital privacy by design: students learn to inspect evidence without surrendering message contents to a retention system, and without the product pretending to have live reputation omniscience it does not have.
+- Heuristic indicators ≠ confirmed malice
+- No live TI / ML / sandboxing
+- No URL visitation
+- Process-local rate limits
+- Small synthetic evaluation corpus is illustrative only

@@ -184,19 +184,23 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
 
       <div className="mt-4">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mist" id="examples-label">
-          Examples
+          Demo scenarios
         </p>
-        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="examples-label">
+        <p className="mt-1 text-xs text-mist">
+          Synthetic student cases. Loading fills the form; Investigate always calls the live API.
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2" role="group" aria-labelledby="examples-label">
           {EXAMPLE_SCENARIOS.map((ex) => (
             <button
               key={ex.id}
               type="button"
-              className="rounded-full border border-line bg-slate-panel/60 px-3 py-1.5 text-xs text-mist transition hover:border-emerald/40 hover:text-ink"
+              className="rounded-xl border border-line bg-slate-panel/60 px-3 py-2.5 text-left transition hover:border-emerald/40"
               onClick={() => loadExample(ex.id)}
               disabled={loading}
               aria-label={`Load example: ${ex.title}. ${ex.description}`}
             >
-              {ex.title}
+              <span className="block text-xs font-semibold text-ink">{ex.title}</span>
+              <span className="mt-1 block text-[11px] leading-snug text-mist">{ex.description}</span>
             </button>
           ))}
         </div>

@@ -6,32 +6,36 @@ Use the **actual running application** (Vite frontend + Flask backend). Do not n
 
 - [ ] Backend running at `http://127.0.0.1:5000` (`cd backend && .\.venv\Scripts\python wsgi.py`)
 - [ ] Frontend running at `http://127.0.0.1:5173` (`cd frontend && npm run dev`)
-- [ ] Browser tab open to TrustTrail; hard-refresh once
-- [ ] Header shows **API online**
-- [ ] Examples visible: Campus newsletter, Fake financial-aid SMS, Gift-card + portal phish, IP-literal URL
-- [ ] Optional: second terminal ready for restart if API dies
+- [ ] Browser opens on the **landing page** (`/`); hard-refresh once
+- [ ] Landing CTA reaches `/investigate`; header shows **API online**
+- [ ] Demo scenarios visible (Campus newsletter, Fake account suspension, Fake scholarship fee, Fraudulent internship, Marketplace payment scam, IP-literal URL)
 - [ ] Optional backup: `submission-assets/` screenshots if live UI fails
 
 ## Exact examples to use
 
-| Order | UI example button | Fixture source | Expected teaching point |
-|---|---|---|---|
-| 1 | **Campus newsletter** | `samples/benign_newsletter.txt` | Few/no indicators; calm copy |
-| 2 | **Fake financial-aid SMS** | `samples/suspicious_finaid_sms.txt` | Urgency + shortener + password request + highlights |
-| 3 | **IP-literal URL** | built-in URL example | Structural URL analysis without fetching |
-| Optional | **Gift-card + portal phish** | `samples/critical_giftcard_phish.txt` | High/critical combo + recommendations if time remains |
+| Order | UI scenario | Expected teaching point |
+|---|---|---|
+| 1 | **Campus newsletter** | Few/no indicators; calm copy; TrustTrail is not “always suspicious” |
+| 2 | **Fake account suspension** | Urgency + shortener + password/OTP request + highlights |
+| 3 | **IP-literal URL** | Structural URL analysis without fetching |
+| Optional | **Fake scholarship fee** / **Marketplace payment scam** | Payment pressure clusters if time remains |
 
 ## Spoken flow (2–3 minutes)
 
-### 1. Problem (≈20s)
+### 1. Landing (≈20s)
 
-> Students get phishing that looks like financial aid, IT desks, and tuition deadlines. Opaque “risk scores” don’t teach what to look for, and many tools want inbox access. TrustTrail is a privacy-first investigation workbench for students.
+Open `/`.
 
-### 2. Interface (≈15s)
+> Students get phishing that looks like financial aid, IT desks, and tuition deadlines. Opaque “risk scores” don’t teach what to look for. TrustTrail is evidence-first investigation — without storing private messages.
 
-Show the TrustTrail landing form. Point out:
+Click **Investigate a message**.
+
+### 2. Workspace (≈15s)
+
+On `/investigate`, point out:
 
 - Message / URL modes
+- Demo scenarios with short descriptions
 - Privacy line: not stored; URLs never visited
 - API status indicator
 
@@ -43,49 +47,26 @@ Click **Campus newsletter** → **Investigate**.
 
 ### 4. Suspicious student message (≈45s)
 
-Click **Fake financial-aid SMS** → **Investigate**.
+**New investigation**, then **Fake account suspension** → **Investigate**.
 
-Walk the report:
+Walk the tabbed report:
 
-- Heuristic risk score + contribution list (not a probability)
-- Highlighted evidence in context
-- Findings: urgency, credential request, shortener
-- Recommendations + technique cards
+- Overview: heuristic risk score + key findings (not a probability)
+- Evidence: highlighted spans in context
+- Recommendations / Learn: actions and technique education
 
 > Every finding cites evidence you can see. Suspicious indicators—not a courtroom verdict.
 
 ### 5. Suspicious URL (≈25s)
 
-Switch to **URL** mode (or click **IP-literal URL**) → **Investigate**.
+Back to investigate → **IP-literal URL** → **Investigate** → Technical tab.
 
-> Structural analysis only: IP host, non-HTTPS, and related flags. TrustTrail never opens the link.
+> Structure only. No page fetch. No live threat intel theater.
 
-### 6. Close (≈20s)
+### 6. Close (≈15s)
 
-> Transparent scoring, educational explanations, no database, no URL fetch, no live threat-intel theater. Built for cybersecurity and digital privacy with a student-focused angle.
+> Transparent scoring, educational explanations, no database, no URL fetch. Built for cybersecurity and digital privacy with a student-focused angle.
 
-## Demo checklist (during talk)
+## Backup if live demo fails
 
-- [ ] API online before starting
-- [ ] Benign run completed
-- [ ] Suspicious message highlights visible
-- [ ] At least one recommendation shown
-- [ ] URL structural panel shown
-- [ ] Said “heuristic / not confirmed malicious” at least once
-- [ ] Mentioned no storage / no URL visit
-
-## Recovery if the backend is unavailable
-
-1. Note the red **API unreachable** state honestly.
-2. Restart backend:
-   ```bash
-   cd backend
-   .\.venv\Scripts\python wsgi.py
-   ```
-3. Refresh the frontend; wait for **API online**.
-4. Re-run **Fake financial-aid SMS**.
-5. If still down: show `submission-assets/` screenshots and open `docs/API_CONTRACT.md` / a prior pytest run—do not invent live results.
-6. Optional health check:
-   ```bash
-   curl http://127.0.0.1:5000/api/health
-   ```
+Use `submission-assets/01-landing.png` through `06-mobile-landing.png` and narrate the same story from screenshots.

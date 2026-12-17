@@ -15,7 +15,7 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
   const { report, analyzedMessage, clearInvestigation } = useInvestigation();
 
   if (!report) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/investigate" replace />;
   }
 
   const topFindings = [...report.findings]
@@ -37,13 +37,13 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
-            to="/"
+            to="/investigate"
             className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-mist hover:text-ink"
           >
             Back to investigate
           </Link>
           <Link
-            to="/"
+            to="/investigate"
             onClick={() => clearInvestigation()}
             className="rounded-full bg-emerald px-4 py-2 text-sm font-bold text-obsidian hover:bg-emerald-dim"
           >

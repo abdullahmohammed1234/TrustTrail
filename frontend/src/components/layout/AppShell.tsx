@@ -28,8 +28,7 @@ export function AppShell({ apiOnline, apiVersion, children }: AppShellProps) {
             </Link>
             <nav className="flex items-center gap-0.5 sm:gap-1" aria-label="Primary">
               <NavLink
-                to="/"
-                end
+                to="/investigate"
                 className={({ isActive }) =>
                   `rounded-lg px-2 py-1.5 text-xs font-medium transition sm:px-3 sm:text-sm ${
                     isActive ? "bg-slate-panel text-ink" : "text-mist hover:text-ink"
@@ -49,6 +48,12 @@ export function AppShell({ apiOnline, apiVersion, children }: AppShellProps) {
               >
                 Report
               </NavLink>
+              <Link
+                to="/"
+                className="hidden rounded-lg px-2 py-1.5 text-xs font-medium text-mist transition hover:text-ink sm:inline sm:px-3 sm:text-sm"
+              >
+                Home
+              </Link>
             </nav>
           </div>
 

@@ -98,6 +98,47 @@ function submitButton() {
   return screen.getByRole("button", { name: /^investigate$/i });
 }
 
+describe("marketing and routing", () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("renders landing page with primary CTA", () => {
+    renderApp("/");
+    expect(
+      screen.getByRole("heading", { name: /don't just detect suspicious messages/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /investigate a message/i })).toHaveAttribute(
+      "href",
+      "/investigate",
+    );
+  });
+
+  it("opens product and methodology pages", async () => {
+    const user = userEvent.setup();
+    renderApp("/");
+    const marketing = screen.getByRole("navigation", { name: /marketing/i });
+    await user.click(marketing.querySelector('a[href="/product"]')!);
+    expect(screen.getByRole("heading", { name: /what trusttrail actually does/i })).toBeInTheDocument();
+    const marketing2 = screen.getByRole("navigation", { name: /marketing/i });
+    await user.click(marketing2.querySelector('a[href="/how-it-works"]')!);
+    expect(screen.getByRole("heading", { name: /how trusttrail investigates/i })).toBeInTheDocument();
+  });
+
+  it("opens privacy and about pages", async () => {
+    const user = userEvent.setup();
+    renderApp("/privacy");
+    expect(screen.getByRole("heading", { name: /what trusttrail processes/i })).toBeInTheDocument();
+    const marketing = screen.getByRole("navigation", { name: /marketing/i });
+    await user.click(marketing.querySelector('a[href="/about"]')!);
+    expect(
+      screen.getByRole("heading", { name: /built for student digital self-defense/i }),
+    ).toBeInTheDocument();
+  });
+});
+
 describe("two-stage investigation UX", () => {
   afterEach(() => {
     cleanup();
@@ -118,11 +159,11 @@ describe("two-stage investigation UX", () => {
       }),
     );
 
-    renderApp("/");
+    renderApp("/investigate");
     expect(screen.getByRole("heading", { name: /check a message or url/i })).toBeInTheDocument();
     await waitForApiOnline();
 
-    await user.click(screen.getByRole("button", { name: /fake financial-aid sms/i }));
+    await user.click(screen.getByRole("button", { name: /fake account suspension/i }));
     await user.click(submitButton());
 
     await waitFor(() => {
@@ -145,7 +186,7 @@ describe("two-stage investigation UX", () => {
       }),
     );
 
-    renderApp("/");
+    renderApp("/investigate");
     await waitForApiOnline();
     await user.click(screen.getByRole("button", { name: /campus newsletter/i }));
     await user.click(submitButton());
@@ -173,9 +214,9 @@ describe("two-stage investigation UX", () => {
       }),
     );
 
-    renderApp("/");
+    renderApp("/investigate");
     await waitForApiOnline();
-    await user.click(screen.getByRole("button", { name: /fake financial-aid sms/i }));
+    await user.click(screen.getByRole("button", { name: /fake account suspension/i }));
     await user.click(submitButton());
     await waitFor(() => screen.getByRole("tablist"));
 
@@ -198,13 +239,13 @@ describe("two-stage investigation UX", () => {
       vi.fn(async () => ({ ok: true, status: 200, json: async () => healthOk })),
     );
 
-    renderApp("/");
+    renderApp("/investigate");
     await waitForApiOnline();
     await user.click(submitButton());
     expect(screen.getByRole("alert")).toHaveTextContent(/enter a message/i);
   });
 
-  it("redirects /report to workspace when no result exists", async () => {
+  it("redirects /report to investigate when no result exists", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => ({ ok: true, status: 200, json: async () => healthOk })),
@@ -225,7 +266,7 @@ describe("two-stage investigation UX", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
 
-    renderApp("/");
+    renderApp("/investigate");
     await waitForApiOnline();
     await user.click(screen.getByRole("button", { name: /^url$/i }));
     await user.type(screen.getByLabelText(/suspicious url/i), "http://192.0.2.9/login");
@@ -249,9 +290,9 @@ describe("two-stage investigation UX", () => {
       }),
     );
 
-    renderApp("/");
+    renderApp("/investigate");
     await waitForApiOnline();
-    await user.click(screen.getByRole("button", { name: /fake financial-aid sms/i }));
+    await user.click(screen.getByRole("button", { name: /fake account suspension/i }));
     await user.click(submitButton());
     await waitFor(() => screen.getByRole("tablist"));
     await user.click(screen.getByRole("tab", { name: /evidence/i }));
@@ -268,4 +309,3 @@ describe("two-stage investigation UX", () => {
     expect(findingBtn).toHaveAttribute("aria-expanded", "false");
   });
 });
-
