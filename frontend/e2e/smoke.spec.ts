@@ -80,9 +80,14 @@ test.describe("TrustTrail smoke", () => {
     await page
       .getByRole("checkbox", { name: /asks for a portal password or otp/i })
       .check();
-    await page.getByRole("button", { name: /check my answers/i }).click();
-    await expect(page.getByRole("heading", { name: /^feedback$/i })).toBeVisible();
-    await expect(page.getByText(/heuristic risk score/i)).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: /compare with trusttrail/i }).click();
+    await expect(page.getByTestId("signal-comparison")).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        name: /see what you noticed\. understand what the evidence revealed/i,
+      }),
+    ).toBeVisible();
+    await expect(page.getByText(/heuristic score/i)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole("link", { name: /investigate a similar message/i })).toBeVisible();
   });
 

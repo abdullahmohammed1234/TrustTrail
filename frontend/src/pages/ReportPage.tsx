@@ -43,22 +43,19 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link
-            to="/investigate"
-            className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-mist hover:text-ink"
-          >
+          <Link to="/investigate" className="btn-secondary !px-4 !py-2">
             Back to investigate
           </Link>
           <Link
             to={action.learning.href}
-            className="rounded-full border border-emerald/40 px-4 py-2 text-sm font-semibold text-emerald hover:bg-emerald/10"
+            className="btn-secondary !border-emerald/40 !px-4 !py-2 !text-emerald hover:!bg-emerald/10"
           >
             Related learning
           </Link>
           <Link
             to="/investigate"
             onClick={() => clearInvestigation()}
-            className="rounded-full bg-emerald px-4 py-2 text-sm font-bold text-obsidian hover:bg-emerald-dim"
+            className="btn-primary !px-4 !py-2"
           >
             New investigation
           </Link>

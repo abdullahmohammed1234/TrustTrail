@@ -31,21 +31,18 @@ export function AcademyPage() {
             Learn to recognize the threat before it happens.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-mist">
-            Practice spotting suspicious cues in synthetic student scenarios, then compare your
-            judgment with TrustTrail’s real heuristic investigation engine — without storing your
-            progress or claiming confirmed malice.
+            Practice spotting suspicious cues in synthetic student scenarios, then unlock{" "}
+            <strong className="font-semibold text-ink">TrustTrail Signal Comparison</strong> — see
+            what you noticed beside what the live heuristic engine actually returned.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to={`/academy/challenge/${firstIncomplete.id}`}
-              className="rounded-full bg-emerald px-5 py-2.5 text-sm font-bold text-obsidian hover:bg-emerald-dim"
+              className="btn-primary"
             >
               {completedCount > 0 ? "Continue learning" : "Begin first challenge"}
             </Link>
-            <a
-              href="#safety-heading"
-              className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-mist hover:text-ink"
-            >
+            <a href="#safety-heading" className="btn-secondary">
               Student safety guide
             </a>
           </div>
@@ -106,14 +103,15 @@ export function AcademyPage() {
             Interactive challenges
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-mist">
-            Each challenge ends with a live call to the TrustTrail investigation API using the same
-            synthetic message — findings are never fabricated in the UI.
+            Spot indicators first, then compare with a live{" "}
+            <code className="text-ink">/api/investigate</code> call on the same synthetic message.
+            Pedagogical answers and engine findings stay separate — overlap is informational only.
           </p>
           <ul className="mt-6 grid gap-4 lg:grid-cols-2">
             {ACADEMY_CHALLENGES.map((challenge, idx) => {
               const done = isCompleted(challenge.id);
               return (
-                <li key={challenge.id} className="rounded-xl border border-line bg-charcoal/40 p-5">
+                <li key={challenge.id} className="panel p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mist">
                     Challenge {idx + 1}
                     {done ? " · completed this session" : ""}
@@ -121,11 +119,11 @@ export function AcademyPage() {
                   <h3 className="mt-2 font-display text-xl font-bold text-ink">{challenge.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist">{challenge.blurb}</p>
                   <p className="mt-2 text-xs text-mist">
-                    {challenge.categoryLabel} · {challenge.difficulty}
+                    {challenge.categoryLabel} · {challenge.difficulty} · Signal Comparison
                   </p>
                   <Link
                     to={`/academy/challenge/${challenge.id}`}
-                    className="mt-4 inline-flex rounded-full border border-line px-4 py-2 text-sm font-semibold text-mist hover:border-emerald/40 hover:text-ink"
+                    className="btn-secondary mt-4"
                   >
                     {done ? "Review challenge" : "Start challenge"}
                   </Link>

@@ -11,13 +11,13 @@ Use the **actual running application**. Do not narrate fabricated results.
 - [ ] API online on `/investigate`
 - [ ] Backup screenshots in `submission-assets/` if needed
 
-## Spoken flow (recommended P10 sequence)
+## Spoken flow (recommended P11 sequence)
 
 ### 1. Problem (≈20s) — landing `/`
 
 > Students get phishing that looks like financial aid, IT desks, scholarships, and marketplace buyers. Opaque risk scores don’t teach what to do next. TrustTrail investigates with evidence, guides safer actions, and teaches recognition — without storing private messages.
 
-Click **Investigate a message**.
+Point at the **Investigate → Understand → Act → Learn** journey. Click **Investigate a message** (or **Try Signal Comparison** for the Academy path).
 
 ### 2. Investigate (≈20s) — `/investigate`
 
@@ -41,11 +41,11 @@ Open **Act**.
 
 > Investigate → Understand → Act. Finding-based steps: don’t share passwords, don’t follow unverified links, verify through independent official channels. Plus a related Academy challenge.
 
-### 6. Learn (≈30s)
+### 6. Signal Comparison (≈40s)
 
-Click the Academy link (or open `/academy` → same challenge). Select indicators → **Check my answers**.
+Open `/academy` → **Fake university account suspension**. Select indicators → **Compare with TrustTrail**.
 
-> Quiz answers are for teaching. Engine findings below are from the live API — related, not interchangeable. Session progress resets on reload.
+> **TrustTrail Signal Comparison:** left is pedagogical (correct / missed / distractors). Right is the live `/api/investigate` response. Overlap is informational — the quiz does not grade the engine, and the engine does not validate the answer key. If the API fails, educational feedback remains; engine findings are not invented.
 
 ### 7. Close (≈15s)
 

@@ -53,7 +53,7 @@ Local demo only: Vite (:5173) + Flask (:5000). Not publicly deployed.
 - Curated student demo scenarios (always executed against the live API)
 - Action Center: contextual next steps from actual findings
 - Detection Transparency Center: checked / found / cannot verify
-- TrustTrail Academy: interactive challenges + student digital safety guide (session-only progress)
+- TrustTrail Academy: Spot-the-Scam challenges with **Signal Comparison** (pedagogy vs live engine) + student digital safety guide (session-only progress)
 - Privacy-first design: no accounts, no database, no message history
 
 ## Architecture overview
@@ -176,7 +176,16 @@ Full contract: `docs/API_CONTRACT.md`.
 - Production CORS rejects empty lists and wildcard `*`
 - Frontend does not persist submissions in `localStorage` / `sessionStorage`
 
-Details: `docs/P3_SECURITY_REVIEW.md` and `/privacy` in the app.
+Details: `docs/P3_SECURITY_REVIEW.md`, `docs/P11_SECURITY_PRIVACY_REVIEW.md`, and `/privacy` in the app.
+
+### TrustTrail Signal Comparison
+
+Academy challenges ask learners to spot indicators **before** results. Submit runs the real investigation API on the same synthetic message, then compares:
+
+- **What you noticed** — pedagogical correct / missed / distractor classifications
+- **What TrustTrail detected** — actual API findings, evidence, and heuristic score
+
+Overlap is informational only. API failure keeps educational feedback and does **not** invent engine results.
 
 ## Testing
 

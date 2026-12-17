@@ -4,6 +4,7 @@ export interface SafetyTopic {
   warningSigns: string[];
   scammerWants: string;
   verify: string[];
+  beforeResponding: string[];
   ifAlreadyInteracted: string[];
 }
 
@@ -21,6 +22,11 @@ export const SAFETY_TOPICS: SafetyTopic[] = [
       "Open your student portal from a bookmark or by typing the official address yourself",
       "Contact campus IT using a phone number or help page you already trust — not one from the message",
       "Check whether the same alert appears when you are already signed in through the official site",
+    ],
+    beforeResponding: [
+      "Do not reply with passwords, OTPs, or MFA codes",
+      "Do not tap shortened “verify” links from the message",
+      "Pause — artificial deadlines are designed to skip careful checking",
     ],
     ifAlreadyInteracted: [
       "Change your password from the official portal and enable MFA if available",
@@ -42,6 +48,11 @@ export const SAFETY_TOPICS: SafetyTopic[] = [
       "Ask the aid office through known contacts whether the offer is real",
       "Treat gift-card fee requests as disqualifying",
     ],
+    beforeResponding: [
+      "Do not buy gift cards or send codes for any “processing fee”",
+      "Do not fill forms linked only from the unsolicited email",
+      "Save the message and ask financial aid through an official channel first",
+    ],
     ifAlreadyInteracted: [
       "Stop sending codes or payments immediately",
       "Keep records of what you sent (without sharing more secrets)",
@@ -61,6 +72,11 @@ export const SAFETY_TOPICS: SafetyTopic[] = [
       "Confirm the employer through official career services or a known company site",
       "Expect payroll setup inside verified HR systems — not SMS/chat",
       "Search independently for the recruiter’s claim; do not trust only the chat thread",
+    ],
+    beforeResponding: [
+      "Do not send routing numbers, account numbers, or ID scans in chat",
+      "Ask for a formal offer process through a verified company domain",
+      "Check with career services before sharing personal data",
     ],
     ifAlreadyInteracted: [
       "Contact your bank about possible unauthorized activity",
@@ -82,6 +98,11 @@ export const SAFETY_TOPICS: SafetyTopic[] = [
       "Refuse gift-card payments for goods",
       "Meet in recommended safe exchange locations if the platform advises them",
     ],
+    beforeResponding: [
+      "Keep the sale on the official marketplace checkout",
+      "Refuse gift-card or wire “shortcuts”",
+      "If something feels rushed, pause the deal and report the buyer",
+    ],
     ifAlreadyInteracted: [
       "Stop sharing additional card codes",
       "Report the buyer through the marketplace",
@@ -101,6 +122,11 @@ export const SAFETY_TOPICS: SafetyTopic[] = [
       "Confirm with officers through a channel you already use (in-person, known email list, official org portal)",
       "Do not trust a single unsolicited message as proof of identity",
       "Check whether the request appears on the org’s official page you navigate to yourself",
+    ],
+    beforeResponding: [
+      "Do not pay dues or “emergency fees” from an unfamiliar handle",
+      "Do not enter org passwords on links from the message",
+      "Ask a known officer in a channel you already trust before acting",
     ],
     ifAlreadyInteracted: [
       "Notify the real organization leadership through a trusted channel",

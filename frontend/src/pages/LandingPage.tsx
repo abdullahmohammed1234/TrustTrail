@@ -93,22 +93,30 @@ export function LandingPage() {
               transparent, evidence-based analysis — without storing their private messages.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/investigate"
-                className="rounded-full bg-emerald px-5 py-2.5 text-sm font-bold text-obsidian hover:bg-emerald-dim"
-              >
+              <Link to="/investigate" className="btn-primary">
                 Investigate a message
               </Link>
-              <Link
-                to="/how-it-works"
-                className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-mist hover:text-ink"
-              >
-                Explore how it works
+              <Link to="/academy" className="btn-secondary">
+                Try Signal Comparison
               </Link>
             </div>
             <p className="mt-5 text-xs text-mist">
-              No accounts · no message history · no automatic URL fetching
+              No accounts · no message history · no automatic URL fetching · local demo
             </p>
+            <ol className="journey-rail mt-8 max-w-xl text-xs text-mist">
+              {[
+                ["01", "Investigate", "Paste or load a synthetic scenario"],
+                ["02", "Understand", "Review evidence-backed findings"],
+                ["03", "Act", "Follow contextual next steps"],
+                ["04", "Learn", "Compare signals in Academy"],
+              ].map(([n, title, body]) => (
+                <li key={n} className="rounded-lg border border-line/70 bg-obsidian/40 px-3 py-2">
+                  <p className="font-mono text-[10px] text-emerald">{n}</p>
+                  <p className="mt-1 font-semibold text-ink">{title}</p>
+                  <p className="mt-0.5 leading-snug">{body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
           <div className="animate-fade-up [animation-delay:80ms]">
             <ProductPreview />

@@ -75,7 +75,7 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     blurb: "An SMS claims your student portal will lock unless you verify secrets immediately.",
     channel: "sms",
     message:
-      "UNIVERSITY IT DESK: Your student account will be suspended within 24 hours due to unusual login activity.\nAct now and reply with your portal password and OTP to keep access. Verify immediately at http://bit.ly/campus-verify.",
+      "Campus IT notice: We detected unusual sign-in activity on your student account. Access may be limited within 24 hours.\nTo keep your portal open, reply with your password and the OTP we sent, then confirm at http://bit.ly/campus-verify.",
     indicators: [
       {
         id: "urgency-deadline",
@@ -128,7 +128,7 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     blurb: "An email promises a guaranteed award if you pay a processing fee with gift cards.",
     channel: "email",
     message:
-      "Congratulations! You have been selected for a guaranteed scholarship award.\nTo release funds, pay a processing fee with gift cards today and send the codes to this inbox.\nComplete verification at http://tinyurl.com/scholar-claim before your award expires.",
+      "Subject: Scholarship award follow-up\n\nYou have been selected for a guaranteed scholarship award based on your academic record.\nTo release funds, complete a small processing fee with gift cards today and email the codes to this address.\nFinish verification at http://tinyurl.com/scholar-claim before the award expires.",
     indicators: [
       {
         id: "guaranteed",
@@ -179,7 +179,7 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     blurb: "A chat message offers a remote internship and asks for banking details up front.",
     channel: "chat",
     message:
-      "Hi! We are hiring student interns for a remote research role starting this week.\nTo set up payroll, reply with your bank routing and account numbers plus your student ID.\nAct now — slots close within 24 hours.",
+      "Hi — we’re hiring student interns for a remote research assistant role starting this week.\nHR asked me to collect payroll details early: please reply with your bank routing and account numbers plus your student ID.\nSlots close within 24 hours, so act soon if you’re interested.",
     indicators: [
       {
         id: "bank-early",
@@ -229,7 +229,7 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     blurb: "A buyer wants textbooks but asks you to skip checkout and take gift cards instead.",
     channel: "chat",
     message:
-      "I want your textbooks listed on the campus marketplace. Do not use the site checkout.\nSend gift cards for the full amount now and I will arrange pickup immediately.\nReply with the card codes so we can finish today.",
+      "Still selling those textbooks on the campus marketplace? I can pick them up today.\nPlease don’t use the site checkout — it’s slower on my end. Send gift cards for the full amount and I’ll confirm pickup.\nReply with the card codes so we can finish today.",
     indicators: [
       {
         id: "skip-checkout",

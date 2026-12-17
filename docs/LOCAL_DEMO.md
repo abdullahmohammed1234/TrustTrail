@@ -1,4 +1,6 @@
-# TrustTrail — Local Demo Guide (P7)
+# TrustTrail — Local Demo Guide
+
+TrustTrail Academy includes **Signal Comparison**: after selecting indicators on a challenge, the same synthetic message is sent to live `/api/investigate`. Pedagogical feedback and engine findings are shown side-by-side and are not interchangeable.
 
 TrustTrail is demonstrated **locally**. There is **no public deployment** for this submission.
 

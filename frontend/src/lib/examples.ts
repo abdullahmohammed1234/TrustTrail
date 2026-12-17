@@ -27,38 +27,38 @@ export const EXAMPLE_SCENARIOS: ExampleScenario[] = [
   {
     id: "account-suspend",
     title: "Fake account suspension",
-    description: "Fake university account lockout demanding portal credentials.",
+    description: "Synthetic campus IT lockout asking for portal credentials over SMS.",
     mode: "message",
     channel: "sms",
     message:
-      "UNIVERSITY IT DESK: Your student account will be suspended within 24 hours due to unusual login activity.\nAct now and reply with your portal password and OTP to keep access. Verify immediately at http://bit.ly/campus-verify.",
+      "Campus IT notice: We detected unusual sign-in activity on your student account. Access may be limited within 24 hours.\nTo keep your portal open, reply with your password and the OTP we sent, then confirm at http://bit.ly/campus-verify.",
   },
   {
     id: "scholarship-fee",
     title: "Fake scholarship fee",
-    description: "Scholarship bait requiring a processing fee via gift cards.",
+    description: "Unsolicited award that asks for a gift-card processing fee.",
     mode: "message",
     channel: "email",
     message:
-      "Congratulations! You have been selected for a guaranteed scholarship award.\nTo release funds, pay a processing fee with gift cards today and send the codes to this inbox.\nComplete verification at http://tinyurl.com/scholar-claim before your award expires.",
+      "Subject: Scholarship award follow-up\n\nYou have been selected for a guaranteed scholarship award based on your academic record.\nTo release funds, complete a small processing fee with gift cards today and email the codes to this address.\nFinish verification at http://tinyurl.com/scholar-claim before the award expires.",
   },
   {
     id: "internship-bank",
     title: "Fraudulent internship",
-    description: "Remote internship offer requesting banking details over chat.",
+    description: "Remote internship chat that collects banking details before onboarding.",
     mode: "message",
     channel: "chat",
     message:
-      "Hi! We are hiring student interns for a remote research role starting this week.\nTo set up payroll, reply with your bank routing and account numbers plus your student ID.\nAct now — slots close within 24 hours.",
+      "Hi — we’re hiring student interns for a remote research assistant role starting this week.\nHR asked me to collect payroll details early: please reply with your bank routing and account numbers plus your student ID.\nSlots close within 24 hours, so act soon if you’re interested.",
   },
   {
     id: "marketplace",
     title: "Marketplace payment scam",
-    description: "Off-platform payment request for a campus marketplace sale.",
+    description: "Buyer steers a textbook sale off protected checkout into gift cards.",
     mode: "message",
     channel: "chat",
     message:
-      "I want your textbooks listed on the campus marketplace. Do not use the site checkout.\nSend gift cards for the full amount now and I will arrange pickup immediately.\nReply with the card codes so we can finish today.",
+      "Still selling those textbooks on the campus marketplace? I can pick them up today.\nPlease don’t use the site checkout — it’s slower on my end. Send gift cards for the full amount and I’ll confirm pickup.\nReply with the card codes so we can finish today.",
   },
   {
     id: "url-ip",

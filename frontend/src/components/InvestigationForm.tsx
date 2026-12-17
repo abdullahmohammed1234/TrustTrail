@@ -222,7 +222,7 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
         <button
           type="submit"
           disabled={disabled}
-          className="rounded-full bg-emerald px-5 py-2.5 text-sm font-bold text-obsidian transition hover:bg-emerald-dim disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? "Investigating…" : "Investigate"}
         </button>

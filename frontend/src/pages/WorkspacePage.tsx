@@ -89,9 +89,9 @@ export function WorkspacePage({
           store submissions, visit links, or claim confirmed malice.
         </p>
         <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm text-mist">
-          <li>Choose message or URL mode and optional channel.</li>
-          <li>Paste content or load a labelled synthetic demo scenario.</li>
-          <li>Investigate — then use Act and Transparency on the report.</li>
+          <li>Choose <strong className="text-ink">message</strong> or <strong className="text-ink">URL</strong> mode (and optional channel).</li>
+          <li>Paste content, or load a labelled synthetic demo scenario below the form.</li>
+          <li>Click <strong className="text-ink">Investigate</strong> — then use Act, Transparency, and related Academy learning on the report.</li>
         </ol>
       </section>
 

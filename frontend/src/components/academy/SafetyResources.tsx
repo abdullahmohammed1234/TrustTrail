@@ -56,6 +56,16 @@ export function SafetyResources() {
               </div>
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
+                  Before you respond
+                </h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {topic.beforeResponding.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
                   If you already interacted
                 </h3>
                 <ul className="mt-2 list-disc space-y-1 pl-5">

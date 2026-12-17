@@ -85,9 +85,12 @@ describe("TrustTrail Academy", () => {
     expect(screen.getByText(/fake university account suspension/i)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /student digital safety/i })).toBeInTheDocument();
     expect(screen.getByText(/session-only progress/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /interactive challenges/i }).closest("section"),
+    ).toHaveTextContent(/signal comparison/i);
   });
 
-  it("lets learners select answers and shows constructive feedback", async () => {
+  it("lets learners select answers and opens Signal Comparison", async () => {
     const user = userEvent.setup();
     vi.stubGlobal(
       "fetch",
@@ -104,6 +107,8 @@ describe("TrustTrail Academy", () => {
     expect(
       screen.getByRole("heading", { name: /fake university account suspension/i }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/spot the scam/i)).toBeInTheDocument();
+    expect(screen.getByText(/unlock trusttrail signal comparison/i)).toBeInTheDocument();
 
     await user.click(
       screen.getByRole("checkbox", { name: /asks for a portal password or otp/i }),
@@ -111,18 +116,23 @@ describe("TrustTrail Academy", () => {
     await user.click(
       screen.getByRole("checkbox", { name: /uses formal institutional wording/i }),
     );
-    await user.click(screen.getByRole("button", { name: /check my answers/i }));
+    await user.click(screen.getByRole("button", { name: /compare with trusttrail/i }));
 
-    expect(await screen.findByRole("heading", { name: /^feedback$/i })).toBeInTheDocument();
-    expect(screen.getByText("Correctly identified")).toBeInTheDocument();
-    expect(screen.getByText("Not a strong indicator")).toBeInTheDocument();
-    expect(screen.getAllByText("Missed").length).toBeGreaterThan(0);
+    const comparison = await screen.findByTestId("signal-comparison");
+    expect(
+      within(comparison).getByRole("heading", {
+        name: /see what you noticed\. understand what the evidence revealed/i,
+      }),
+    ).toBeInTheDocument();
+    expect(within(comparison).getByText("Spotted")).toBeInTheDocument();
+    expect(within(comparison).getByText("Distractor")).toBeInTheDocument();
+    expect(within(comparison).getAllByText("Missed").length).toBeGreaterThan(0);
     expect(
       screen.getByRole("heading", { name: /credential harvesting with urgency/i }),
     ).toBeInTheDocument();
   });
 
-  it("displays real API findings and updates session progress", async () => {
+  it("displays real API findings beside pedagogical feedback", async () => {
     const user = userEvent.setup();
     vi.stubGlobal(
       "fetch",
@@ -138,15 +148,17 @@ describe("TrustTrail Academy", () => {
     await user.click(
       screen.getByRole("checkbox", { name: /asks for a portal password or otp/i }),
     );
-    await user.click(screen.getByRole("button", { name: /check my answers/i }));
+    await user.click(screen.getByRole("button", { name: /compare with trusttrail/i }));
 
+    const comparison = await screen.findByTestId("signal-comparison");
     await waitFor(() => {
-      expect(screen.getByText("84")).toBeInTheDocument();
+      expect(within(comparison).getByText(/heuristic score 84\/100/i)).toBeInTheDocument();
     });
     expect(
-      screen.getByText(/credential or verification secret requested/i),
+      within(comparison).getByText(/credential or verification secret requested/i),
     ).toBeInTheDocument();
-    expect(screen.getByText(/password/i, { selector: ".text-emerald" })).toBeInTheDocument();
+    expect(within(comparison).getByText(/“password”/i)).toBeInTheDocument();
+    expect(within(comparison).getByText(/informational overlap/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: /next challenge/i }));
     expect(
@@ -174,11 +186,16 @@ describe("TrustTrail Academy", () => {
     await user.click(
       screen.getByRole("checkbox", { name: /short deadline forces quick action/i }),
     );
-    await user.click(screen.getByRole("button", { name: /check my answers/i }));
+    await user.click(screen.getByRole("button", { name: /compare with trusttrail/i }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(/engine analysis unavailable/i);
-    expect(screen.queryByText(/\/ 100/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /^feedback$/i })).toBeInTheDocument();
+    const comparison = await screen.findByTestId("signal-comparison");
+    expect(within(comparison).getByRole("alert")).toHaveTextContent(
+      /engine analysis unavailable/i,
+    );
+    expect(within(comparison).queryByText(/heuristic score/i)).not.toBeInTheDocument();
+    expect(
+      within(comparison).getByRole("heading", { level: 3, name: /^what you noticed$/i }),
+    ).toBeInTheDocument();
   });
 
   it("resets session progress on a fresh app load", async () => {
@@ -192,8 +209,8 @@ describe("TrustTrail Academy", () => {
     await user.click(
       screen.getByRole("checkbox", { name: /asks for a portal password or otp/i }),
     );
-    await user.click(screen.getByRole("button", { name: /check my answers/i }));
-    await screen.findByRole("heading", { name: /^feedback$/i });
+    await user.click(screen.getByRole("button", { name: /compare with trusttrail/i }));
+    await screen.findByTestId("signal-comparison");
     unmount();
 
     renderApp("/academy");
@@ -206,8 +223,9 @@ describe("TrustTrail Academy", () => {
     renderApp("/academy");
     const topic = screen.getByText(/^university account impersonation$/i);
     await user.click(topic);
+    expect(screen.getByText(/your login secrets — or a foothold/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/your login secrets — or a foothold/i),
-    ).toBeInTheDocument();
+      screen.getAllByRole("heading", { name: /^before you respond$/i }).length,
+    ).toBeGreaterThan(0);
   });
 });
