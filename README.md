@@ -176,7 +176,7 @@ Full contract: `docs/API_CONTRACT.md`.
 - Production CORS rejects empty lists and wildcard `*`
 - Frontend does not persist submissions in `localStorage` / `sessionStorage`
 
-Details: `docs/P3_SECURITY_REVIEW.md`, `docs/P11_SECURITY_PRIVACY_REVIEW.md`, and `/privacy` in the app.
+Details: `docs/P3_SECURITY_REVIEW.md`, `docs/P11_SECURITY_PRIVACY_REVIEW.md`, `docs/P12_VERIFICATION_REPORT.md`, and `/privacy` in the app.
 
 ### TrustTrail Signal Comparison
 

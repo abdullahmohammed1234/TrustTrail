@@ -60,4 +60,6 @@ Baseline: P10 commit `99a7892` on `main`. Working tree was clean at preflight; P
 | Narrow / mobile chrome | Marketing nav collapses to **Menu**; Investigate CTA retained |
 | Academy / challenge / report | Exercised via Playwright smoke + Vitest; no horizontal-overflow bugs found in smoke |
 
-Full multi-breakpoint visual QA at exact 1440/1024/768/390 pixel grids was not exhaustively screenshot-diffed; smoke + live snapshot checks cover primary layouts.
+Full multi-breakpoint visual QA at exact 1440/1024/768/390 pixel grids was not exhaustively screenshot-diffed in P11; smoke + live snapshot checks cover primary layouts.
+
+**P12 closure:** Playwright `e2e/responsive-p12.spec.ts` verified all required routes at 1440/1024/768/390 with overflow asserts + screenshots. See `docs/P12_VERIFICATION_REPORT.md`.

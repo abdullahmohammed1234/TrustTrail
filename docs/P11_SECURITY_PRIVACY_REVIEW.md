@@ -15,7 +15,7 @@
 | URL fetch introduced | code review | **Pass** — no new network beyond `/api/investigate` + `/api/health` |
 | Secrets / committed `.env` | tree + `.env.example` only | **Pass** — no secrets in Signal Comparison |
 | Frontend dependency audit | `npm audit --omit=dev` | **Pass** — 0 vulnerabilities reported |
-| Backend dependency audit | `pip-audit` | **Not run** — `pip-audit` not installed in backend venv (informational gap, not a confirmed vulnerability) |
+| Backend dependency audit | `pip-audit` | **Closed in P12** — see `docs/P12_VERIFICATION_REPORT.md` (Flask→3.1.3, flask-cors→6.0.0; pytest advisory residual) |
 | Backend API surface | no new endpoints | **Pass** — Signal Comparison uses existing investigate |
 
 ## Signal Comparison specific

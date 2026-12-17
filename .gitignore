@@ -23,6 +23,10 @@ backend/.venv/
 demo-backend.log
 demo-frontend.log
 
+# Ephemeral audit tooling (P12)
+.tmp-pip-audit/
+docs/p12-screenshots/
+
 # OS / IDE
 .DS_Store
 Thumbs.db
