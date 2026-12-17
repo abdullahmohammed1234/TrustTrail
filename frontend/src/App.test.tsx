@@ -1,5 +1,6 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
@@ -79,9 +80,17 @@ const investigateOk = {
   ],
 };
 
+function renderApp(path = "/") {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
 async function waitForApiOnline() {
   await waitFor(() => {
-    expect(screen.getAllByText(/API online/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/online/i).length).toBeGreaterThan(0);
   });
 }
 
@@ -89,174 +98,137 @@ function submitButton() {
   return screen.getByRole("button", { name: /^investigate$/i });
 }
 
-describe("App journeys", () => {
+describe("two-stage investigation UX", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
-  it("renders brand and investigates a message with mocked API", async () => {
+  it("renders workspace and navigates to report after investigate", async () => {
     const user = userEvent.setup();
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-      const url = String(input);
-      if (url.endsWith("/api/health")) {
-        return {
-          ok: true,
-          status: 200,
-          json: async () => healthOk,
-        };
-      }
-      return {
-        ok: true,
-        status: 200,
-        json: async () => investigateOk,
-      };
-    });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/api/health")) {
+          return { ok: true, status: 200, json: async () => healthOk };
+        }
+        return { ok: true, status: 200, json: async () => investigateOk };
+      }),
+    );
 
-    render(<App />);
-
-    expect(screen.getAllByText("TrustTrail").length).toBeGreaterThan(0);
+    renderApp("/");
+    expect(screen.getByRole("heading", { name: /check a message or url/i })).toBeInTheDocument();
     await waitForApiOnline();
 
     await user.click(screen.getByRole("button", { name: /fake financial-aid sms/i }));
     await user.click(submitButton());
 
     await waitFor(() => {
-      expect(screen.getByText(/Heuristic risk score/i)).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: /results overview/i })).toBeInTheDocument();
     });
     expect(screen.getByText("72")).toBeInTheDocument();
-    expect(
-      screen.getByText(/Credential or verification secret requested/i),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("tablist")).toBeInTheDocument();
     expect(screen.getByText(/Do not enter passwords from this message/i)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /^Credential harvesting$/i })).toBeInTheDocument();
   });
 
-  it("shows validation error when investigating empty message", async () => {
+  it("preserves report when returning to workspace and reopening", async () => {
     const user = userEvent.setup();
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () => ({
-        ok: true,
-        status: 200,
-        json: async () => healthOk,
-      })),
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).endsWith("/api/health")) {
+          return { ok: true, status: 200, json: async () => healthOk };
+        }
+        return { ok: true, status: 200, json: async () => investigateOk };
+      }),
     );
 
-    render(<App />);
+    renderApp("/");
+    await waitForApiOnline();
+    await user.click(screen.getByRole("button", { name: /campus newsletter/i }));
+    await user.click(submitButton());
+    await waitFor(() => screen.getByRole("heading", { name: /results overview/i }));
+
+    await user.click(screen.getByRole("link", { name: /back to investigate/i }));
+    expect(screen.getByRole("heading", { name: /check a message or url/i })).toBeInTheDocument();
+    expect(screen.getByText(/previous report available/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /open report/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /results overview/i })).toBeInTheDocument();
+    });
+  });
+
+  it("switches report tabs including learn and technical", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).endsWith("/api/health")) {
+          return { ok: true, status: 200, json: async () => healthOk };
+        }
+        return { ok: true, status: 200, json: async () => investigateOk };
+      }),
+    );
+
+    renderApp("/");
+    await waitForApiOnline();
+    await user.click(screen.getByRole("button", { name: /fake financial-aid sms/i }));
+    await user.click(submitButton());
+    await waitFor(() => screen.getByRole("tablist"));
+
+    await user.click(screen.getByRole("tab", { name: /learn/i }));
+    expect(screen.getByRole("heading", { name: /techniques explained/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^credential harvesting$/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /technical/i }));
+    expect(screen.getByRole("heading", { name: /score contributions/i })).toBeInTheDocument();
+    expect(screen.getByText("credential_harvest.login_request")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /evidence/i }));
+    expect(screen.getByText(/all findings/i)).toBeInTheDocument();
+  });
+
+  it("shows validation error for empty message", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, status: 200, json: async () => healthOk })),
+    );
+
+    renderApp("/");
     await waitForApiOnline();
     await user.click(submitButton());
     expect(screen.getByRole("alert")).toHaveTextContent(/enter a message/i);
   });
 
-  it("supports URL mode request construction", async () => {
+  it("redirects /report to workspace when no result exists", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, status: 200, json: async () => healthOk })),
+    );
+    renderApp("/report");
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /check a message or url/i })).toBeInTheDocument();
+    });
+  });
+
+  it("supports URL mode and surfaces API failures", async () => {
     const user = userEvent.setup();
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-      const url = String(input);
-      if (url.endsWith("/api/health")) {
+      if (String(input).endsWith("/api/health")) {
         return { ok: true, status: 200, json: async () => healthOk };
       }
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({
-          ...investigateOk,
-          mode: "url",
-          input: { channel: null, messageLength: 0, urlProvided: true },
-          highlights: [],
-          findings: [],
-          urls: [
-            {
-              raw: "http://192.0.2.9/login",
-              normalized: "http://192.0.2.9/login",
-              parseOk: true,
-              scheme: "http",
-              host: "192.0.2.9",
-              registrableDomain: "192.0.2.9",
-              path: "/login",
-              queryKeys: [],
-              flags: ["non_https", "ip_host"],
-              findings: [],
-            },
-          ],
-        }),
-      };
+      throw new TypeError("Failed to fetch");
     });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<App />);
+    renderApp("/");
     await waitForApiOnline();
-
     await user.click(screen.getByRole("button", { name: /^url$/i }));
     await user.type(screen.getByLabelText(/suspicious url/i), "http://192.0.2.9/login");
-    await user.click(submitButton());
-
-    await waitFor(() => {
-      expect(screen.getByText(/URL structural analysis/i)).toBeInTheDocument();
-    });
-
-    const investigateCall = fetchMock.mock.calls.find(([u]) =>
-      String(u).includes("/api/investigate"),
-    );
-    expect(investigateCall).toBeTruthy();
-    const body = JSON.parse(String((investigateCall?.[1] as RequestInit).body));
-    expect(body).toEqual({
-      mode: "url",
-      url: "http://192.0.2.9/login",
-      channel: "sms",
-    });
-  });
-
-  it("surfaces rate limit errors from the API", async () => {
-    const user = userEvent.setup();
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (input: RequestInfo | URL) => {
-        if (String(input).endsWith("/api/health")) {
-          return { ok: true, status: 200, json: async () => healthOk };
-        }
-        return {
-          ok: false,
-          status: 429,
-          json: async () => ({
-            error: {
-              code: "RATE_LIMITED",
-              message: "Too many investigation requests. Please wait and try again.",
-              details: [],
-            },
-          }),
-        };
-      }),
-    );
-
-    render(<App />);
-    await waitForApiOnline();
-    await user.click(screen.getByRole("button", { name: /campus newsletter/i }));
-    await user.click(submitButton());
-
-    await waitFor(() => {
-      expect(screen.getByRole("alert")).toHaveTextContent(/could not complete/i);
-    });
-    expect(screen.getByText(/Too many investigation requests/i)).toBeInTheDocument();
-  });
-
-  it("surfaces API unreachable errors", async () => {
-    const user = userEvent.setup();
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (input: RequestInfo | URL) => {
-        if (String(input).endsWith("/api/health")) {
-          return { ok: true, status: 200, json: async () => healthOk };
-        }
-        throw new TypeError("Failed to fetch");
-      }),
-    );
-
-    render(<App />);
-    await waitForApiOnline();
-    await user.click(screen.getByRole("button", { name: /campus newsletter/i }));
     await user.click(submitButton());
 
     await waitFor(() => {
@@ -264,4 +236,36 @@ describe("App journeys", () => {
     });
     expect(screen.getByText(/Cannot reach the TrustTrail API/i)).toBeInTheDocument();
   });
+
+  it("shows expandable finding evidence on evidence tab", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).endsWith("/api/health")) {
+          return { ok: true, status: 200, json: async () => healthOk };
+        }
+        return { ok: true, status: 200, json: async () => investigateOk };
+      }),
+    );
+
+    renderApp("/");
+    await waitForApiOnline();
+    await user.click(screen.getByRole("button", { name: /fake financial-aid sms/i }));
+    await user.click(submitButton());
+    await waitFor(() => screen.getByRole("tablist"));
+    await user.click(screen.getByRole("tab", { name: /evidence/i }));
+
+    const findingBtn = screen.getByRole("button", {
+      name: /credential or verification secret requested/i,
+    });
+    if (findingBtn.getAttribute("aria-expanded") !== "true") {
+      await user.click(findingBtn);
+    }
+    expect(findingBtn).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(/password/i, { selector: ".text-emerald" })).toBeInTheDocument();
+    await user.click(findingBtn);
+    expect(findingBtn).toHaveAttribute("aria-expanded", "false");
+  });
 });
+

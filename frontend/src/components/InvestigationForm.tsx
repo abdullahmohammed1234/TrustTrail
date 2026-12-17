@@ -141,7 +141,7 @@ export function InvestigationForm({ loading, apiOnline, onSubmit }: Investigatio
           </label>
           <textarea
             id={messageId}
-            className="mt-2 min-h-36 w-full resize-y rounded-xl border border-line bg-obsidian/70 px-3 py-3 text-sm leading-relaxed text-ink placeholder:text-mist/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald sm:min-h-40"
+            className="mt-2 min-h-32 w-full resize-y rounded-xl border border-line bg-obsidian/70 px-3 py-3 text-sm leading-relaxed text-ink placeholder:text-mist/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald sm:min-h-36"
             placeholder="Paste an SMS, email body, or chat message…"
             value={message}
             maxLength={MAX_MESSAGE_CHARS}
