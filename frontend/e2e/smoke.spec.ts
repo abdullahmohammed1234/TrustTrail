@@ -90,6 +90,7 @@ test.describe("TrustTrail smoke", () => {
       .click();
     await expect(page.getByText(/feedback/i).first()).toBeVisible();
     await expect(page.getByText(/recommended protective action/i)).toBeVisible();
+    await expect(page.getByRole("heading", { name: /scenario complete/i })).toHaveCount(0);
     await page.getByRole("button", { name: /continue to next decision/i }).click();
     await expect(page.getByText(/situation/i).first()).toBeVisible();
   });

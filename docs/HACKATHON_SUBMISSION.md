@@ -17,11 +17,11 @@ Don't just detect suspicious messages. Understand the threat.
 
 ## One-line positioning
 
-An explainable, privacy-conscious student safety platform that connects scam investigation, practical response, and interactive digital-safety education.
+A student-focused cybersecurity investigation and education platform that helps students analyze suspicious messages, understand manipulation and consequences, and practice safer decisions.
 
 ## Problem
 
-Students regularly receive suspicious digital communications: phishing SMS, fake scholarship portals, tuition-payment scams, fraudulent internships, and marketplace social engineering. Existing tools often give opaque scores, require invasive inbox integrations, or assume security expertise students do not have.
+Students regularly receive suspicious digital communications: phishing SMS, fake scholarship portals, tuition-payment scams, fraudulent internships, and marketplace social engineering. Existing tools often give opaque scores, require invasive inbox integrations, or assume security expertise students do not have — and detection alone may not teach how to respond.
 
 ## Target audience
 
@@ -29,25 +29,26 @@ University and college students, plus peer mentors who help classmates triage su
 
 ## Solution
 
-**Landing → Investigate → Understand Evidence → Evidence-to-Impact → Act → Learn**
+**Investigate → Understand → Practice → Protect**
 
 1. **Workspace** (`/investigate`) — paste a message or URL, or load a curated student demo scenario.
-2. **Report** (`/report`) — overview, evidence, **Evidence-to-Impact Trail**, Action Center, learn, detection transparency, technical details.
-3. **Academy** (`/academy`) — Spot-the-Scam challenges with **Signal Comparison** (pedagogical key vs live API; discrepancy explanations) and session-only learning recap.
+2. **Report** (`/report`) — evidence, **Manipulation Map**, **Evidence-to-Impact Trail**, Action Center, Transparency, Learn.
+3. **Academy** (`/academy`) — Spot-the-Scam + **Signal Comparison** (pedagogy vs live API; engine is not ground truth).
+4. **Student Safety Simulator** (`/academy/simulator`) — branching decisions with constructive feedback (session-only).
 
-Analysis is deterministic and evidence-backed. Results and Academy progress are held in memory only for the session.
+Analysis is deterministic and evidence-backed. Results and learning progress are held in memory only for the session.
 
 ## Originality (honest)
 
 Relative to a conventional phishing score widget, TrustTrail adds:
 - Student-specific synthetic scenarios
 - Explainable evidence with quotes
-- Evidence-to-Impact Trail (signal → technique → possible consequence → safer response)
+- Evidence-to-Impact Trail + Manipulation Map (signal → technique → possible consequence → safer response)
 - Practical Action Center steps grounded in findings
-- Interactive Academy with pedagogy ↔ engine comparison (engine is not ground truth)
+- Interactive Academy + Safety Simulator (pedagogy ≠ engine ground truth)
 - Privacy-by-architecture investigation (no persistence, no URL fetch)
 
-These differentiators are **product-design claims**, not proven “globally unique” inventions.
+These differentiators are **product-design claims**, not proven “globally unique” inventions. See `docs/P20_COMPETITIVE_DIFFERENTIATION.md`.
 
 ## How to run for judges / demo
 
@@ -61,8 +62,9 @@ TrustTrail is **not publicly deployed**. Evaluate locally via the GitHub reposit
 Frontend: http://127.0.0.1:5173  
 Backend health: http://127.0.0.1:5000/api/health  
 
-Spoken demo: `docs/DEMO_SCRIPT.md` (scholarship-first, ~2–3 min).  
-Screenshots: `submission-assets/` (captured from the live local app).  
+Spoken demo: `docs/FINAL_DEMO_SCRIPT.md` (~2–3 min).  
+Recording checklist: `docs/FINAL_DEMO_RECORDING_CHECKLIST.md`.  
+Screenshots: `submission-assets/` (`01`–`12`, live local capture).  
 **Video:** not claimed unless a recording is attached separately to the submission form.
 
 ## Technology stack
@@ -86,9 +88,9 @@ Screenshots: `submission-assets/` (captured from the live local app).
 | Intended | Demonstrated |
 |---|---|
 | Help students slow down and verify independently | Working local product + synthetic scenarios + safety guide |
-| Teach recognition via Academy | Interactive challenges + Signal Comparison + session recap |
-| Measure learning gains | **Not demonstrated** — evaluation plan only (`docs/P14_EDUCATION_AND_IMPACT_AUDIT.md`) |
-| Informal student usability interviews | **Not collected in P17** — future evaluation only |
+| Teach recognition via Academy / Simulator | Challenges, Signal Comparison, branching Safety Simulator |
+| Measure learning gains | **Not measured** — P19 protocol only; **0 participants** |
+| Informal student usability interviews | **Not collected** — evaluation conducted: **No** |
 
 Do not invent prevented scams, user counts, testimonials, or accuracy rates.
 
@@ -107,7 +109,8 @@ TrustTrail was developed with assistance from **Cursor Agent** (and related AI c
 ## Main features (summary)
 
 - Evidence-backed investigation + Unicode-safe highlights  
-- Evidence-to-Impact Trail  
+- Evidence-to-Impact Trail + Manipulation Map  
 - Action Center + Detection Transparency  
-- Academy Signal Comparison + session learning recap  
+- Academy Signal Comparison + Student Safety Simulator  
 - Privacy-first local architecture  
+

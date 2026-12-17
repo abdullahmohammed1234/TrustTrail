@@ -1,5 +1,8 @@
 # TrustTrail — Demo Script (≈2–3 minutes)
 
+**Preferred final narration:** `docs/FINAL_DEMO_SCRIPT.md`  
+**Recording checklist:** `docs/FINAL_DEMO_RECORDING_CHECKLIST.md`
+
 **Mode:** Local demonstration only (not publicly deployed).  
 Use the **actual running application**. Do not narrate fabricated results.
 

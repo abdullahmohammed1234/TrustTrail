@@ -1,4 +1,4 @@
-# Submission assets
+# Submission assets (P21)
 
 Screenshots captured from the **actual locally running** TrustTrail app (Vite + Flask).  
 TrustTrail is **not publicly deployed** for this submission.
@@ -7,20 +7,22 @@ Recapture (servers must already be up):
 
 ```powershell
 cd frontend
-node scripts/capture-p17-screenshots.mjs
+node scripts/capture-p21-screenshots.mjs
 ```
 
 | File | Contents |
 |---|---|
 | `01-landing.png` | Landing page (desktop) |
-| `02-investigate-workspace.png` | Investigation workspace |
-| `03-report-overview.png` | Report overview with Impact preview (scholarship scenario) |
-| `04-report-evidence.png` | Evidence tab |
-| `05-report-impact-trail.png` | Full Evidence-to-Impact Trail |
-| `06-report-action-center.png` | Action Center |
-| `07-report-transparency.png` | Detection Transparency Center |
-| `08-academy-challenge.png` | Academy challenge (pre-submit) |
-| `09-signal-comparison.png` | Completed Signal Comparison |
-| `10-mobile-landing.png` | Landing at 390×844 |
+| `02-investigation.png` | Investigation workspace |
+| `03-report-evidence.png` | Evidence tab (scholarship scenario) |
+| `04-evidence-to-impact.png` | Evidence-to-Impact Trail |
+| `05-manipulation-map.png` | Manipulation Map |
+| `06-action-center.png` | Action Center |
+| `07-signal-comparison.png` | Academy Signal Comparison |
+| `08-academy.png` | Academy hub |
+| `09-simulator-start.png` | Student Safety Simulator hub |
+| `10-simulator-decision-feedback.png` | Simulator decision feedback |
+| `11-simulator-completion.png` | Simulator scenario complete |
+| `12-mobile-experience.png` | Simulator hub at 390×844 |
 
-Do not edit images to invent functionality. Older P6 files (`05-report-learn.png`, etc.) may be removed when replaced by the P17 set.
+Do not edit images to invent functionality. Files are tracked in Git (not gitignored).

@@ -1,8 +1,10 @@
 # TrustTrail — Local Demo Guide
 
-TrustTrail Academy includes **Signal Comparison**: after selecting indicators on a challenge, the same synthetic message is sent to live `/api/investigate`. Pedagogical feedback and engine findings are shown side-by-side and are not interchangeable.
+TrustTrail Academy includes **Signal Comparison** and the **Student Safety Simulator**. After selecting indicators on a challenge, the same synthetic message is sent to live `/api/investigate`. Pedagogical feedback and engine findings are shown side-by-side and are not interchangeable. Simulator teaching keys are also pedagogical — not engine ground truth.
 
 TrustTrail is demonstrated **locally**. There is **no public deployment** for this submission.
+
+Judge demo: `docs/FINAL_DEMO_SCRIPT.md`. Screenshots: `submission-assets/`.
 
 ## Prerequisites
 

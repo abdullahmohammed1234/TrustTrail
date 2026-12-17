@@ -52,15 +52,29 @@ export function SimulatorScenarioPage() {
       completesScenario: completes,
     });
     setPathChoices((prev) => [...prev, choice]);
-    if (completes) {
-      setFinished(true);
-    }
+    // Do not flip to the summary until the learner has read terminal feedback.
   }
 
   function continueNext() {
-    if (!selected?.nextStageId) return;
-    setStageId(selected.nextStageId);
+    if (!selected) return;
+    if (selected.nextStageId) {
+      setStageId(selected.nextStageId);
+      setSelected(null);
+      return;
+    }
+    setFinished(true);
+  }
+
+  function restartScenario() {
+    if (!scenario) return;
+    setStageId(scenario.stages[0]?.id ?? "");
     setSelected(null);
+    setPathChoices([]);
+    setFinished(false);
+    setEngineBusy(false);
+    setEngineError(null);
+    setShowEngine(false);
+    setLiveTrail(null);
   }
 
   async function runLiveInvestigation() {
@@ -134,7 +148,7 @@ export function SimulatorScenarioPage() {
                   <li key={choice.id}>
                     <button
                       type="button"
-                      className="w-full rounded-xl border border-line bg-charcoal/40 px-4 py-3 text-left text-sm text-ink transition hover:border-emerald/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald"
+                      className="w-full break-words rounded-xl border border-line bg-charcoal/40 px-4 py-3 text-left text-sm text-ink transition hover:border-emerald/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald"
                       onClick={() => onChoose(choice)}
                     >
                       {choice.label}
@@ -187,11 +201,11 @@ export function SimulatorScenarioPage() {
                   </div>
                 </dl>
 
-                {selected.nextStageId ? (
-                  <button type="button" className="btn-primary mt-5" onClick={continueNext}>
-                    Continue to next decision
-                  </button>
-                ) : null}
+                <button type="button" className="btn-primary mt-5" onClick={continueNext}>
+                  {selected.nextStageId
+                    ? "Continue to next decision"
+                    : "See scenario summary"}
+                </button>
               </div>
             )}
           </section>
@@ -225,6 +239,9 @@ export function SimulatorScenarioPage() {
                 onClick={() => void runLiveInvestigation()}
               >
                 {engineBusy ? "Running live investigation…" : "Investigate this message with TrustTrail"}
+              </button>
+              <button type="button" className="btn-secondary" onClick={restartScenario}>
+                Retry this scenario
               </button>
               {scenario.relatedChallengeId ? (
                 <Link

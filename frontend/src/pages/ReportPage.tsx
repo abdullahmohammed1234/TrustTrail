@@ -244,6 +244,13 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
             label: "Impact Trail",
             panel: (
               <div className="space-y-8">
+                <p className="text-sm leading-relaxed text-mist">
+                  The <strong className="font-semibold text-ink">Manipulation Map</strong> groups
+                  related findings into relationship clusters. The{" "}
+                  <strong className="font-semibold text-ink">Evidence-to-Impact Trail</strong> below
+                  lists each observed signal in detail. Both views use the same educational mapping
+                  — neither invents findings beyond the API result.
+                </p>
                 <ManipulationMap model={manipulationMap} />
                 <EvidenceImpactTrail model={impactTrail} />
               </div>

@@ -2,7 +2,11 @@
 
 **Don't just detect suspicious messages. Understand the threat.**
 
-TrustTrail is an **explainable, privacy-conscious student safety platform** for university students. It connects **scam investigation**, an **Evidence-to-Impact Trail** / **Manipulation Map**, **practical next steps**, a **Student Safety Simulator**, and **Academy learning** — without storing private messages, fetching submitted URLs, or claiming confirmed malice.
+TrustTrail is a **student-focused cybersecurity investigation and education platform** that helps students analyze suspicious messages, understand manipulation techniques and potential consequences, and practice safer decisions through realistic interactive scenarios — without storing private messages, fetching submitted URLs, or claiming confirmed malice.
+
+**Who it helps:** university and college students (and peer mentors who triage suspicious messages with them).  
+**Problem:** scholarship, employment, campus-account, and marketplace scams that look convincing and demand fast action.  
+**Distinctive approach:** **Investigate → Understand → Practice → Protect** — evidence-backed findings, human-impact explanation (Impact Trail + Manipulation Map), and branching Safety Simulator practice. Runtime detection is **deterministic heuristics**, not an AI/LLM model.
 
 **Primary category:** Cybersecurity & Digital Privacy · **Secondary:** Education & Learning Innovation
 
@@ -16,7 +20,7 @@ TrustTrail is an **explainable, privacy-conscious student safety platform** for 
 | Findings without human stakes | **Manipulation Map** groups evidence → tactic → consequence → action |
 | Often retains or fetches data | No accounts, no DB, no message history, no URL fetch |
 
-**Intended impact:** help students slow down and verify independently. **Demonstrated:** working local product, synthetic scenarios, Academy + safety guide. **Not demonstrated:** measured learning gains, prevented-scam statistics, or real-world accuracy benchmarks.
+**Intended impact:** help students slow down and verify independently. **Demonstrated:** working local product, synthetic scenarios, Simulator + Academy, screenshots from the live app. **Not demonstrated:** measured learning gains (P19: 0 participants), prevented-scam statistics, or real-world accuracy benchmarks.
 
 ---
 
@@ -27,7 +31,11 @@ TrustTrail is an **explainable, privacy-conscious student safety platform** for 
 .\Check-DemoHealth.ps1
 ```
 
-Then open http://127.0.0.1:5173/ and follow `docs/DEMO_SCRIPT.md` (~2–3 min). Screenshots: `submission-assets/`.
+Then open http://127.0.0.1:5173/.
+
+- **Demo narration:** `docs/FINAL_DEMO_SCRIPT.md` (~2–3 min) · recording checklist: `docs/FINAL_DEMO_RECORDING_CHECKLIST.md`
+- **Screenshots:** `submission-assets/` (`01`–`12`, captured from the live local app)
+- **Video:** not claimed unless a separate recording is attached to the submission form
 
 ## Product experience
 
@@ -211,15 +219,19 @@ Academy challenges ask learners to spot indicators **before** results. Submit ru
 
 Overlap is informational only. The engine is **not** ground truth for the quiz. API failure keeps educational feedback and does **not** invent engine results.
 
-### Evidence-to-Impact Trail
+### Evidence-to-Impact Trail & Manipulation Map
 
-Report **Impact** tab maps each returned finding to an educational trail: observed signal → possible manipulation → potential student impact → safer response. Interpretations are cautious and separate from the Action Center checklist.
+Report **Impact** tab maps each returned finding to an educational trail: observed signal → possible manipulation → potential student impact → safer response. The **Manipulation Map** groups related findings into relationship clusters. Interpretations are cautious and separate from the Action Center checklist.
 
 ## AI assistance disclosure
 
 Development used **Cursor Agent** (and related AI coding assistance where applicable). The **runtime detection engine is deterministic and does not use an AI/LLM**. Not all source was independently handwritten.
 
 ## Testing
+
+Latest local verification (P21): **59** pytest · **53** Vitest · **54** Playwright · production build OK · npm audit (`--omit=dev`) 0 · oxlint warnings only.  
+Illustrative corpus (35 cases): TP/FP/TN/FN = **17/0/14/4** (synthetic only).  
+`pip-audit`: residual **pytest 8.3.5** advisory only (documented; not retuned for cosmetics).
 
 ```bash
 # Backend
@@ -246,8 +258,11 @@ npm run test:e2e
 | `docs/API_CONTRACT.md` | Wire schemas |
 | `docs/EVALUATION_CORPUS.md` | Illustrative corpus methodology |
 | `docs/LOCAL_DEMO.md` | Local startup, health check, video checklist |
-| `docs/DEMO_SCRIPT.md` | Live demo script + checklist |
+| `docs/FINAL_DEMO_SCRIPT.md` | Final 2–3 min judge narration |
+| `docs/FINAL_DEMO_RECORDING_CHECKLIST.md` | Recording checklist (video not claimed) |
+| `docs/DEMO_SCRIPT.md` | Legacy demo script pointer |
 | `docs/HACKATHON_SUBMISSION.md` | Draft submission copy |
+| `docs/P21_FINAL_COMPETITION_READINESS.md` | Final readiness report |
 | `docs/P13_ORIGINALITY_AUDIT.md` | Originality / Evidence-to-Impact |
 | `docs/P14_EDUCATION_AND_IMPACT_AUDIT.md` | Education + evaluation plan |
 | `docs/P15_PRESENTATION_AUDIT.md` | Presentation notes |
