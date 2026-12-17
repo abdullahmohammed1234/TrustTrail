@@ -61,3 +61,4 @@ The two false negatives are **URL-only** fixtures (`suspicious_url_ip`, `suspici
 - Do not invent metrics in docs or submission text.
 - Do not adjust detection weights solely to improve corpus scores.
 - Prefer citing qualitative demos and rule transparency over percentage claims.
+- TrustTrail is demonstrated locally for this competition submission — corpus metrics are not a hosted-service SLA.

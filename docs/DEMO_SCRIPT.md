@@ -1,72 +1,76 @@
 # TrustTrail — Demo Script (≈2–3 minutes)
 
-Use the **actual running application** (Vite frontend + Flask backend). Do not narrate fabricated results.
+**Mode:** Local demonstration only (not publicly deployed).  
+Use the **actual running application**. Do not narrate fabricated results.
 
 ## Pre-demo checklist
 
-- [ ] Backend running at `http://127.0.0.1:5000` (`cd backend && .\.venv\Scripts\python wsgi.py`)
-- [ ] Frontend running at `http://127.0.0.1:5173` (`cd frontend && npm run dev`)
-- [ ] Browser opens on the **landing page** (`/`); hard-refresh once
+- [ ] One-time setup complete (`docs/LOCAL_DEMO.md`)
+- [ ] `.\Start-Demo.ps1` **or** manual Flask + Vite running
+- [ ] `.\Check-DemoHealth.ps1` shows all PASS
+- [ ] Browser open to http://127.0.0.1:5173/ (hard-refresh once)
 - [ ] Landing CTA reaches `/investigate`; header shows **API online**
-- [ ] Demo scenarios visible (Campus newsletter, Fake account suspension, Fake scholarship fee, Fraudulent internship, Marketplace payment scam, IP-literal URL)
+- [ ] Demo scenarios visible (including Campus newsletter, Fake account suspension, Fake scholarship fee, IP-literal URL, Emoji urgency)
 - [ ] Optional backup: `submission-assets/` screenshots if live UI fails
 
-## Exact examples to use
+## Exact examples to use (2–3 minutes)
 
-| Order | UI scenario | Expected teaching point |
+| Order | UI scenario | Teaching point |
 |---|---|---|
-| 1 | **Campus newsletter** | Few/no indicators; calm copy; TrustTrail is not “always suspicious” |
-| 2 | **Fake account suspension** | Urgency + shortener + password/OTP request + highlights |
-| 3 | **IP-literal URL** | Structural URL analysis without fetching |
-| Optional | **Fake scholarship fee** / **Marketplace payment scam** | Payment pressure clusters if time remains |
+| 1 | **Campus newsletter** | Benign; few/no indicators; low score ≠ “safe forever” |
+| 2 | **Fake account suspension** | Urgency + shortener + credential request + evidence highlights |
+| 3 | **Fake scholarship fee** *or* **IP-literal URL** | Payment pressure *or* structural URL analysis without fetching |
 
-## Spoken flow (2–3 minutes)
+## Spoken flow
 
-### 1. Landing (≈20s)
+### 1. Problem & why TrustTrail (≈25s) — landing `/`
 
-Open `/`.
-
-> Students get phishing that looks like financial aid, IT desks, and tuition deadlines. Opaque “risk scores” don’t teach what to look for. TrustTrail is evidence-first investigation — without storing private messages.
+> Students get phishing that looks like financial aid, IT desks, scholarships, and marketplace buyers. Opaque risk scores don’t teach what to look for, and many tools want inbox access. TrustTrail is a privacy-first investigation workbench: evidence you can see, without storing private messages.
 
 Click **Investigate a message**.
 
-### 2. Workspace (≈15s)
+### 2. What makes it different (≈15s) — workspace `/investigate`
 
-On `/investigate`, point out:
+Point out:
 
-- Message / URL modes
-- Demo scenarios with short descriptions
-- Privacy line: not stored; URLs never visited
-- API status indicator
+- Message / URL modes and demo scenarios
+- “Not stored / URLs never visited”
+- API online indicator
+- Heuristic framing — indicators, not courtroom verdicts
 
 ### 3. Benign example (≈25s)
 
-Click **Campus newsletter** → **Investigate**.
+**Campus newsletter** → **Investigate**.
 
-> Mostly informational. A low score is **not** a safety guarantee—it means few heuristic indicators fired. That honesty matters.
+> Mostly informational. A low score means few heuristics fired — **not** a safety guarantee. That honesty matters.
 
-### 4. Suspicious student message (≈45s)
+### 4. Scam example A (≈40s)
 
-**New investigation**, then **Fake account suspension** → **Investigate**.
+**New investigation** → **Fake account suspension** → **Investigate**.
 
-Walk the tabbed report:
+Walk the report:
 
-- Overview: heuristic risk score + key findings (not a probability)
+- Overview: heuristic score + key findings (not a probability)
 - Evidence: highlighted spans in context
-- Recommendations / Learn: actions and technique education
+- Recommendations: what a student should do next
+- Optionally Learn: technique education
 
-> Every finding cites evidence you can see. Suspicious indicators—not a courtroom verdict.
+> Every finding cites evidence. Suspicious indicators — not confirmed malice.
 
-### 5. Suspicious URL (≈25s)
+### 5. Scam example B (≈25s)
 
-Back to investigate → **IP-literal URL** → **Investigate** → Technical tab.
+**Fake scholarship fee** (payment pressure) **or** **IP-literal URL** → Technical tab.
 
-> Structure only. No page fetch. No live threat intel theater.
+> Structure and language only. No page fetch. No live threat-intel theater.
 
-### 6. Close (≈15s)
+### 6. Privacy & limits (≈15s)
 
-> Transparent scoring, educational explanations, no database, no URL fetch. Built for cybersecurity and digital privacy with a student-focused angle.
+> No accounts, no database, no message history. Deterministic heuristics — not AI detection. A high score still means “investigate carefully,” not “proven criminal.”
+
+## Video recording
+
+Follow the checklist in `docs/LOCAL_DEMO.md`. Do not claim a video exists until it has been recorded.
 
 ## Backup if live demo fails
 
-Use `submission-assets/01-landing.png` through `06-mobile-landing.png` and narrate the same story from screenshots.
+Narrate from `submission-assets/01-landing.png` … `06-mobile-landing.png`.

@@ -67,6 +67,15 @@ export const EXAMPLE_SCENARIOS: ExampleScenario[] = [
     mode: "url",
     url: "http://192.0.2.9/login",
   },
+  {
+    id: "emoji",
+    title: "Emoji urgency",
+    description: "Unicode/emoji before matched phrases — highlight offset sanity check.",
+    mode: "message",
+    channel: "sms",
+    message:
+      "🚨 URGENT: Act now within 24 hours and reply with your password to keep your portal open.",
+  },
 ];
 
 export const MAX_MESSAGE_CHARS = 8000;

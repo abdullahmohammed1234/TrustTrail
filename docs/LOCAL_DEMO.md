@@ -1,0 +1,112 @@
+# TrustTrail — Local Demo Guide (P7)
+
+TrustTrail is demonstrated **locally**. There is **no public deployment** for this submission.
+
+## Prerequisites
+
+- Windows with PowerShell 5.1+ (or PowerShell 7+)
+- Python 3.11+ on `PATH`
+- Node.js 20+ and npm on `PATH`
+- One-time dependency setup (below)
+
+## One-time setup
+
+```powershell
+# Backend
+cd backend
+python -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+cd ..
+
+# Frontend
+cd frontend
+copy .env.example .env
+npm install
+cd ..
+```
+
+`Start-Demo.ps1` will **not** install packages for you. It fails with clear instructions if the venv or `node_modules` are missing.
+
+## Start both servers
+
+From the repository root:
+
+```powershell
+.\Start-Demo.ps1
+```
+
+Expected URLs:
+
+| Service | URL |
+|---|---|
+| Frontend | http://127.0.0.1:5173 |
+| Backend health | http://127.0.0.1:5000/api/health |
+
+Press **Enter** (or Ctrl+C) in that terminal to stop both processes.
+
+If ports `5000` or `5173` are already in use, either stop those processes or skip the launcher and run `.\Check-DemoHealth.ps1` against the existing servers.
+
+### Manual alternative
+
+```powershell
+# Terminal A
+cd backend
+.\.venv\Scripts\python wsgi.py
+
+# Terminal B
+cd frontend
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+## Pre-demo health check
+
+With both servers already running:
+
+```powershell
+.\Check-DemoHealth.ps1
+```
+
+This verifies:
+
+- `/api/health` responds
+- Frontend is reachable
+- `VITE_API_BASE_URL` is configured
+- `/api/investigate` returns a genuine report
+- Required demo scenario titles exist in `frontend/src/lib/examples.ts`
+
+Diagnostics never print submitted message bodies.
+
+## Demo scenarios
+
+Load these from the investigation workspace (each calls the live Flask API):
+
+1. Campus newsletter (benign)
+2. Fake account suspension
+3. Fake scholarship fee
+4. Fraudulent internship
+5. Marketplace payment scam
+6. IP-literal URL
+7. Emoji urgency (Unicode)
+
+## Video recording checklist
+
+Record only when ready. Do **not** claim a video exists until captured.
+
+- [ ] Run `.\Check-DemoHealth.ps1` — all PASS
+- [ ] Browser hard-refresh on http://127.0.0.1:5173/
+- [ ] Show landing → Investigate CTA
+- [ ] Benign: Campus newsletter → report (low/info honesty)
+- [ ] Scam A: Fake account suspension → Overview + Evidence
+- [ ] Scam B: Fake scholarship fee **or** IP-literal URL → Recommendations/Technical
+- [ ] Mention privacy: no storage, no URL fetch, heuristic ≠ confirmed malice
+- [ ] Optional: briefly open `/privacy` or `/how-it-works`
+- [ ] Export/upload the recording to the competition portal
+
+## Screenshots
+
+P6/P7 screenshots live in `submission-assets/` (`01-landing.png` … `06-mobile-landing.png`).
+
+## Honest submission language
+
+Use: “runs locally for demo / evaluation.”  
+Do **not** invent a public application URL.

@@ -19,6 +19,10 @@ backend/.venv/
 !.env.example
 !**/.env.example
 
+# Local demo launcher logs
+demo-backend.log
+demo-frontend.log
+
 # OS / IDE
 .DS_Store
 Thumbs.db

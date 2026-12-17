@@ -1,0 +1,241 @@
+﻿<#
+.SYNOPSIS
+  Start TrustTrail locally for hackathon demos (Flask + Vite).
+
+.DESCRIPTION
+  Checks prerequisites, verifies the backend venv and frontend install exist,
+  starts both servers, prints URLs, and stops them on Ctrl+C / Enter.
+
+  Does NOT install packages or modify the user environment.
+
+.EXAMPLE
+  .\Start-Demo.ps1
+#>
+
+[CmdletBinding()]
+param(
+  [string]$ApiHost = "127.0.0.1",
+  [int]$ApiPort = 5000,
+  [string]$UiHost = "127.0.0.1",
+  [int]$UiPort = 5173
+)
+
+$ErrorActionPreference = "Stop"
+$Root = $PSScriptRoot
+$BackendDir = Join-Path $Root "backend"
+$FrontendDir = Join-Path $Root "frontend"
+$VenvPython = Join-Path $BackendDir ".venv\Scripts\python.exe"
+$ApiUrl = "http://${ApiHost}:${ApiPort}"
+$UiUrl = "http://${UiHost}:${UiPort}"
+
+function Write-Step([string]$Message) {
+  Write-Host ""
+  Write-Host "==> $Message" -ForegroundColor Cyan
+}
+
+function Write-Fail([string]$Message) {
+  Write-Host "ERROR: $Message" -ForegroundColor Red
+}
+
+function Test-Command([string]$Name) {
+  return [bool](Get-Command $Name -ErrorAction SilentlyContinue)
+}
+
+function Test-TcpOpen([string]$TargetHost, [int]$Port) {
+  try {
+    $client = New-Object System.Net.Sockets.TcpClient
+    $iar = $client.BeginConnect($TargetHost, $Port, $null, $null)
+    $ok = $iar.AsyncWaitHandle.WaitOne(400)
+    if ($ok -and $client.Connected) {
+      $client.EndConnect($iar) | Out-Null
+      $client.Close()
+      return $true
+    }
+    $client.Close()
+  } catch {
+    return $false
+  }
+  return $false
+}
+
+Write-Host "TrustTrail local demo launcher" -ForegroundColor Green
+Write-Host "Repository: $Root"
+
+Write-Step "Checking prerequisites"
+if (-not (Test-Command "python")) {
+  Write-Fail "Python was not found on PATH. Install Python 3.11+ and retry."
+  exit 1
+}
+if (-not (Test-Command "node")) {
+  Write-Fail "Node.js was not found on PATH. Install Node.js 20+ and retry."
+  exit 1
+}
+if (-not (Test-Command "npm")) {
+  Write-Fail "npm was not found on PATH. Reinstall Node.js (includes npm) and retry."
+  exit 1
+}
+
+$pythonVersion = (& python --version 2>&1 | Out-String).Trim()
+$nodeVersion = (& node --version 2>&1 | Out-String).Trim()
+$npmVersion = (& npm --version 2>&1 | Out-String).Trim()
+Write-Host "  Python: $pythonVersion"
+Write-Host "  Node:   $nodeVersion"
+Write-Host "  npm:    $npmVersion"
+
+Write-Step "Verifying backend virtual environment"
+if (-not (Test-Path $VenvPython)) {
+  Write-Fail "Missing backend\.venv. Create it first (no silent install from this script):"
+  Write-Host "  cd backend"
+  Write-Host "  python -m venv .venv"
+  Write-Host "  .\.venv\Scripts\pip install -r requirements.txt"
+  exit 1
+}
+
+Push-Location $BackendDir
+try {
+  & $VenvPython -c "import flask; import app"
+  if ($LASTEXITCODE -ne 0) { throw "import failed" }
+} catch {
+  Pop-Location
+  Write-Fail "Backend venv exists but Flask/app import failed. Install requirements:"
+  Write-Host "  cd backend"
+  Write-Host "  .\.venv\Scripts\pip install -r requirements.txt"
+  exit 1
+}
+Pop-Location
+Write-Host "  Backend venv OK ($VenvPython)"
+
+Write-Step "Verifying frontend dependencies"
+$nodeModules = Join-Path $FrontendDir "node_modules"
+if (-not (Test-Path $nodeModules)) {
+  Write-Fail "Missing frontend\node_modules. Install dependencies first:"
+  Write-Host "  cd frontend"
+  Write-Host "  npm install"
+  exit 1
+}
+$envFile = Join-Path $FrontendDir ".env"
+$envExample = Join-Path $FrontendDir ".env.example"
+if (-not (Test-Path $envFile)) {
+  if (Test-Path $envExample) {
+    Copy-Item $envExample $envFile
+    Write-Host "  Created frontend\.env from .env.example"
+  } else {
+    Write-Fail "frontend\.env is missing and .env.example was not found."
+    exit 1
+  }
+} else {
+  Write-Host "  frontend\.env present"
+}
+Write-Host "  Frontend node_modules OK"
+
+if (Test-TcpOpen $ApiHost $ApiPort) {
+  Write-Fail "Port $ApiPort is already in use on $ApiHost. Stop the existing process or change -ApiPort."
+  exit 1
+}
+if (Test-TcpOpen $UiHost $UiPort) {
+  Write-Fail "Port $UiPort is already in use on $UiHost. Stop the existing process or change -UiPort."
+  exit 1
+}
+
+Write-Step "Starting Flask backend"
+$backendLog = Join-Path $Root "demo-backend.log"
+$frontendLog = Join-Path $Root "demo-frontend.log"
+Remove-Item $backendLog, $frontendLog -ErrorAction SilentlyContinue
+
+$backend = Start-Process `
+  -FilePath $VenvPython `
+  -ArgumentList "wsgi.py" `
+  -WorkingDirectory $BackendDir `
+  -RedirectStandardOutput $backendLog `
+  -RedirectStandardError $backendLog `
+  -PassThru `
+  -WindowStyle Hidden
+
+Write-Step "Starting Vite frontend"
+$frontend = Start-Process `
+  -FilePath "cmd.exe" `
+  -ArgumentList @("/c", "npm run dev -- --host $UiHost --port $UiPort") `
+  -WorkingDirectory $FrontendDir `
+  -RedirectStandardOutput $frontendLog `
+  -RedirectStandardError $frontendLog `
+  -PassThru `
+  -WindowStyle Hidden
+
+function Stop-DemoProcesses {
+  Write-Host ""
+  Write-Host "Stopping demo processes…" -ForegroundColor Yellow
+  foreach ($proc in @($frontend, $backend)) {
+    if ($null -eq $proc) { continue }
+    try {
+      if (-not $proc.HasExited) {
+        Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+      }
+    } catch { }
+  }
+  # Vite often spawns a child node process; best-effort cleanup by port.
+  foreach ($port in @($ApiPort, $UiPort)) {
+    try {
+      $conns = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
+      foreach ($c in $conns) {
+        Stop-Process -Id $c.OwningProcess -Force -ErrorAction SilentlyContinue
+      }
+    } catch { }
+  }
+}
+
+$readyApi = $false
+$readyUi = $false
+$deadline = (Get-Date).AddSeconds(45)
+Write-Step "Waiting for servers"
+while ((Get-Date) -lt $deadline) {
+  if ($backend.HasExited) {
+    Write-Fail "Backend exited early. See $backendLog"
+    Stop-DemoProcesses
+    exit 1
+  }
+  if ($frontend.HasExited) {
+    Write-Fail "Frontend exited early. See $frontendLog"
+    Stop-DemoProcesses
+    exit 1
+  }
+  if (-not $readyApi) {
+    try {
+      $health = Invoke-RestMethod -Uri "$ApiUrl/api/health" -TimeoutSec 2
+      if ($health.status -eq "ok") { $readyApi = $true }
+    } catch { }
+  }
+  if (-not $readyUi) {
+    try {
+      $resp = Invoke-WebRequest -Uri $UiUrl -UseBasicParsing -TimeoutSec 2
+      if ($resp.StatusCode -ge 200 -and $resp.StatusCode -lt 500) { $readyUi = $true }
+    } catch { }
+  }
+  if ($readyApi -and $readyUi) { break }
+  Start-Sleep -Milliseconds 500
+}
+
+if (-not $readyApi -or -not $readyUi) {
+  Write-Fail "Timed out waiting for servers (API ready=$readyApi, UI ready=$readyUi)."
+  Write-Host "  Backend log:  $backendLog"
+  Write-Host "  Frontend log: $frontendLog"
+  Stop-DemoProcesses
+  exit 1
+}
+
+Write-Host ""
+Write-Host "TrustTrail is ready for local demo" -ForegroundColor Green
+Write-Host "  Frontend: $UiUrl"
+Write-Host "  Backend:  $ApiUrl/api/health"
+Write-Host "  Logs:     $backendLog | $frontendLog"
+Write-Host ""
+Write-Host "Optional pre-demo check:"
+Write-Host "  .\Check-DemoHealth.ps1"
+Write-Host ""
+Write-Host "Press Enter to stop both servers (or Ctrl+C)." -ForegroundColor Yellow
+
+try {
+  [void](Read-Host)
+} finally {
+  Stop-DemoProcesses
+  Write-Host "Demo stopped." -ForegroundColor Green
+}

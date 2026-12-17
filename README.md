@@ -38,7 +38,7 @@ Students are frequent targets of phishing and social-engineering campaigns: fake
 │  SPA (+ _redirects)  │ ◄────────────────── │  Deterministic detection │
 └──────────────────────┘   investigation     │  (no DB, no URL fetch)   │
                                              └──────────────────────────┘
-Local demo: Vite (:5173) + Flask (:5000). Public deploy is optional / planned.
+Local demo only: Vite (:5173) + Flask (:5000). Not publicly deployed.
 ```
 
 ## Core capabilities
@@ -83,41 +83,55 @@ No authentication, database, AI/LLM detector, or live threat-intelligence API.
 - A low score does **not** mean content is safe.
 - An illustrative evaluation corpus exists for regression visibility — **not** a claim of real-world accuracy.
 
-## Local installation
+## Local demonstration (recommended)
+
+TrustTrail is intended to be **run and demonstrated locally**. There is no public hosted URL for this submission.
 
 ### Prerequisites
 
 - Python 3.11+ recommended
-- Node.js 20+ recommended
+- Node.js 20+ and npm recommended
+- Windows PowerShell for the helper scripts (manual startup works cross-platform)
 
-### Backend
+### One-time setup
 
-```bash
+```powershell
 cd backend
 python -m venv .venv
-
-# Windows
 .\.venv\Scripts\pip install -r requirements.txt
-.\.venv\Scripts\python wsgi.py
-
-# macOS / Linux
-source .venv/bin/activate
-pip install -r requirements.txt
-python wsgi.py
+cd ..\frontend
+copy .env.example .env
+npm install
+cd ..
 ```
 
-API: `http://127.0.0.1:5000`
+### Start demo (Windows)
 
-### Frontend
+```powershell
+.\Start-Demo.ps1
+.\Check-DemoHealth.ps1
+```
+
+- UI: http://127.0.0.1:5173  
+- API health: http://127.0.0.1:5000/api/health  
+
+Full guide: `docs/LOCAL_DEMO.md`. Spoken demo: `docs/DEMO_SCRIPT.md`.
+
+### Manual startup
 
 ```bash
-cd frontend
-cp .env.example .env
-npm install
-npm run dev
-```
+# Backend
+cd backend
+python -m venv .venv
+# Windows: .\.venv\Scripts\pip install -r requirements.txt && .\.venv\Scripts\python wsgi.py
+# macOS/Linux: source .venv/bin/activate && pip install -r requirements.txt && python wsgi.py
 
-UI: `http://127.0.0.1:5173`
+# Frontend (separate terminal)
+cd frontend
+cp .env.example .env   # or: copy .env.example .env
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+```
 
 ## Environment configuration
 
@@ -138,7 +152,7 @@ UI: `http://127.0.0.1:5173`
 | `TRUST_PROXY_HEADERS` | Use `X-Forwarded-For` only behind a trusted proxy |
 | `MAX_MESSAGE_CHARS` / `MAX_URL_CHARS` / `MAX_CONTENT_LENGTH` | Input limits |
 
-See `docs/DEPLOYMENT_NOTES.md`.
+See `docs/DEPLOYMENT_NOTES.md` for optional self-host env details. This submission does **not** claim a public hosted instance.
 
 ## API overview
 
@@ -186,9 +200,10 @@ npm run test:e2e
 | `docs/DETECTION_ENGINE.md` | Rules and scoring |
 | `docs/API_CONTRACT.md` | Wire schemas |
 | `docs/EVALUATION_CORPUS.md` | Illustrative corpus methodology |
+| `docs/LOCAL_DEMO.md` | Local startup, health check, video checklist |
 | `docs/DEMO_SCRIPT.md` | Live demo script + checklist |
 | `docs/HACKATHON_SUBMISSION.md` | Draft submission copy |
-| `docs/DEPLOYMENT_NOTES.md` | Env and hosting limits |
+| `docs/DEPLOYMENT_NOTES.md` | Env notes (optional self-host) |
 | `submission-assets/` | Screenshots for evaluation |
 
 ## License / authorship

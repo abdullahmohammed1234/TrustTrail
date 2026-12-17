@@ -28,16 +28,31 @@ University and college students, plus peer mentors who help classmates triage su
 
 ## Solution
 
-TrustTrail is a web application with a public product site and a two-stage investigation experience:
+TrustTrail is a locally runnable web application with a public-style product site and a two-stage investigation experience:
 
 1. **Workspace** (`/investigate`) — paste a message or URL, or load a curated student demo scenario.
 2. **Report** (`/report`) — tabbed overview, evidence, recommendations, learn, and technical details.
 
 Analysis is deterministic and evidence-backed. Results are held in memory only for the session.
 
+## How to run for judges / demo
+
+TrustTrail is **not publicly deployed**. Evaluate locally:
+
+```powershell
+# One-time setup — see docs/LOCAL_DEMO.md
+.\Start-Demo.ps1
+.\Check-DemoHealth.ps1
+```
+
+Frontend: http://127.0.0.1:5173  
+Backend health: http://127.0.0.1:5000/api/health  
+
+Repository: clone this project and follow `README.md` / `docs/LOCAL_DEMO.md`.
+
 ## Main features
 
-- Marketing + product pages that match the investigation UI language
+- Marketing + product pages aligned with the investigation UI
 - Message and URL investigation modes
 - Deterministic, modular detection rules
 - Evidence citations for every finding
@@ -46,6 +61,7 @@ Analysis is deterministic and evidence-backed. Results are held in memory only f
 - Educational technique explanations
 - Curated student demo journey (live API — never hardcoded results)
 - Privacy-first architecture: no accounts, no database, no message storage, no URL fetching
+- Local demo launcher + pre-demo health check scripts
 
 ## Technology stack
 
@@ -76,12 +92,12 @@ TrustTrail is not marketed as an AI oracle or live threat-intel console. It is a
 - Automated backend and frontend tests + Playwright smoke
 - Illustrative synthetic evaluation corpus (documented; **not** a real-world accuracy claim)
 - Hardened CORS / input validation / process-local rate limiting
-- Demo script and refreshed submission screenshots
-- Public production deployment is **not claimed** until it exists
+- Demo script, local launcher, health check, and submission screenshots
+- **No public production deployment** (explicit product decision for this submission)
 
 ## Future improvements
 
-- Public HTTPS deployment for judge access without local setup
+- Optional public HTTPS deployment if hosting is added later
 - Stronger multi-instance rate limiting if needed
 - Expanded rule packs and lookalike coverage
 - Optional redacted shareable report export
@@ -93,3 +109,4 @@ TrustTrail is not marketed as an AI oracle or live threat-intel console. It is a
 - No URL visitation
 - Process-local rate limits
 - Small synthetic evaluation corpus is illustrative only
+- Demonstrated locally — not a hosted SaaS
