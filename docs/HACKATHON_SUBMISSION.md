@@ -1,8 +1,9 @@
 # TrustTrail — Hackathon Submission Draft
 
 **Event:** Dev Winter of Creativity  
-**Target category:** Cybersecurity & Digital Privacy Excellence  
-**Status:** Draft for submission (not submitted by this document)
+**Primary category:** Cybersecurity & Digital Privacy  
+**Secondary theme:** Education & Learning Innovation  
+**Status:** Draft for GitHub repository review (not submitted by this document alone)
 
 ---
 
@@ -14,13 +15,13 @@ TrustTrail
 
 Don't just detect suspicious messages. Understand the threat.
 
+## One-line positioning
+
+An explainable, privacy-conscious student safety platform that connects scam investigation, practical response, and interactive digital-safety education.
+
 ## Problem
 
 Students regularly receive suspicious digital communications: phishing SMS, fake scholarship portals, tuition-payment scams, fraudulent internships, and marketplace social engineering. Existing tools often give opaque scores, require invasive inbox integrations, or assume security expertise students do not have.
-
-## Motivation
-
-Digital privacy and cybersecurity education work best when tools are transparent. Students deserve an investigation aid that shows *why* something looks suspicious, refuses false certainty, and does not retain their pasted messages.
 
 ## Target audience
 
@@ -28,22 +29,31 @@ University and college students, plus peer mentors who help classmates triage su
 
 ## Solution
 
-TrustTrail is a locally runnable web application with a public-style product site and an investigation journey:
-
-**Investigate → Understand → Act → Learn**
+**Landing → Investigate → Understand Evidence → Evidence-to-Impact → Act → Learn**
 
 1. **Workspace** (`/investigate`) — paste a message or URL, or load a curated student demo scenario.
-2. **Report** (`/report`) — overview, evidence, **Action Center**, learn, detection transparency, and technical details.
-3. **Academy** (`/academy`) — Spot-the-Scam challenges with **TrustTrail Signal Comparison** (same live investigation API; pedagogical key kept separate).
+2. **Report** (`/report`) — overview, evidence, **Evidence-to-Impact Trail**, Action Center, learn, detection transparency, technical details.
+3. **Academy** (`/academy`) — Spot-the-Scam challenges with **Signal Comparison** (pedagogical key vs live API; discrepancy explanations) and session-only learning recap.
 
 Analysis is deterministic and evidence-backed. Results and Academy progress are held in memory only for the session.
 
+## Originality (honest)
+
+Relative to a conventional phishing score widget, TrustTrail adds:
+- Student-specific synthetic scenarios
+- Explainable evidence with quotes
+- Evidence-to-Impact Trail (signal → technique → possible consequence → safer response)
+- Practical Action Center steps grounded in findings
+- Interactive Academy with pedagogy ↔ engine comparison (engine is not ground truth)
+- Privacy-by-architecture investigation (no persistence, no URL fetch)
+
+These differentiators are **product-design claims**, not proven “globally unique” inventions.
+
 ## How to run for judges / demo
 
-TrustTrail is **not publicly deployed**. Evaluate locally:
+TrustTrail is **not publicly deployed**. Evaluate locally via the GitHub repository:
 
 ```powershell
-# One-time setup — see docs/LOCAL_DEMO.md
 .\Start-Demo.ps1
 .\Check-DemoHealth.ps1
 ```
@@ -51,68 +61,50 @@ TrustTrail is **not publicly deployed**. Evaluate locally:
 Frontend: http://127.0.0.1:5173  
 Backend health: http://127.0.0.1:5000/api/health  
 
-Repository: clone this project and follow `README.md` / `docs/LOCAL_DEMO.md`.
-
-## Main features
-
-- Marketing + product pages aligned with the investigation UI
-- Message and URL investigation modes
-- Deterministic, modular detection rules
-- Evidence citations for every finding
-- Unicode-safe suspicious-text highlighting
-- Transparent weighted scoring with visible contributions
-- Educational technique explanations
-- **Action Center** — contextual next steps derived from actual findings (never “confirmed malicious”)
-- **Detection Transparency Center** — what can be checked, what was found, what cannot be verified
-- **TrustTrail Academy** — interactive scam-recognition challenges with **Signal Comparison** (pedagogical answers vs live `/api/investigate` findings), plus a student digital safety guide (session-only progress)
-- Curated student demo journey (live API — never hardcoded results)
-- Privacy-first architecture: no accounts, no database, no message storage, no URL fetching
-- Local demo launcher + pre-demo health check scripts
+See `README.md` / `docs/LOCAL_DEMO.md` / `docs/DEMO_SCRIPT.md`.
 
 ## Technology stack
 
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Router
-- **Backend:** Python, Flask, flask-cors
-- **Testing:** Pytest (including illustrative evaluation corpus), Vitest, React Testing Library, Playwright (smoke)
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Router  
+- **Backend:** Python, Flask, flask-cors  
+- **Testing:** Pytest, Vitest, React Testing Library, Playwright  
 
-## What makes TrustTrail different
+**Runtime detection engine:** deterministic rule-based heuristics — **no AI/LLM model** at inference time.
 
-TrustTrail is not marketed as an AI oracle or live threat-intel console. It is a **student-focused investigation workbench** that:
+## Privacy and security
 
-- Treats analysis as evidence-backed digital forensics lite
-- Makes risk auditable via score contributions
-- Teaches scam techniques through Academy challenges tied to the real engine — refusing confirmed-malice language by default
-- Enforces privacy by architecture (stateless API, no fetch, no persistence, no stored learning progress)
+- No accounts, no database, no investigation history, no persistent Academy progress
+- Submitted URLs are never fetched
+- Message bodies are not logged by application helpers
+- Frontend does not write submissions to `localStorage` / `sessionStorage`
+- See `docs/P3_SECURITY_REVIEW.md`, `docs/P11_SECURITY_PRIVACY_REVIEW.md`, `docs/P12_VERIFICATION_REPORT.md`
 
-## Practical applications
+## Intended impact vs demonstrated impact
 
-- Checking a financial-aid or IT-desk SMS before clicking
-- Teaching student orgs how phishing language works
-- Demonstrating privacy-conscious cyber tooling to educators and judges
+| Intended | Demonstrated |
+|---|---|
+| Help students slow down and verify independently | Working local product + synthetic scenarios + safety guide |
+| Teach recognition via Academy | Interactive challenges + Signal Comparison + session recap |
+| Measure learning gains | **Not demonstrated** — evaluation plan only (`docs/P14_EDUCATION_AND_IMPACT_AUDIT.md`) |
 
-## Current implementation status
+Do not invent prevented scams, user counts, or accuracy rates.
 
-- Polished landing + product/methodology/privacy/about pages
-- Working local end-to-end investigation flow with routed workspace/report
-- Documented API contract and detection methodology
-- Automated backend and frontend tests + Playwright smoke
-- Illustrative synthetic evaluation corpus (documented; **not** a real-world accuracy claim)
-- Hardened CORS / input validation / process-local rate limiting
-- Demo script, local launcher, health check, and submission screenshots
-- **No public production deployment** (explicit product decision for this submission)
+## Honest limitations
 
-## Future improvements
+- Heuristic indicators ≠ confirmed malice  
+- No live TI / ML / sandboxing / URL visitation  
+- Process-local rate limits  
+- Illustrative evaluation corpus only  
+- Local demo — not hosted SaaS  
 
-- Optional public HTTPS deployment if hosting is added later
-- Stronger multi-instance rate limiting if needed
-- Expanded rule packs and lookalike coverage
-- Optional redacted shareable report export
+## AI development-tool disclosure
 
-## Honest limitations (include in submission)
+TrustTrail was developed with assistance from **Cursor Agent** (and related AI coding assistance such as ChatGPT where used for planning/docs). The **runtime detection engine does not use an AI/LLM**. Not all code was independently handwritten; human review and local verification remain the author’s responsibility for submission accuracy.
 
-- Heuristic indicators ≠ confirmed malice
-- No live TI / ML / sandboxing
-- No URL visitation
-- Process-local rate limits
-- Small synthetic evaluation corpus is illustrative only
-- Demonstrated locally — not a hosted SaaS
+## Main features (summary)
+
+- Evidence-backed investigation + Unicode-safe highlights  
+- Evidence-to-Impact Trail  
+- Action Center + Detection Transparency  
+- Academy Signal Comparison + session learning recap  
+- Privacy-first local architecture  

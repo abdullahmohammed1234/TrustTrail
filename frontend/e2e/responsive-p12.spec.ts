@@ -69,6 +69,11 @@ test.describe("P12 responsive visual audit", () => {
         await assertNoHorizontalOverflow(page);
         await shot(page, `${width}-report-overview`);
 
+        await page.getByRole("tab", { name: /^impact$/i }).click();
+        await expect(page.getByTestId("evidence-impact-trail")).toBeVisible();
+        await assertNoHorizontalOverflow(page);
+        await shot(page, `${width}-report-impact`);
+
         await page.getByRole("tab", { name: /^act$/i }).click();
         await expect(
           page.getByRole("heading", { name: /investigate → understand → act/i }),

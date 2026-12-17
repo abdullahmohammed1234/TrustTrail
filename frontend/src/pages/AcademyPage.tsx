@@ -6,9 +6,11 @@ import {
   ACADEMY_CATEGORIES,
   ACADEMY_CHALLENGES,
 } from "../lib/academy/challenges";
+import { buildSessionRecap } from "../lib/academy/sessionRecap";
 
 export function AcademyPage() {
   const {
+    attempts,
     completedCount,
     totalChallenges,
     correctIndicators,
@@ -16,6 +18,7 @@ export function AcademyPage() {
     topicsExplored,
     isCompleted,
   } = useAcademy();
+  const recap = buildSessionRecap(attempts);
 
   const firstIncomplete =
     ACADEMY_CHALLENGES.find((c) => !isCompleted(c.id)) ?? ACADEMY_CHALLENGES[0];
@@ -83,6 +86,35 @@ export function AcademyPage() {
             </p>
           </div>
         </section>
+
+        {recap.challengesAttempted > 0 ? (
+          <section
+            className="panel mt-6 p-4 sm:p-5"
+            aria-labelledby="session-recap-heading"
+            data-testid="session-recap"
+          >
+            <h2 id="session-recap-heading" className="font-display text-lg font-bold text-ink">
+              Session learning recap
+            </h2>
+            <p className="mt-1 text-xs text-mist">{recap.disclaimer}</p>
+            <ul className="mt-3 grid gap-2 text-sm text-mist sm:grid-cols-2">
+              <li>
+                Missed teaching indicators:{" "}
+                <strong className="text-ink">{recap.missedIndicators}</strong>
+              </li>
+              <li>
+                Distractors selected:{" "}
+                <strong className="text-ink">{recap.distractorsSelected}</strong>
+              </li>
+              <li className="sm:col-span-2">
+                Topics to review:{" "}
+                {recap.topicsNeedingReview.length > 0
+                  ? recap.topicsNeedingReview.join(", ")
+                  : "None this session — keep practicing with Signal Comparison."}
+              </li>
+            </ul>
+          </section>
+        ) : null}
 
         <section className="mt-14" aria-labelledby="categories-heading">
           <h2 id="categories-heading" className="font-display text-2xl font-bold text-ink">

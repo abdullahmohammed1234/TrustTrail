@@ -133,6 +133,10 @@ export function AcademyChallengePage() {
           Identify suspicious cues <strong className="text-ink">before</strong> seeing engine
           results. Submit to unlock TrustTrail Signal Comparison.
         </p>
+        <p className="mt-2 text-sm text-mist">
+          <span className="font-semibold text-ink">Learning objective:</span>{" "}
+          {challenge.learningObjective}
+        </p>
 
         <section className="mt-8" aria-labelledby="message-heading">
           <h2 id="message-heading" className="text-sm font-semibold text-ink">
@@ -218,6 +222,14 @@ export function AcademyChallengePage() {
                 Safer response
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-mist">{challenge.recommendation}</p>
+              <h3 className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
+                Lesson summary
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-mist">{challenge.lessonSummary}</p>
+              <p className="mt-3 text-xs text-mist">
+                Recognizing a manipulation technique (quiz) is not the same as detecting a
+                suspicious message (engine). Use both — treat neither as absolute proof.
+              </p>
             </section>
 
             <div className="flex flex-wrap gap-3">

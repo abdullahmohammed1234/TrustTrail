@@ -4,9 +4,11 @@ import { HighlightViewer } from "../components/HighlightViewer";
 import { AppShell } from "../components/layout/AppShell";
 import { ActionCenter } from "../components/report/ActionCenter";
 import { BeforeYouAct } from "../components/report/BeforeYouAct";
+import { EvidenceImpactTrail } from "../components/report/EvidenceImpactTrail";
 import { ReportTabs } from "../components/report/ReportTabs";
 import { TransparencyPanel } from "../components/report/TransparencyPanel";
 import { buildActionCenter } from "../lib/actionCenter";
+import { buildEvidenceImpactTrail } from "../lib/evidenceImpactTrail";
 import { severityClass, severityLabel } from "../lib/severity";
 import { useInvestigation } from "../context/InvestigationContext";
 
@@ -23,6 +25,7 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
   }
 
   const action = buildActionCenter(report);
+  const impactTrail = buildEvidenceImpactTrail(report);
   const topFindings = [...report.findings]
     .sort((a, b) => b.weight - a.weight)
     .slice(0, 3);
@@ -133,6 +136,23 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
                   )}
                 </section>
 
+                {impactTrail.steps.length > 0 ? (
+                  <section className="panel border-emerald/25 p-4 sm:p-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
+                      Evidence-to-Impact
+                    </p>
+                    <h2 className="mt-2 font-display text-lg font-bold text-ink">
+                      {impactTrail.steps.length} trail
+                      {impactTrail.steps.length === 1 ? "" : "s"} from observed signals
+                    </h2>
+                    <p className="mt-2 text-sm text-mist">
+                      Open the Impact tab to walk signal → possible technique → potential student
+                      consequence → safer response. Interpretations are educational, not confirmed
+                      attacks.
+                    </p>
+                  </section>
+                ) : null}
+
                 <BeforeYouAct closeout={action.closeout} />
 
                 <p className="rounded-xl border border-line bg-obsidian/40 px-3 py-2 text-xs text-mist">
@@ -178,6 +198,11 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
                 </section>
               </div>
             ),
+          },
+          {
+            id: "impact",
+            label: "Impact",
+            panel: <EvidenceImpactTrail model={impactTrail} />,
           },
           {
             id: "act",

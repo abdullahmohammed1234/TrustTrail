@@ -59,23 +59,26 @@ export function SignalComparison({
           See what you noticed. Understand what the evidence revealed.
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-mist">
-          Left: pedagogical answer key (includes distractors). Right: live{" "}
-          <code className="text-ink">/api/investigate</code> findings. They are related — not the
-          same thing, and neither validates the other.
+          <strong className="font-semibold text-ink">Left:</strong> pedagogical answer key
+          (includes distractors).{" "}
+          <strong className="font-semibold text-ink">Right:</strong> live{" "}
+          <code className="text-ink">/api/investigate</code> findings only. They are related — not
+          interchangeable. The engine is <em>not</em> ground truth for the quiz, and the quiz does
+          not validate the engine.
         </p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section
-          className="panel p-4 sm:p-5"
-          aria-labelledby="you-noticed-heading"
-        >
+        <section className="panel p-4 sm:p-5" aria-labelledby="you-noticed-heading">
           <h3 id="you-noticed-heading" className="font-display text-lg font-bold text-ink">
             What you noticed
           </h3>
           <p className="mt-1 text-xs text-mist">
             Correct {comparison.summary.correct} · Missed {comparison.summary.missed} · Distractors{" "}
             {comparison.summary.distractors}
+            {report
+              ? ` · Not mirrored by engine ${comparison.summary.unsupportedByEngine}`
+              : ""}
           </p>
           <ul className="mt-4 space-y-2">
             {comparison.learnerRows.map((row) => (
@@ -97,15 +100,18 @@ export function SignalComparison({
                     Related engine category also present (informational overlap — not a grade).
                   </p>
                 ) : null}
+                {row.unsupportedByEngine ? (
+                  <p className="mt-2 text-[11px] text-amber">
+                    Not mirrored by an engine category in this response — still a valid teaching
+                    cue; the detector did not independently confirm it.
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>
         </section>
 
-        <section
-          className="panel p-4 sm:p-5"
-          aria-labelledby="engine-noticed-heading"
-        >
+        <section className="panel p-4 sm:p-5" aria-labelledby="engine-noticed-heading">
           <h3 id="engine-noticed-heading" className="font-display text-lg font-bold text-ink">
             What TrustTrail detected
           </h3>
@@ -166,7 +172,7 @@ export function SignalComparison({
                         </p>
                       ) : (
                         <p className="mt-2 text-[11px] text-mist">
-                          No mapped quiz cue for this category — engine-only signal.
+                          Engine-only signal — no mapped quiz cue for this category.
                         </p>
                       )}
                     </li>
@@ -177,6 +183,22 @@ export function SignalComparison({
           ) : null}
         </section>
       </div>
+
+      {comparison.discrepancyNotes.length > 0 ? (
+        <section
+          className="rounded-xl border border-line bg-charcoal/40 px-4 py-3"
+          aria-labelledby="discrepancy-heading"
+        >
+          <h3 id="discrepancy-heading" className="text-sm font-semibold text-ink">
+            Why the two sides can differ
+          </h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mist">
+            {comparison.discrepancyNotes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <p className="rounded-xl border border-line bg-charcoal/40 px-4 py-3 text-sm leading-relaxed text-mist">
         {comparison.learningBlurb}

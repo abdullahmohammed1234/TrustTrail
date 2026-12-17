@@ -10,6 +10,11 @@ export interface LearnerSignalRow {
   relatedCategories: FindingCategory[];
   /** True only when engine returned ≥1 finding in a related category (overlap, not validation). */
   overlapsEngine: boolean;
+  /**
+   * Pedagogical cue with no related engine category in this response.
+   * Does not mean the learner was wrong — engine coverage is incomplete by design.
+   */
+  unsupportedByEngine: boolean;
 }
 
 export interface EngineSignalRow {
@@ -27,8 +32,13 @@ export interface SignalComparisonResult {
     distractors: number;
     engineFindings: number;
     overlapCount: number;
+    /** Correct pedagogical picks with no related engine category this run. */
+    unsupportedByEngine: number;
+    /** Engine findings with no mapped quiz cue. */
+    engineOnly: number;
   };
   learningBlurb: string;
+  discrepancyNotes: string[];
 }
 
 /** Optional educational mapping from indicator id → engine categories (not an answer key for the API). */
@@ -71,8 +81,18 @@ export function buildSignalComparison(
     const overlapsEngine =
       status !== "distractor" &&
       relatedCategories.some((c) => engineCategories.has(c));
+    const unsupportedByEngine =
+      report != null &&
+      status === "correct" &&
+      !overlapsEngine;
 
-    return { indicator, status, relatedCategories, overlapsEngine };
+    return {
+      indicator,
+      status,
+      relatedCategories,
+      overlapsEngine,
+      unsupportedByEngine,
+    };
   }).filter((row) => {
     if (row.status === "distractor") return selected.has(row.indicator.id);
     return true; // always show correct + missed pedagogical signals
@@ -89,13 +109,39 @@ export function buildSignalComparison(
   const missed = learnerRows.filter((r) => r.status === "missed").length;
   const distractors = learnerRows.filter((r) => r.status === "distractor").length;
   const overlapCount = learnerRows.filter((r) => r.overlapsEngine && r.status === "correct").length;
+  const unsupportedByEngine = learnerRows.filter((r) => r.unsupportedByEngine).length;
+  const engineOnly = engineRows.filter((r) => r.relatedIndicatorLabels.length === 0).length;
+
+  const discrepancyNotes: string[] = [];
+  if (report != null) {
+    if (unsupportedByEngine > 0) {
+      discrepancyNotes.push(
+        `${unsupportedByEngine} pedagogical cue${unsupportedByEngine === 1 ? "" : "s"} you spotted ${unsupportedByEngine === 1 ? "has" : "have"} no matching engine category in this response. That does not mean you were wrong — teaching indicators and heuristic rules cover different angles.`,
+      );
+    }
+    if (engineOnly > 0) {
+      discrepancyNotes.push(
+        `${engineOnly} engine finding${engineOnly === 1 ? "" : "s"} ${engineOnly === 1 ? "has" : "have"} no mapped quiz cue. The detector is not limited to the educational answer key.`,
+      );
+    }
+    if (missed > 0) {
+      discrepancyNotes.push(
+        `${missed} teaching indicator${missed === 1 ? "" : "s"} ${missed === 1 ? "was" : "were"} missed in the quiz. Review those explanations — they are pedagogical, not an engine grade.`,
+      );
+    }
+    if (distractors > 0) {
+      discrepancyNotes.push(
+        `${distractors} distractor selection${distractors === 1 ? "" : "s"} ${distractors === 1 ? "was" : "were"} not a strong suspicious indicator for this lesson.`,
+      );
+    }
+  }
 
   const learningBlurb =
     report == null
-      ? "Educational feedback is available. Engine comparison appears when the investigation API responds."
+      ? "Educational feedback is available. Engine comparison appears when the investigation API responds. The engine is not ground truth for the quiz."
       : overlapCount > 0
-        ? `You and the engine both surfaced cues in ${overlapCount} related categor${overlapCount === 1 ? "y" : "ies"}. Overlap is informational — the answer key does not validate the detector, and the detector does not grade your quiz.`
-        : "Your pedagogical selections and the engine findings may emphasize different cues. That difference is expected: teaching indicators and heuristic rules are related but not interchangeable.";
+        ? `You and the engine both surfaced cues in ${overlapCount} related categor${overlapCount === 1 ? "y" : "ies"}. Overlap is informational only — the answer key does not validate the detector, the detector does not grade your quiz, and the engine is not ground truth.`
+        : "Your pedagogical selections and the engine findings may emphasize different cues. That difference is expected: teaching indicators and heuristic rules are related but not interchangeable, and the engine is not ground truth.";
 
   return {
     learnerRows,
@@ -106,7 +152,10 @@ export function buildSignalComparison(
       distractors,
       engineFindings: engineRows.length,
       overlapCount,
+      unsupportedByEngine,
+      engineOnly,
     },
     learningBlurb,
+    discrepancyNotes,
   };
 }

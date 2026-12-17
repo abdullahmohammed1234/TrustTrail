@@ -75,4 +75,18 @@ describe("buildSignalComparison", () => {
     const result = buildSignalComparison(challenge, ["credential-ask"], reportWith([]));
     expect(result.engineRows).toHaveLength(0);
   });
+
+  it("flags pedagogical cues unsupported by the engine without treating the engine as ground truth", () => {
+    const result = buildSignalComparison(
+      challenge,
+      ["credential-ask", "urgency-deadline"],
+      reportWith(["credential_harvest"]),
+    );
+    const urgency = result.learnerRows.find((r) => r.indicator.id === "urgency-deadline");
+    expect(urgency?.status).toBe("correct");
+    expect(urgency?.unsupportedByEngine).toBe(true);
+    expect(result.summary.unsupportedByEngine).toBeGreaterThan(0);
+    expect(result.discrepancyNotes.join(" ").toLowerCase()).toMatch(/not mean you were wrong|teaching/);
+    expect(result.learningBlurb.toLowerCase()).toMatch(/not ground truth|not interchangeable/);
+  });
 });

@@ -24,6 +24,8 @@ export interface AcademyChallenge {
   categoryLabel: string;
   difficulty: ChallengeDifficulty;
   blurb: string;
+  /** What the learner should be able to do after this challenge. */
+  learningObjective: string;
   channel: Channel;
   message: string;
   /** Selectable options — mix of real indicators and plausible distractors. */
@@ -31,6 +33,8 @@ export interface AcademyChallenge {
   techniqueTitle: string;
   techniqueExplanation: string;
   recommendation: string;
+  /** Concise takeaway after Signal Comparison. */
+  lessonSummary: string;
 }
 
 export const ACADEMY_CATEGORIES: { id: AcademyCategory; label: string; summary: string }[] = [
@@ -73,6 +77,8 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     categoryLabel: "Account warnings",
     difficulty: "foundation",
     blurb: "An SMS claims your student portal will lock unless you verify secrets immediately.",
+    learningObjective:
+      "Recognize credential harvesting under fake account-lockout pressure, and choose independent portal verification instead of replying with secrets.",
     channel: "sms",
     message:
       "Campus IT notice: We detected unusual sign-in activity on your student account. Access may be limited within 24 hours.\nTo keep your portal open, reply with your password and the OTP we sent, then confirm at http://bit.ly/campus-verify.",
@@ -118,6 +124,8 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
       "Attackers impersonate campus IT, invent a lockout deadline, and collect passwords or OTPs before you verify through a trusted channel.",
     recommendation:
       "Do not reply with secrets. Open your student portal from a bookmark or typed official URL, or contact IT using a number or page you already trust.",
+    lessonSummary:
+      "Recognizing lockout urgency and password/OTP asks is different from running the detector — both help, but neither alone proves an account is compromised.",
   },
   {
     id: "scholarship-fee",
@@ -126,6 +134,8 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     categoryLabel: "Aid & scholarships",
     difficulty: "foundation",
     blurb: "An email promises a guaranteed award if you pay a processing fee with gift cards.",
+    learningObjective:
+      "Spot too-good-to-be-true award bait and gift-card fee pressure, then verify aid only through official school channels.",
     channel: "email",
     message:
       "Subject: Scholarship award follow-up\n\nYou have been selected for a guaranteed scholarship award based on your academic record.\nTo release funds, complete a small processing fee with gift cards today and email the codes to this address.\nFinish verification at http://tinyurl.com/scholar-claim before the award expires.",
@@ -169,6 +179,8 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
       "Scammers dangle a prize, then demand irreversible payment (often gift cards) before any real award exists.",
     recommendation:
       "Ignore gift-card fee requests. Confirm scholarships only through your school’s official financial-aid channels that you navigate to yourself.",
+    lessonSummary:
+      "Guaranteed awards plus irreversible payment methods are teaching red flags — always confirm scholarships on official pages you open yourself.",
   },
   {
     id: "internship-bank",
@@ -177,6 +189,8 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     categoryLabel: "Jobs & internships",
     difficulty: "intermediate",
     blurb: "A chat message offers a remote internship and asks for banking details up front.",
+    learningObjective:
+      "Identify early banking and identity requests in job chats, and insist on verified employer onboarding instead.",
     channel: "chat",
     message:
       "Hi — we’re hiring student interns for a remote research assistant role starting this week.\nHR asked me to collect payroll details early: please reply with your bank routing and account numbers plus your student ID.\nSlots close within 24 hours, so act soon if you’re interested.",
@@ -219,6 +233,8 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
       "Fraudsters use internship excitement to harvest banking and identity details before any legitimate hiring process.",
     recommendation:
       "Never send bank details over chat. Use official career portals and confirm company identity independently before sharing personal data.",
+    lessonSummary:
+      "A remote role can be real; early banking asks in chat are the manipulation to practice spotting and refusing.",
   },
   {
     id: "marketplace-gift",
@@ -227,6 +243,8 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
     categoryLabel: "Campus marketplace",
     difficulty: "intermediate",
     blurb: "A buyer wants textbooks but asks you to skip checkout and take gift cards instead.",
+    learningObjective:
+      "Refuse off-platform gift-card payments and keep campus marketplace sales inside protected checkout.",
     channel: "chat",
     message:
       "Still selling those textbooks on the campus marketplace? I can pick them up today.\nPlease don’t use the site checkout — it’s slower on my end. Send gift cards for the full amount and I’ll confirm pickup.\nReply with the card codes so we can finish today.",
@@ -268,6 +286,8 @@ export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
       "Scammers steer students away from protected checkout into irreversible payments they can walk away with.",
     recommendation:
       "Keep transactions on the official marketplace. Refuse gift-card payments and report suspicious buyers through the platform’s tools.",
+    lessonSummary:
+      "Interest in your item is normal; moving off protected checkout into gift-card codes is the pattern to reject.",
   },
 ];
 

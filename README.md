@@ -2,7 +2,9 @@
 
 **Don't just detect suspicious messages. Understand the threat.**
 
-TrustTrail helps students investigate suspicious messages and URLs through transparent, evidence-based analysis — without storing their private messages. Every finding cites observable evidence. The product distinguishes **suspicious indicators** from **confirmed malicious activity**.
+TrustTrail is an **explainable, privacy-conscious student safety platform** that connects scam investigation, practical response, and interactive digital-safety education — without storing private messages. Every finding cites observable evidence. The product distinguishes **suspicious indicators** from **confirmed malicious activity**.
+
+**Primary hackathon theme:** Cybersecurity & Digital Privacy · **Secondary:** Education & Learning Innovation
 
 ---
 
@@ -51,9 +53,10 @@ Local demo only: Vite (:5173) + Flask (:5000). Not publicly deployed.
 - Transparent weighted risk score with contribution breakdown
 - Practical safety recommendations and educational technique cards
 - Curated student demo scenarios (always executed against the live API)
+- **Evidence-to-Impact Trail:** observed signal → possible technique → potential student impact → safer response
 - Action Center: contextual next steps from actual findings
 - Detection Transparency Center: checked / found / cannot verify
-- TrustTrail Academy: Spot-the-Scam challenges with **Signal Comparison** (pedagogy vs live engine) + student digital safety guide (session-only progress)
+- TrustTrail Academy: Spot-the-Scam challenges with **Signal Comparison** (pedagogy vs live engine; engine is not ground truth) + session learning recap + student digital safety guide (session-only progress)
 - Privacy-first design: no accounts, no database, no message history
 
 ## Architecture overview
@@ -185,7 +188,15 @@ Academy challenges ask learners to spot indicators **before** results. Submit ru
 - **What you noticed** — pedagogical correct / missed / distractor classifications
 - **What TrustTrail detected** — actual API findings, evidence, and heuristic score
 
-Overlap is informational only. API failure keeps educational feedback and does **not** invent engine results.
+Overlap is informational only. The engine is **not** ground truth for the quiz. API failure keeps educational feedback and does **not** invent engine results.
+
+### Evidence-to-Impact Trail
+
+Report **Impact** tab maps each returned finding to an educational trail: observed signal → possible manipulation → potential student impact → safer response. Interpretations are cautious and separate from the Action Center checklist.
+
+## AI assistance disclosure
+
+Development used **Cursor Agent** (and related AI coding assistance where applicable). The **runtime detection engine is deterministic and does not use an AI/LLM**. Not all source was independently handwritten.
 
 ## Testing
 
@@ -216,6 +227,10 @@ npm run test:e2e
 | `docs/LOCAL_DEMO.md` | Local startup, health check, video checklist |
 | `docs/DEMO_SCRIPT.md` | Live demo script + checklist |
 | `docs/HACKATHON_SUBMISSION.md` | Draft submission copy |
+| `docs/P13_ORIGINALITY_AUDIT.md` | Originality / Evidence-to-Impact |
+| `docs/P14_EDUCATION_AND_IMPACT_AUDIT.md` | Education + evaluation plan |
+| `docs/P15_PRESENTATION_AUDIT.md` | Presentation notes |
+| `docs/P16_FINAL_VERIFICATION.md` | Final verification |
 | `docs/DEPLOYMENT_NOTES.md` | Env notes (optional self-host) |
 | `submission-assets/` | Screenshots for evaluation |
 

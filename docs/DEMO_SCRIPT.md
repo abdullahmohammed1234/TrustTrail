@@ -11,45 +11,45 @@ Use the **actual running application**. Do not narrate fabricated results.
 - [ ] API online on `/investigate`
 - [ ] Backup screenshots in `submission-assets/` if needed
 
-## Spoken flow (recommended P11 sequence)
+## Spoken flow (P13+ sequence)
 
 ### 1. Problem (≈20s) — landing `/`
 
-> Students get phishing that looks like financial aid, IT desks, scholarships, and marketplace buyers. Opaque risk scores don’t teach what to do next. TrustTrail investigates with evidence, guides safer actions, and teaches recognition — without storing private messages.
+> Students get phishing that looks like financial aid, IT desks, scholarships, and marketplace buyers. Opaque risk scores don’t teach what to do next. TrustTrail is an explainable, privacy-conscious student safety platform — investigation, impact reasoning, practical response, and interactive learning — without storing private messages.
 
-Point at the **Investigate → Understand → Act → Learn** journey. Click **Investigate a message** (or **Try Signal Comparison** for the Academy path).
+Point at **Investigate → Understand → Impact → Act & Learn**. Click **Investigate a message**.
 
-### 2. Investigate (≈20s) — `/investigate`
+### 2. Investigate (≈15s) — `/investigate`
 
-Load **Fake account suspension** (synthetic). Point out demo labelling and privacy line. Click **Investigate**.
+Load **Fake account suspension** (synthetic). Note demo labelling. Click **Investigate**.
 
-### 3. Findings (≈30s) — report Overview + Evidence
+### 3. Evidence (≈25s) — Overview + Evidence
 
-> Heuristic score is weighted indicators — not a probability. Here are urgency, credential asks, and a shortener. Evidence quotes come from the API spans.
+> Heuristic score is weighted indicators — not a probability. Urgency, credential asks, shorteners — quotes come from the API.
 
 Open **Evidence** briefly.
 
-### 4. Transparency (≈15s)
+### 4. Evidence-to-Impact Trail (≈30s)
 
-Open **Transparency**.
+Open **Impact**.
 
-> Here’s what the engine can check, what it found in this message, and what it cannot verify — no live threat intel, no URL fetch, no confirmed malice.
+> For each observed finding: what was seen, a possible manipulation technique, a potential student consequence, and a safer response. Interpretations are educational — not confirmed attacks. This is separate from the Act checklist.
 
-### 5. Action Center (≈25s)
+### 5. Act + Transparency (≈25s)
 
-Open **Act**.
+Open **Act**, then **Transparency**.
 
-> Investigate → Understand → Act. Finding-based steps: don’t share passwords, don’t follow unverified links, verify through independent official channels. Plus a related Academy challenge.
+> Finding-based next steps, then what the engine can check / found / cannot verify — no live threat intel, no URL fetch, no confirmed malice.
 
-### 6. Signal Comparison (≈40s)
+### 6. Signal Comparison (≈35s)
 
-Open `/academy` → **Fake university account suspension**. Select indicators → **Compare with TrustTrail**.
+Open `/academy` → first challenge. Select indicators → **Compare with TrustTrail**.
 
-> **TrustTrail Signal Comparison:** left is pedagogical (correct / missed / distractors). Right is the live `/api/investigate` response. Overlap is informational — the quiz does not grade the engine, and the engine does not validate the answer key. If the API fails, educational feedback remains; engine findings are not invented.
+> Left: pedagogical answer key. Right: live API findings. Overlap is informational. The engine is not ground truth for the quiz. Discrepancies are expected and explained.
 
 ### 7. Close (≈15s)
 
-> No accounts, no database, no message history. Local demo only. Heuristics help students slow down — they don’t replace official verification.
+> No accounts, no database, no message history. Local demo. Heuristics help students slow down — they don’t replace official verification.
 
 ## Alternate short path
 

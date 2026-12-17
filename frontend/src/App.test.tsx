@@ -224,6 +224,12 @@ describe("two-stage investigation UX", () => {
     expect(screen.getByRole("heading", { name: /techniques explained/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /^credential harvesting$/i })).toBeInTheDocument();
 
+    await user.click(screen.getByRole("tab", { name: /^impact$/i }));
+    expect(screen.getByTestId("evidence-impact-trail")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /from observed signal to safer response/i }),
+    ).toBeInTheDocument();
+
     await user.click(screen.getByRole("tab", { name: /^act$/i }));
     expect(
       screen.getByRole("heading", { name: /investigate → understand → act/i }),

@@ -168,6 +168,8 @@ describe("TrustTrail Academy", () => {
     const marketing = screen.getByRole("navigation", { name: /marketing/i });
     await user.click(within(marketing).getByRole("link", { name: /^academy$/i }));
     expect(screen.getByText(/completed this session/i)).toBeInTheDocument();
+    expect(screen.getByTestId("session-recap")).toBeInTheDocument();
+    expect(screen.getByText(/session-level learning activity/i)).toBeInTheDocument();
   });
 
   it("shows engine error without fabricating analysis success", async () => {

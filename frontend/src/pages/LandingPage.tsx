@@ -89,8 +89,9 @@ export function LandingPage() {
               <span className="text-emerald">Understand the threat.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-mist sm:text-lg">
-              TrustTrail helps students investigate suspicious messages and URLs through
-              transparent, evidence-based analysis — without storing their private messages.
+              An explainable, privacy-conscious student safety platform that connects scam
+              investigation, practical response, and interactive digital-safety education — without
+              storing private messages or claiming confirmed malice.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/investigate" className="btn-primary">
@@ -101,14 +102,15 @@ export function LandingPage() {
               </Link>
             </div>
             <p className="mt-5 text-xs text-mist">
-              No accounts · no message history · no automatic URL fetching · local demo
+              No accounts · no message history · no automatic URL fetching · local demo · heuristics
+              are not guarantees
             </p>
             <ol className="journey-rail mt-8 max-w-xl text-xs text-mist">
               {[
                 ["01", "Investigate", "Paste or load a synthetic scenario"],
                 ["02", "Understand", "Review evidence-backed findings"],
-                ["03", "Act", "Follow contextual next steps"],
-                ["04", "Learn", "Compare signals in Academy"],
+                ["03", "Impact", "Signal → technique → consequence → response"],
+                ["04", "Act & Learn", "Checklist next steps + Academy comparison"],
               ].map(([n, title, body]) => (
                 <li key={n} className="rounded-lg border border-line/70 bg-obsidian/40 px-3 py-2">
                   <p className="font-mono text-[10px] text-emerald">{n}</p>

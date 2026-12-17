@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 export type ReportTabId =
   | "overview"
   | "evidence"
+  | "impact"
   | "act"
   | "learn"
   | "transparency"
