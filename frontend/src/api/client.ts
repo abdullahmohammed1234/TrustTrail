@@ -37,7 +37,8 @@ export async function checkHealth(signal?: AbortSignal): Promise<HealthResponse>
   let res: Response;
   try {
     res = await fetch(url, { method: "GET", signal });
-  } catch {
+  } catch (err) {
+    if (signal?.aborted) throw err;
     throw new ApiClientError(
       "NETWORK_ERROR",
       "Cannot reach the TrustTrail API. Confirm the backend is running and VITE_API_BASE_URL is correct.",
@@ -63,7 +64,8 @@ export async function investigate(
       body: JSON.stringify(request),
       signal,
     });
-  } catch {
+  } catch (err) {
+    if (signal?.aborted) throw err;
     throw new ApiClientError(
       "NETWORK_ERROR",
       "Cannot reach the TrustTrail API. Confirm the backend is running and VITE_API_BASE_URL is correct.",

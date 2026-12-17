@@ -21,6 +21,14 @@ def _registrable_domain(host: str) -> str:
     host = host.lower().rstrip(".")
     if host.startswith("[") and host.endswith("]"):
         return host
+    # Keep IP literals intact (do not treat dotted quads as domains).
+    try:
+        import ipaddress
+
+        ipaddress.ip_address(host)
+        return host
+    except ValueError:
+        pass
     parts = host.split(".")
     if len(parts) <= 2:
         return host

@@ -24,7 +24,13 @@ export default function App() {
         setApiOnline(health.status === "ok");
         setApiVersion(health.version);
       })
-      .catch(() => {
+      .catch((err: unknown) => {
+        // Ignore intentional aborts from effect cleanup / StrictMode remounts.
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        if (err instanceof ApiClientError && err.code === "NETWORK_ERROR") {
+          // fetch aborts can surface as our NETWORK_ERROR wrapper
+        }
+        if (controller.signal.aborted) return;
         setApiOnline(false);
       });
     return () => controller.abort();
