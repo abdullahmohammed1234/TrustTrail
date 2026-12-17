@@ -67,6 +67,14 @@ Walk the report:
 
 > No accounts, no database, no message history. Deterministic heuristics — not AI detection. A high score still means “investigate carefully,” not “proven criminal.”
 
+### Optional add-on (≈30s) — Academy
+
+Open `/academy`.
+
+> TrustTrail Academy teaches students to spot the same cues before they click. Challenges are synthetic; after you answer, we run the **real** investigation API so learners see genuine findings — never fabricated scores. Progress is session-only and clears on reload.
+
+Start **Fake university account suspension**, select a couple of indicators, submit, show Feedback + engine panel.
+
 ## Video recording
 
 Follow the checklist in `docs/LOCAL_DEMO.md`. Do not claim a video exists until it has been recorded.

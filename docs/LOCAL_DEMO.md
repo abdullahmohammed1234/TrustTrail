@@ -88,6 +88,18 @@ Load these from the investigation workspace (each calls the live Flask API):
 6. IP-literal URL
 7. Emoji urgency (Unicode)
 
+## TrustTrail Academy
+
+Route: http://127.0.0.1:5173/academy
+
+- Interactive challenges teach recognition of campus scam cues.
+- After answering, the UI calls the real `/api/investigate` endpoint with the synthetic message.
+- Educational feedback still appears if the API is down; engine findings show a clear error (no fake success).
+- Progress (completed challenges / indicators spotted) is **in-memory only** and resets on reload.
+- Student digital safety accordion covers account, scholarship, internship, marketplace, and org impersonation topics.
+
+What is **not** validated: Academy quizzes are teaching aids — selecting the “right” indicators is not an independent accuracy benchmark for the detection engine.
+
 ## Video recording checklist
 
 Record only when ready. Do **not** claim a video exists until captured.

@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
+import { AcademyProvider } from "./context/AcademyContext";
 import { InvestigationProvider } from "./context/InvestigationContext";
 import { AboutPage } from "./pages/AboutPage";
+import { AcademyChallengePage } from "./pages/AcademyChallengePage";
+import { AcademyPage } from "./pages/AcademyPage";
 import { HowItWorksPage } from "./pages/HowItWorksPage";
 import { LandingPage } from "./pages/LandingPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
@@ -15,29 +18,33 @@ export default function App() {
 
   return (
     <InvestigationProvider>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/product" element={<ProductPage />} />
-        <Route path="/how-it-works" element={<HowItWorksPage />} />
-        <Route path="/privacy" element={<PrivacyPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route
-          path="/investigate"
-          element={
-            <WorkspacePage
-              apiOnline={apiOnline}
-              apiVersion={apiVersion}
-              setApiOnline={setApiOnline}
-              setApiVersion={setApiVersion}
-            />
-          }
-        />
-        <Route
-          path="/report"
-          element={<ReportPage apiOnline={apiOnline} apiVersion={apiVersion} />}
-        />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <AcademyProvider>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/product" element={<ProductPage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/academy" element={<AcademyPage />} />
+          <Route path="/academy/challenge/:challengeId" element={<AcademyChallengePage />} />
+          <Route
+            path="/investigate"
+            element={
+              <WorkspacePage
+                apiOnline={apiOnline}
+                apiVersion={apiVersion}
+                setApiOnline={setApiOnline}
+                setApiVersion={setApiVersion}
+              />
+            }
+          />
+          <Route
+            path="/report"
+            element={<ReportPage apiOnline={apiOnline} apiVersion={apiVersion} />}
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AcademyProvider>
     </InvestigationProvider>
   );
 }

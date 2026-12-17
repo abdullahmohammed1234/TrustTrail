@@ -216,6 +216,27 @@ export function LandingPage() {
         </div>
       </section>
 
+      <section className="border-b border-line/60 bg-charcoal/25">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald">
+            TrustTrail Academy
+          </p>
+          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold text-ink">
+            Learn to recognize the threat before it happens.
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist sm:text-base">
+            Interactive challenges teach campus scam patterns, then compare your judgment with the
+            real TrustTrail investigation engine — session-only progress, no accounts.
+          </p>
+          <Link
+            to="/academy"
+            className="mt-6 inline-flex rounded-full bg-emerald px-5 py-2.5 text-sm font-bold text-obsidian hover:bg-emerald-dim"
+          >
+            Open Academy
+          </Link>
+        </div>
+      </section>
+
       <section className="border-b border-line/60">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald">
@@ -260,10 +281,10 @@ export function LandingPage() {
                 Open investigation workspace
               </Link>
               <Link
-                to="/product"
+                to="/academy"
                 className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-mist hover:text-ink"
               >
-                See product details
+                Practice in Academy
               </Link>
             </div>
           </div>

@@ -1,0 +1,273 @@
+import type { Channel } from "../../api/types";
+
+export type AcademyCategory =
+  | "account_impersonation"
+  | "scholarship"
+  | "internship"
+  | "marketplace"
+  | "student_org";
+
+export interface ChallengeIndicator {
+  id: string;
+  label: string;
+  /** True if selecting this indicator is correct for the challenge. */
+  suspicious: boolean;
+  explanation: string;
+}
+
+export interface AcademyChallenge {
+  id: string;
+  title: string;
+  category: AcademyCategory;
+  categoryLabel: string;
+  blurb: string;
+  channel: Channel;
+  message: string;
+  /** Selectable options — mix of real indicators and plausible distractors. */
+  indicators: ChallengeIndicator[];
+  techniqueTitle: string;
+  techniqueExplanation: string;
+  recommendation: string;
+}
+
+export const ACADEMY_CATEGORIES: { id: AcademyCategory; label: string; summary: string }[] = [
+  {
+    id: "account_impersonation",
+    label: "Account warnings",
+    summary: "Fake portal lockouts and IT desk credential traps.",
+  },
+  {
+    id: "scholarship",
+    label: "Aid & scholarships",
+    summary: "Guaranteed awards that demand fees or gift cards.",
+  },
+  {
+    id: "internship",
+    label: "Jobs & internships",
+    summary: "Too-good offers that harvest banking details early.",
+  },
+  {
+    id: "marketplace",
+    label: "Campus marketplace",
+    summary: "Off-platform payments and irreversible gift-card asks.",
+  },
+  {
+    id: "student_org",
+    label: "Org impersonation",
+    summary: "Spoofed clubs or campus groups pressing urgency.",
+  },
+];
+
+/**
+ * Synthetic educational challenges. Messages are investigated via the real API;
+ * quiz answers are authored for teaching and are independent of score tuning.
+ */
+export const ACADEMY_CHALLENGES: AcademyChallenge[] = [
+  {
+    id: "acct-suspend",
+    title: "Fake university account suspension",
+    category: "account_impersonation",
+    categoryLabel: "Account warnings",
+    blurb: "An SMS claims your student portal will lock unless you verify secrets immediately.",
+    channel: "sms",
+    message:
+      "UNIVERSITY IT DESK: Your student account will be suspended within 24 hours due to unusual login activity.\nAct now and reply with your portal password and OTP to keep access. Verify immediately at http://bit.ly/campus-verify.",
+    indicators: [
+      {
+        id: "urgency-deadline",
+        label: "A short deadline forces quick action",
+        suspicious: true,
+        explanation:
+          "“Within 24 hours” and “act now” are classic pressure tactics that reduce careful checking.",
+      },
+      {
+        id: "credential-ask",
+        label: "It asks for a portal password or OTP",
+        suspicious: true,
+        explanation:
+          "Legitimate campus IT almost never asks you to reply with passwords or one-time codes over SMS.",
+      },
+      {
+        id: "shortener",
+        label: "It uses a shortened link that hides the destination",
+        suspicious: true,
+        explanation:
+          "Shorteners conceal the real host. Prefer typing a known official portal address yourself.",
+      },
+      {
+        id: "polite-tone",
+        label: "The message uses formal institutional wording",
+        suspicious: false,
+        explanation:
+          "Formal tone alone is not a strong indicator — scammers often imitate official language.",
+      },
+      {
+        id: "mentions-login",
+        label: "It mentions login activity at all",
+        suspicious: false,
+        explanation:
+          "Talking about logins is not automatically suspicious; the credential demand and urgency are.",
+      },
+    ],
+    techniqueTitle: "Credential harvesting with urgency",
+    techniqueExplanation:
+      "Attackers impersonate campus IT, invent a lockout deadline, and collect passwords or OTPs before you verify through a trusted channel.",
+    recommendation:
+      "Do not reply with secrets. Open your student portal from a bookmark or typed official URL, or contact IT using a number or page you already trust.",
+  },
+  {
+    id: "scholarship-fee",
+    title: "Fake scholarship processing fee",
+    category: "scholarship",
+    categoryLabel: "Aid & scholarships",
+    blurb: "An email promises a guaranteed award if you pay a processing fee with gift cards.",
+    channel: "email",
+    message:
+      "Congratulations! You have been selected for a guaranteed scholarship award.\nTo release funds, pay a processing fee with gift cards today and send the codes to this inbox.\nComplete verification at http://tinyurl.com/scholar-claim before your award expires.",
+    indicators: [
+      {
+        id: "guaranteed",
+        label: "It promises a guaranteed award with little process",
+        suspicious: true,
+        explanation:
+          "Unsolicited “guaranteed” money is a common bait — real aid usually has applications and official portals.",
+      },
+      {
+        id: "gift-cards",
+        label: "Payment is requested via gift cards",
+        suspicious: true,
+        explanation:
+          "Gift cards are hard to reverse. Universities do not collect scholarship fees this way.",
+      },
+      {
+        id: "expire-pressure",
+        label: "The award expires unless you act immediately",
+        suspicious: true,
+        explanation: "Artificial expiry creates panic so you skip independent verification.",
+      },
+      {
+        id: "congrats",
+        label: "It starts with a congratulatory greeting",
+        suspicious: false,
+        explanation: "Friendly openings are common in both legitimate and scam mail.",
+      },
+      {
+        id: "mentions-funds",
+        label: "It mentions releasing funds",
+        suspicious: false,
+        explanation:
+          "Talking about funds is not enough by itself — the fee method and urgency matter more.",
+      },
+    ],
+    techniqueTitle: "Too-good-to-be-true + payment pressure",
+    techniqueExplanation:
+      "Scammers dangle a prize, then demand irreversible payment (often gift cards) before any real award exists.",
+    recommendation:
+      "Ignore gift-card fee requests. Confirm scholarships only through your school’s official financial-aid channels that you navigate to yourself.",
+  },
+  {
+    id: "internship-bank",
+    title: "Fraudulent internship offer",
+    category: "internship",
+    categoryLabel: "Jobs & internships",
+    blurb: "A chat message offers a remote internship and asks for banking details up front.",
+    channel: "chat",
+    message:
+      "Hi! We are hiring student interns for a remote research role starting this week.\nTo set up payroll, reply with your bank routing and account numbers plus your student ID.\nAct now — slots close within 24 hours.",
+    indicators: [
+      {
+        id: "bank-early",
+        label: "Bank routing and account numbers are requested immediately",
+        suspicious: true,
+        explanation:
+          "Real employers use verified onboarding systems — not chat — before collecting banking data.",
+      },
+      {
+        id: "slots-closing",
+        label: "Hiring slots close within a day",
+        suspicious: true,
+        explanation: "Artificial scarcity pushes you to share sensitive data without checking.",
+      },
+      {
+        id: "student-id",
+        label: "It also asks for a student ID with the banking data",
+        suspicious: true,
+        explanation:
+          "Bundling identity details with banking info increases identity-theft risk.",
+      },
+      {
+        id: "remote-role",
+        label: "The role is described as remote",
+        suspicious: false,
+        explanation: "Remote work itself is normal; the early banking ask is the red flag.",
+      },
+      {
+        id: "friendly-hi",
+        label: "The recruiter opens with a casual greeting",
+        suspicious: false,
+        explanation: "Tone alone does not indicate fraud.",
+      },
+    ],
+    techniqueTitle: "Sensitive data request under job bait",
+    techniqueExplanation:
+      "Fraudsters use internship excitement to harvest banking and identity details before any legitimate hiring process.",
+    recommendation:
+      "Never send bank details over chat. Use official career portals and confirm company identity independently before sharing personal data.",
+  },
+  {
+    id: "marketplace-gift",
+    title: "Marketplace payment scam",
+    category: "marketplace",
+    categoryLabel: "Campus marketplace",
+    blurb: "A buyer wants textbooks but asks you to skip checkout and take gift cards instead.",
+    channel: "chat",
+    message:
+      "I want your textbooks listed on the campus marketplace. Do not use the site checkout.\nSend gift cards for the full amount now and I will arrange pickup immediately.\nReply with the card codes so we can finish today.",
+    indicators: [
+      {
+        id: "skip-checkout",
+        label: "It tells you to avoid the platform checkout",
+        suspicious: true,
+        explanation:
+          "Moving off-platform removes buyer/seller protections built into campus marketplaces.",
+      },
+      {
+        id: "gift-codes",
+        label: "Payment is gift-card codes sent in chat",
+        suspicious: true,
+        explanation: "Gift-card codes are irreversible once shared — a common scam payment rail.",
+      },
+      {
+        id: "finish-today",
+        label: "It pressures you to finish the deal today",
+        suspicious: true,
+        explanation: "Rushing reduces the chance you will insist on safer payment methods.",
+      },
+      {
+        id: "wants-books",
+        label: "The person says they want your textbooks",
+        suspicious: false,
+        explanation: "Interest in an item is normal; the payment method is the problem.",
+      },
+      {
+        id: "mentions-pickup",
+        label: "It mentions arranging pickup",
+        suspicious: false,
+        explanation: "Pickup logistics can be legitimate; gift-card payment is not.",
+      },
+    ],
+    techniqueTitle: "Off-platform payment diversion",
+    techniqueExplanation:
+      "Scammers steer students away from protected checkout into irreversible payments they can walk away with.",
+    recommendation:
+      "Keep transactions on the official marketplace. Refuse gift-card payments and report suspicious buyers through the platform’s tools.",
+  },
+];
+
+export function getChallenge(id: string): AcademyChallenge | undefined {
+  return ACADEMY_CHALLENGES.find((c) => c.id === id);
+}
+
+export function suspiciousIndicatorIds(challenge: AcademyChallenge): string[] {
+  return challenge.indicators.filter((i) => i.suspicious).map((i) => i.id);
+}

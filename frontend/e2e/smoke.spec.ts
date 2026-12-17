@@ -66,6 +66,24 @@ test.describe("TrustTrail smoke", () => {
     ).toBeVisible();
   });
 
+  test("academy challenge uses live API findings", async ({ page }) => {
+    await page.goto("/academy");
+    await expect(
+      page.getByRole("heading", { name: /learn to recognize the threat before it happens/i }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: /begin first challenge|continue learning/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /fake university account suspension/i }),
+    ).toBeVisible();
+    await page
+      .getByRole("checkbox", { name: /asks for a portal password or otp/i })
+      .check();
+    await page.getByRole("button", { name: /check my answers/i }).click();
+    await expect(page.getByRole("heading", { name: /^feedback$/i })).toBeVisible();
+    await expect(page.getByText(/heuristic risk score/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole("link", { name: /investigate a similar message/i })).toBeVisible();
+  });
+
   test("API unavailable state", async ({ page }) => {
     await page.route("**/api/health", async (route) => {
       await route.abort("failed");

@@ -59,6 +59,7 @@ Repository: clone this project and follow `README.md` / `docs/LOCAL_DEMO.md`.
 - Unicode-safe suspicious-text highlighting
 - Transparent weighted scoring with visible contributions
 - Educational technique explanations
+- **TrustTrail Academy** — interactive scam-recognition challenges that call the real investigation API, plus a student digital safety guide (session-only progress)
 - Curated student demo journey (live API — never hardcoded results)
 - Privacy-first architecture: no accounts, no database, no message storage, no URL fetching
 - Local demo launcher + pre-demo health check scripts
@@ -75,8 +76,8 @@ TrustTrail is not marketed as an AI oracle or live threat-intel console. It is a
 
 - Treats analysis as evidence-backed digital forensics lite
 - Makes risk auditable via score contributions
-- Teaches scam techniques while refusing confirmed-malice language by default
-- Enforces privacy by architecture (stateless API, no fetch, no persistence)
+- Teaches scam techniques through Academy challenges tied to the real engine — refusing confirmed-malice language by default
+- Enforces privacy by architecture (stateless API, no fetch, no persistence, no stored learning progress)
 
 ## Practical applications
 

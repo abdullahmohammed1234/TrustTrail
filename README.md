@@ -15,6 +15,7 @@ TrustTrail helps students investigate suspicious messages and URLs through trans
 | `/how-it-works` | Detection methodology |
 | `/privacy` | What is processed / not stored |
 | `/about` | Project context and limitations |
+| `/academy` | TrustTrail Academy — interactive scam recognition challenges |
 | `/investigate` | Investigation workspace |
 | `/report` | Tabbed investigation report (in-memory result) |
 
@@ -50,6 +51,7 @@ Local demo only: Vite (:5173) + Flask (:5000). Not publicly deployed.
 - Transparent weighted risk score with contribution breakdown
 - Practical safety recommendations and educational technique cards
 - Curated student demo scenarios (always executed against the live API)
+- TrustTrail Academy: interactive challenges + student digital safety guide (session-only progress)
 - Privacy-first design: no accounts, no database, no message history
 
 ## Architecture overview

@@ -7,6 +7,7 @@ interface SiteShellProps {
 }
 
 const NAV = [
+  { to: "/academy", label: "Academy" },
   { to: "/product", label: "Product" },
   { to: "/how-it-works", label: "How it works" },
   { to: "/privacy", label: "Privacy" },
@@ -115,6 +116,9 @@ export function SiteShell({ children }: SiteShellProps) {
             </p>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-mist">
+            <Link to="/academy" className="hover:text-ink">
+              Academy
+            </Link>
             <Link to="/product" className="hover:text-ink">
               Product
             </Link>
