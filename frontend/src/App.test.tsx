@@ -220,15 +220,16 @@ describe("two-stage investigation UX", () => {
     await user.click(submitButton());
     await waitFor(() => screen.getByRole("tablist"));
 
-    await user.click(screen.getByRole("tab", { name: /learn/i }));
-    expect(screen.getByRole("heading", { name: /techniques explained/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /^credential harvesting$/i })).toBeInTheDocument();
-
-    await user.click(screen.getByRole("tab", { name: /^impact$/i }));
+    expect(screen.getByRole("heading", { name: /observed signal → safer response/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /open full impact trail/i }));
     expect(screen.getByTestId("evidence-impact-trail")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /from observed signal to safer response/i }),
     ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /learn/i }));
+    expect(screen.getByRole("heading", { name: /techniques explained/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^credential harvesting$/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole("tab", { name: /^act$/i }));
     expect(

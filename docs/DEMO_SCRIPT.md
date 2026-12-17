@@ -3,58 +3,62 @@
 **Mode:** Local demonstration only (not publicly deployed).  
 Use the **actual running application**. Do not narrate fabricated results.
 
-## Pre-demo checklist
+## Recording checklist
 
-- [ ] `.\Start-Demo.ps1` or manual Flask + Vite running
-- [ ] `.\Check-DemoHealth.ps1` shows all PASS
-- [ ] Browser at http://127.0.0.1:5173/ (hard-refresh)
-- [ ] API online on `/investigate`
-- [ ] Backup screenshots in `submission-assets/` if needed
+- [ ] `.\Start-Demo.ps1` then `.\Check-DemoHealth.ps1` — all PASS
+- [ ] Hard-refresh http://127.0.0.1:5173/
+- [ ] Screen recorder set to 1080p+, mic tested
+- [ ] Close unrelated notifications / browser tabs
+- [ ] Cursor highlight on (optional)
+- [ ] After recording: confirm no loading spinners were left on screen
+- [ ] Store video outside git or link from submission form — **do not claim a recording exists until the file is captured**
 
-## Spoken flow (P13+ sequence)
+**Recording status:** Not claimed in-repo. This document is the narration + checklist only.
 
-### 1. Problem (≈20s) — landing `/`
+## Spoken flow (scholarship-first)
 
-> Students get phishing that looks like financial aid, IT desks, scholarships, and marketplace buyers. Opaque risk scores don’t teach what to do next. TrustTrail is an explainable, privacy-conscious student safety platform — investigation, impact reasoning, practical response, and interactive learning — without storing private messages.
+### 1. Problem (≈20s) — `/`
 
-Point at **Investigate → Understand → Impact → Act & Learn**. Click **Investigate a message**.
+> Students face convincing campus scams — scholarships, IT lockouts, internships, marketplace payments. Opaque phishing scores don’t teach what happened or what to do. TrustTrail is an explainable, privacy-conscious student safety platform: investigate, understand impact, act, and learn — without storing private messages.
 
-### 2. Investigate (≈15s) — `/investigate`
+Point at the journey rail. Click **Investigate a message**.
 
-Load **Fake account suspension** (synthetic). Note demo labelling. Click **Investigate**.
+### 2. Investigate (≈20s) — `/investigate`
+
+Load **Fake scholarship fee** (synthetic). Say it is labelled demo content. Click **Investigate**.
 
 ### 3. Evidence (≈25s) — Overview + Evidence
 
-> Heuristic score is weighted indicators — not a probability. Urgency, credential asks, shorteners — quotes come from the API.
+> Heuristic score — weighted indicators, not a probability. Findings cite text from the live API.
 
-Open **Evidence** briefly.
+Open **Evidence**. Show a highlighted quote.
 
-### 4. Evidence-to-Impact Trail (≈30s)
+### 4. Impact (≈30s) — Overview preview → Impact Trail
 
-Open **Impact**.
+> On Overview, the signature Evidence-to-Impact preview: observed signal → possible tactic → potential student impact → safer response. Interpretations are educational, not confirmed attacks.
 
-> For each observed finding: what was seen, a possible manipulation technique, a potential student consequence, and a safer response. Interpretations are educational — not confirmed attacks. This is separate from the Act checklist.
+Click **Open full Impact Trail**. Walk one complete trail.
 
 ### 5. Act + Transparency (≈25s)
 
-Open **Act**, then **Transparency**.
+Open **Act**.
 
-> Finding-based next steps, then what the engine can check / found / cannot verify — no live threat intel, no URL fetch, no confirmed malice.
+> Practical checklist grounded in these findings — refuse gift-card fees, verify through official aid channels. Separate from the Impact explanation.
 
-### 6. Signal Comparison (≈35s)
+Open **Transparency**.
 
-Open `/academy` → first challenge. Select indicators → **Compare with TrustTrail**.
+> What can be checked, what was found, what cannot be verified. No live threat intel. No URL fetch. No confirmed malice.
 
-> Left: pedagogical answer key. Right: live API findings. Overlap is informational. The engine is not ground truth for the quiz. Discrepancies are expected and explained.
+### 6. Education (≈30s) — Academy
 
-### 7. Close (≈15s)
+Open `/academy` → **Fake scholarship processing fee**. Select gift-card and guaranteed-award cues → **Compare with TrustTrail**.
 
-> No accounts, no database, no message history. Local demo. Heuristics help students slow down — they don’t replace official verification.
+> Left: pedagogical answer key. Right: live engine findings. The engine is not ground truth. Discrepancies are expected and explained. Session progress resets on reload.
 
-## Alternate short path
+### 7. Differentiation + limitations (≈20s)
 
-Benign **Campus newsletter** first (honesty about low scores), then suspicious scenario as above.
+> Beyond a generic phishing detector: student scenarios, evidence quotes, Impact Trail, Action Center, Academy Signal Comparison, privacy by architecture. Heuristics help students slow down — they are not a safety guarantee.
 
-## Video
+## Alternate path
 
-Do not claim a recording exists until captured. Checklist: `docs/LOCAL_DEMO.md`.
+Use **Fake account suspension** if scholarship findings are thin in a given build; still show Impact → Act → Academy.

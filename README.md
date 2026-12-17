@@ -2,38 +2,55 @@
 
 **Don't just detect suspicious messages. Understand the threat.**
 
-TrustTrail is an **explainable, privacy-conscious student safety platform** that connects scam investigation, practical response, and interactive digital-safety education — without storing private messages. Every finding cites observable evidence. The product distinguishes **suspicious indicators** from **confirmed malicious activity**.
+TrustTrail is an **explainable, privacy-conscious student safety platform** for university students. It connects **scam investigation**, an **Evidence-to-Impact Trail**, **practical next steps**, and **interactive Academy learning** — without storing private messages, fetching submitted URLs, or claiming confirmed malice.
 
-**Primary hackathon theme:** Cybersecurity & Digital Privacy · **Secondary:** Education & Learning Innovation
+**Primary category:** Cybersecurity & Digital Privacy · **Secondary:** Education & Learning Innovation
+
+### Why it is different (30 seconds)
+
+| Conventional phishing widget | TrustTrail |
+|---|---|
+| Opaque score | Evidence quotes from a deterministic API |
+| Stop at “suspicious” | **Evidence-to-Impact:** signal → possible tactic → potential student harm → safer response |
+| No practice loop | Academy **Signal Comparison** (quiz ≠ engine ground truth) |
+| Often retains or fetches data | No accounts, no DB, no message history, no URL fetch |
+
+**Intended impact:** help students slow down and verify independently. **Demonstrated:** working local product, synthetic scenarios, Academy + safety guide. **Not demonstrated:** measured learning gains, prevented-scam statistics, or real-world accuracy benchmarks.
 
 ---
+
+## Judge quick start
+
+```powershell
+.\Start-Demo.ps1
+.\Check-DemoHealth.ps1
+```
+
+Then open http://127.0.0.1:5173/ and follow `docs/DEMO_SCRIPT.md` (~2–3 min). Screenshots: `submission-assets/`.
 
 ## Product experience
 
 | Route | Purpose |
 |---|---|
-| `/` | Public landing page |
-| `/product` | Capabilities and UI walkthrough |
-| `/how-it-works` | Detection methodology |
-| `/privacy` | What is processed / not stored |
-| `/about` | Project context and limitations |
-| `/academy` | TrustTrail Academy — interactive scam recognition challenges |
+| `/` | Landing — problem, journey, CTAs |
 | `/investigate` | Investigation workspace |
-| `/report` | Tabbed investigation report (in-memory result) |
+| `/report` | Evidence, **Impact Trail**, Act, Transparency, Learn |
+| `/academy` | Spot-the-Scam + Signal Comparison (session-only) |
+| `/product` `/how-it-works` `/privacy` `/about` | Product, methodology, privacy, limits |
 
-The latest investigation result is held in React memory only (no `localStorage` / `sessionStorage`). Refreshing clears it by design.
+Results stay in React memory only (`localStorage` / `sessionStorage` unused for submissions). Refresh clears them by design.
 
 ## The problem
 
-Students are frequent targets of phishing and social-engineering campaigns: fake financial-aid portals, account-suspension SMS, scholarship bait, fraudulent internships, and marketplace payment traps. Many tools return opaque scores, assume security expertise, or require invasive inbox access.
+Students are frequent targets of phishing and social-engineering: fake financial-aid portals, account-suspension SMS, scholarship bait, fraudulent internships, and marketplace payment traps. Many tools give opaque scores, assume security expertise, or require invasive inbox access.
 
 ## How TrustTrail works
 
-1. Open the workspace and choose **message** or **URL** mode.
-2. Paste suspicious content (optional channel: SMS, email, chat, other) — or load a curated student demo scenario.
-3. TrustTrail analyzes text and URL **structure only** — it does **not** visit submitted URLs.
-4. The API returns severity, a transparent heuristic risk score, evidence-backed findings, highlights, recommendations, and educational technique notes.
-5. Submitted content is analyzed in memory and **not stored**.
+1. Choose **message** or **URL** mode; paste content or load a synthetic student demo.
+2. Analyze **text/URL structure only** — submitted URLs are **never** visited.
+3. Review evidence, the **Evidence-to-Impact Trail**, Action Center steps, and Transparency limits.
+4. Practice in Academy; compare pedagogical answers with the live engine (engine is not ground truth).
+5. Content is analyzed in memory and **not stored**.
 
 ```text
 ┌──────────────────────┐     HTTPS JSON      ┌──────────────────────────┐

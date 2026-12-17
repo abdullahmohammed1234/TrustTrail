@@ -61,7 +61,9 @@ TrustTrail is **not publicly deployed**. Evaluate locally via the GitHub reposit
 Frontend: http://127.0.0.1:5173  
 Backend health: http://127.0.0.1:5000/api/health  
 
-See `README.md` / `docs/LOCAL_DEMO.md` / `docs/DEMO_SCRIPT.md`.
+Spoken demo: `docs/DEMO_SCRIPT.md` (scholarship-first, ~2–3 min).  
+Screenshots: `submission-assets/` (captured from the live local app).  
+**Video:** not claimed unless a recording is attached separately to the submission form.
 
 ## Technology stack
 
@@ -86,8 +88,9 @@ See `README.md` / `docs/LOCAL_DEMO.md` / `docs/DEMO_SCRIPT.md`.
 | Help students slow down and verify independently | Working local product + synthetic scenarios + safety guide |
 | Teach recognition via Academy | Interactive challenges + Signal Comparison + session recap |
 | Measure learning gains | **Not demonstrated** — evaluation plan only (`docs/P14_EDUCATION_AND_IMPACT_AUDIT.md`) |
+| Informal student usability interviews | **Not collected in P17** — future evaluation only |
 
-Do not invent prevented scams, user counts, or accuracy rates.
+Do not invent prevented scams, user counts, testimonials, or accuracy rates.
 
 ## Honest limitations
 

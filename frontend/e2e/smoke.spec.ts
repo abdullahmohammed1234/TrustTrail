@@ -31,7 +31,8 @@ test.describe("TrustTrail smoke", () => {
       timeout: 15_000,
     });
     await expect(page.getByText(/why it matters/i)).toBeVisible();
-    await page.getByRole("tab", { name: /^impact$/i }).click();
+    await expect(page.getByRole("heading", { name: /observed signal → safer response/i })).toBeVisible();
+    await page.getByRole("button", { name: /open full impact trail/i }).click();
     await expect(page.getByTestId("evidence-impact-trail")).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /from observed signal to safer response/i }),

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { FindingCard } from "../components/FindingCard";
 import { HighlightViewer } from "../components/HighlightViewer";
@@ -5,7 +6,7 @@ import { AppShell } from "../components/layout/AppShell";
 import { ActionCenter } from "../components/report/ActionCenter";
 import { BeforeYouAct } from "../components/report/BeforeYouAct";
 import { EvidenceImpactTrail } from "../components/report/EvidenceImpactTrail";
-import { ReportTabs } from "../components/report/ReportTabs";
+import { ReportTabs, type ReportTabId } from "../components/report/ReportTabs";
 import { TransparencyPanel } from "../components/report/TransparencyPanel";
 import { buildActionCenter } from "../lib/actionCenter";
 import { buildEvidenceImpactTrail } from "../lib/evidenceImpactTrail";
@@ -19,6 +20,7 @@ interface ReportPageProps {
 
 export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
   const { report, analyzedMessage, clearInvestigation } = useInvestigation();
+  const [activeTab, setActiveTab] = useState<ReportTabId>("overview");
 
   if (!report) {
     return <Navigate to="/investigate" replace />;
@@ -29,6 +31,7 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
   const topFindings = [...report.findings]
     .sort((a, b) => b.weight - a.weight)
     .slice(0, 3);
+  const firstTrail = impactTrail.steps[0] ?? null;
 
   return (
     <AppShell apiOnline={apiOnline} apiVersion={apiVersion}>
@@ -66,6 +69,8 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
       </div>
 
       <ReportTabs
+        activeTabId={activeTab}
+        onTabChange={setActiveTab}
         tabs={[
           {
             id: "overview",
@@ -136,20 +141,52 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
                   )}
                 </section>
 
-                {impactTrail.steps.length > 0 ? (
-                  <section className="panel border-emerald/25 p-4 sm:p-5">
+                {firstTrail ? (
+                  <section className="panel border-emerald/30 p-4 sm:p-5">
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
-                      Evidence-to-Impact
+                      Signature · Evidence-to-Impact
                     </p>
                     <h2 className="mt-2 font-display text-lg font-bold text-ink">
-                      {impactTrail.steps.length} trail
-                      {impactTrail.steps.length === 1 ? "" : "s"} from observed signals
+                      Observed signal → safer response
                     </h2>
-                    <p className="mt-2 text-sm text-mist">
-                      Open the Impact tab to walk signal → possible technique → potential student
-                      consequence → safer response. Interpretations are educational, not confirmed
-                      attacks.
-                    </p>
+                    <ol className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                      <li className="rounded-lg border border-line/80 bg-obsidian/40 px-3 py-2">
+                        <p className="text-[10px] font-semibold uppercase tracking-wide text-emerald">
+                          1 · Observed
+                        </p>
+                        <p className="mt-1 text-mist">{firstTrail.observedSignal}</p>
+                      </li>
+                      <li className="rounded-lg border border-line/80 bg-obsidian/40 px-3 py-2">
+                        <p className="text-[10px] font-semibold uppercase tracking-wide text-mist">
+                          2 · Possible tactic
+                        </p>
+                        <p className="mt-1 text-mist">{firstTrail.possibleTechnique}</p>
+                        <p className="mt-1 text-[10px] text-mist">Interpretation</p>
+                      </li>
+                      <li className="rounded-lg border border-line/80 bg-obsidian/40 px-3 py-2">
+                        <p className="text-[10px] font-semibold uppercase tracking-wide text-mist">
+                          3 · Student impact
+                        </p>
+                        <p className="mt-1 text-mist">{firstTrail.possibleStudentImpact}</p>
+                        <p className="mt-1 text-[10px] text-mist">Not a prediction</p>
+                      </li>
+                      <li className="rounded-lg border border-emerald/30 bg-emerald/5 px-3 py-2">
+                        <p className="text-[10px] font-semibold uppercase tracking-wide text-emerald">
+                          4 · Safer response
+                        </p>
+                        <p className="mt-1 text-mist">{firstTrail.safeResponse}</p>
+                      </li>
+                    </ol>
+                    <button
+                      type="button"
+                      className="btn-secondary mt-4 !px-4 !py-2"
+                      onClick={() => setActiveTab("impact")}
+                    >
+                      Open full Impact Trail
+                      {impactTrail.steps.length > 1
+                        ? ` (${impactTrail.steps.length} signals)`
+                        : ""}
+                    </button>
                   </section>
                 ) : null}
 
@@ -201,7 +238,7 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
           },
           {
             id: "impact",
-            label: "Impact",
+            label: "Impact Trail",
             panel: <EvidenceImpactTrail model={impactTrail} />,
           },
           {

@@ -19,11 +19,24 @@ interface TabDef {
 interface ReportTabsProps {
   tabs: TabDef[];
   defaultTab?: ReportTabId;
+  /** Optional controlled tab — lets Overview deep-link into Impact without inventing routes. */
+  activeTabId?: ReportTabId;
+  onTabChange?: (id: ReportTabId) => void;
 }
 
-export function ReportTabs({ tabs, defaultTab = "overview" }: ReportTabsProps) {
+export function ReportTabs({
+  tabs,
+  defaultTab = "overview",
+  activeTabId,
+  onTabChange,
+}: ReportTabsProps) {
   const baseId = useId();
-  const [active, setActive] = useState<ReportTabId>(defaultTab);
+  const [uncontrolled, setUncontrolled] = useState<ReportTabId>(defaultTab);
+  const active = activeTabId ?? uncontrolled;
+  const setActive = (id: ReportTabId) => {
+    onTabChange?.(id);
+    if (activeTabId === undefined) setUncontrolled(id);
+  };
   const activeTab = tabs.find((t) => t.id === active) ?? tabs[0];
 
   return (
