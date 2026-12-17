@@ -74,6 +74,26 @@ test.describe("TrustTrail smoke", () => {
     ).toBeVisible();
   });
 
+  test("student safety simulator completes a decision stage", async ({ page }) => {
+    await page.goto("/academy/simulator");
+    await expect(
+      page.getByRole("heading", { name: /practice the decision before the damage/i }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: /start first scenario|continue simulator/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /fake scholarship processing fee/i }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", {
+        name: /independently verify the scholarship through official school channels/i,
+      })
+      .click();
+    await expect(page.getByText(/feedback/i).first()).toBeVisible();
+    await expect(page.getByText(/recommended protective action/i)).toBeVisible();
+    await page.getByRole("button", { name: /continue to next decision/i }).click();
+    await expect(page.getByText(/situation/i).first()).toBeVisible();
+  });
+
   test("academy challenge uses live API findings", async ({ page }) => {
     await page.goto("/academy");
     await expect(

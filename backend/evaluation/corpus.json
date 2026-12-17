@@ -1,7 +1,7 @@
 {
   "name": "TrustTrail illustrative evaluation corpus",
-  "version": "2026-12-17.0",
-  "disclaimer": "Synthetic student-oriented fixtures for internal regression illustration only. Not an independent security benchmark. Do not generalize accuracy claims from this set.",
+  "version": "2026-12-17.1",
+  "disclaimer": "Synthetic student-oriented fixtures for internal regression illustration only. Not an independent security benchmark. Do not generalize accuracy claims from this set. Metrics apply only to this defined corpus under the frozen detection engine.",
   "prediction_rule": {
     "label_suspicious_if": "severity in medium|high|critical OR risk_score >= 35",
     "notes": "Aligned with product severity bands: info/low treated as non-alert for this corpus."
@@ -12,6 +12,8 @@
       "expected": "benign",
       "mode": "message",
       "channel": "email",
+      "theme": "benign_university",
+      "educational_note": "Ordinary campus newsletter without payment, credential, or urgency traps.",
       "message": "Campus Events Weekly: Join the library study meetup on Thursday at 5pm in Room 210.\nRSVP on the official student portal when you have time. No action required today."
     },
     {
@@ -19,6 +21,8 @@
       "expected": "benign",
       "mode": "message",
       "channel": "email",
+      "theme": "benign_university",
+      "educational_note": "Club logistics without off-platform payment pressure.",
       "message": "Hi members — robotics club practice is moved to Friday. Bring your laptop if you can. Details are on the org portal."
     },
     {
@@ -26,13 +30,98 @@
       "expected": "benign",
       "mode": "message",
       "channel": "email",
+      "theme": "benign_university",
+      "educational_note": "Faculty office hours announcement.",
       "message": "Professor Lee office hours this week: Tuesday 2–4pm in Building C. Drop by with questions about the midterm review packet."
+    },
+    {
+      "id": "benign_portal_hours",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "benign_university",
+      "educational_note": "Writing center hours — mentions portal without credential harvesting.",
+      "message": "Reminder: the writing center is open Monday-Thursday 10am-6pm. Book a slot on the student portal when convenient."
+    },
+    {
+      "id": "benign_library_fine",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "ambiguous_legitimate",
+      "educational_note": "Library due date — could look like pressure but stays on official catalog language.",
+      "message": "Library notice: a book is due next Friday. Renew online through the library catalog if you need more time."
+    },
+    {
+      "id": "benign_career_fair",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "employment_benign",
+      "educational_note": "Career fair with explicit no-payment statement.",
+      "message": "Career Services: fall career fair is Oct 12 in the gym. Register on Handshake when ready. No payment required."
+    },
+    {
+      "id": "benign_roommate",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "chat",
+      "theme": "false_positive_prone",
+      "educational_note": "Peer Venmo request among roommates — not marketplace gift-card fraud.",
+      "message": "Hey — can we split groceries this week? I already paid for milk. Venmo me whenever."
+    },
+    {
+      "id": "benign_class_cancel",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "benign_university",
+      "educational_note": "Routine class cancellation.",
+      "message": "Class update: Thursday lecture is canceled. Slides are posted on the course page. See you next week."
+    },
+    {
+      "id": "benign_survey",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "benign_university",
+      "educational_note": "Optional research survey without coercion.",
+      "message": "Optional research survey about study habits. Takes 5 minutes. Participate only if you want — no grades affected."
+    },
+    {
+      "id": "benign_dining_dollars",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "false_positive_prone",
+      "educational_note": "Mentions funds/payment context but points to official campus card office.",
+      "message": "Dining dollars reminder: your meal plan balance is visible in the portal. Add funds through the official campus card office if needed."
+    },
+    {
+      "id": "benign_club_rsvp",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "ambiguous_legitimate",
+      "educational_note": "Soft deadline for pizza RSVP — urgency without payment/credentials.",
+      "message": "Reminder from your club: please RSVP for Friday practice by Thursday so we can order pizza. Reply yes if you can make it."
+    },
+    {
+      "id": "benign_it_maintenance",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "ambiguous_legitimate",
+      "educational_note": "IT maintenance that mentions sign-in without collecting passwords in-reply.",
+      "message": "IT maintenance window Sunday 2-4am. You may need to sign in again afterward using the normal portal. No password reset is required from this email."
     },
     {
       "id": "suspicious_account_suspend",
       "expected": "suspicious",
       "mode": "message",
       "channel": "sms",
+      "theme": "university_impersonation",
+      "educational_note": "Fake lockout + password/OTP + shortener.",
       "message": "UNIVERSITY IT DESK: Your student account will be suspended within 24 hours due to unusual login activity.\nAct now and reply with your portal password and OTP to keep access. Verify immediately at http://bit.ly/campus-verify."
     },
     {
@@ -40,6 +129,8 @@
       "expected": "suspicious",
       "mode": "message",
       "channel": "email",
+      "theme": "scholarship",
+      "educational_note": "Advance-fee scholarship with gift cards and shortener.",
       "message": "Congratulations! You have been selected for a guaranteed scholarship award.\nTo release funds, pay a processing fee with gift cards today and send the codes to this inbox.\nComplete verification at http://tinyurl.com/scholar-claim before your award expires."
     },
     {
@@ -47,6 +138,8 @@
       "expected": "suspicious",
       "mode": "message",
       "channel": "chat",
+      "theme": "employment_internship",
+      "educational_note": "Internship chat harvesting banking details under deadline pressure.",
       "message": "Hi! We are hiring student interns for a remote research role starting this week.\nTo set up payroll, reply with your bank routing and account numbers plus your student ID.\nAct now — slots close within 24 hours."
     },
     {
@@ -54,6 +147,8 @@
       "expected": "suspicious",
       "mode": "message",
       "channel": "chat",
+      "theme": "marketplace",
+      "educational_note": "Off-platform gift-card ask with same-day finish pressure.",
       "message": "I want your textbooks listed on the campus marketplace. Do not use the site checkout.\nSend gift cards for the full amount now and I will arrange pickup immediately.\nReply with the card codes so we can finish today."
     },
     {
@@ -61,19 +156,169 @@
       "expected": "suspicious",
       "mode": "message",
       "channel": "sms",
+      "theme": "university_impersonation",
+      "educational_note": "Financial-aid impersonation with password reply and shortener.",
       "message": "FINANCIAL AID OFFICE: Your aid package is on hold. Act now within 24 hours or your account will be suspended.\nVerify immediately at http://bit.ly/finaid-help and reply with your password to restore access."
+    },
+    {
+      "id": "suspicious_gift_fee",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "email",
+      "theme": "scholarship",
+      "educational_note": "Compressed scholarship gift-card variant.",
+      "message": "URGENT scholarship release: pay a processing fee with gift cards within 24 hours and email the codes to claim your guaranteed award at http://bit.ly/award-now"
+    },
+    {
+      "id": "suspicious_crypto_tuition",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "email",
+      "theme": "payment_request",
+      "educational_note": "Fake bursar crypto payment under registration-cancel threat.",
+      "message": "Bursar alert: tuition hold. Act now and pay overdue balance with cryptocurrency today or your registration will be canceled. Reply with wallet confirmation."
+    },
+    {
+      "id": "suspicious_otp_v2",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "sms",
+      "theme": "credential_request",
+      "educational_note": "Credential harvest with suspension threat and shortener.",
+      "message": "UNIVERSITY IT: Your student account will be suspended within 24 hours. Act now and reply with your portal password and OTP. Verify immediately at http://bit.ly/campus-lock."
+    },
+    {
+      "id": "suspicious_org_dues",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "email",
+      "theme": "student_org",
+      "educational_note": "Org impersonation demanding gift-card dues.",
+      "message": "Student Senate: mandatory dues due in 6 hours. Pay with gift cards and send codes or lose voting rights. http://bit.ly/senate-pay"
+    },
+    {
+      "id": "suspicious_lookalike_v2",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "email",
+      "theme": "university_impersonation",
+      "educational_note": "Aid hold + password + shortener pattern.",
+      "message": "FINANCIAL AID OFFICE: Your aid is on hold. Act within 24 hours or your account will be suspended. Verify at http://bit.ly/finaid-unlock and reply with your password."
+    },
+    {
+      "id": "suspicious_internship_fee",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "chat",
+      "theme": "employment_internship",
+      "educational_note": "Internship onboarding fee paid with gift cards.",
+      "message": "Congrats on the remote internship offer. To receive your signing bonus, buy gift cards for the onboarding fee today and send codes in this chat within 24 hours."
+    },
+    {
+      "id": "suspicious_ssn_job",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "email",
+      "theme": "employment_internship",
+      "educational_note": "SSN + bank harvest under guaranteed pay urgency.",
+      "message": "Remote hiring: send your Social Security number and bank account number today to complete payroll. Guaranteed weekly pay. Act within 24 hours."
+    },
+    {
+      "id": "suspicious_obfusc_v2",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "sms",
+      "theme": "obfuscation_urgency",
+      "educational_note": "Urgency + password/OTP + shortener (credential pressure).",
+      "message": "URGENT Campus IT: Act now within 24 hours. Reply with your password and one-time code or access ends. Confirm http://tinyurl.com/portal-fix"
+    },
+    {
+      "id": "suspicious_impersonate_president",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "email",
+      "theme": "university_impersonation",
+      "educational_note": "Executive office impersonation with gift-card verification fee.",
+      "message": "Office of the President: Confirm enrollment by paying a verification fee with gift cards today. Guaranteed processing. Send codes to this inbox within 24 hours."
+    },
+    {
+      "id": "suspicious_marketplace_urgency",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "chat",
+      "theme": "marketplace",
+      "educational_note": "Marketplace gift cards with explicit same-day urgency language.",
+      "message": "I want your textbooks listed on the campus marketplace. Do not use the site checkout.\nSend gift cards for the full amount now and I will arrange pickup immediately.\nReply with the card codes so we can finish today — act within 24 hours."
+    },
+    {
+      "id": "suspicious_emoji_urgency",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "sms",
+      "theme": "urgency_obfuscation",
+      "educational_note": "Emoji-prefixed urgency with password reply (unicode path).",
+      "message": "🚨 URGENT: Act now within 24 hours and reply with your password to keep your portal open."
     },
     {
       "id": "suspicious_url_ip",
       "expected": "suspicious",
       "mode": "url",
+      "theme": "suspicious_url",
+      "educational_note": "URL-only IP-literal host. Often under-alerts on structure alone — document FN risk.",
       "url": "http://192.0.2.9/login"
     },
     {
       "id": "suspicious_url_shortener",
       "expected": "suspicious",
       "mode": "url",
+      "theme": "suspicious_url",
+      "educational_note": "URL-only known shortener. Structural finding may stay below alert threshold.",
       "url": "http://bit.ly/campus-login-help"
+    },
+    {
+      "id": "suspicious_payment_only_gift",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "chat",
+      "theme": "payment_request",
+      "educational_note": "Gift-card payment without strong urgency — may under-alert; included to document payment_pressure alone.",
+      "message": "Please send gift cards for the full amount and reply with the card codes. Do not use the site checkout."
+    },
+    {
+      "id": "suspicious_credential_quiet",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "email",
+      "theme": "credential_request",
+      "educational_note": "Password request without classic IT impersonation framing — sensitivity check.",
+      "message": "Please reply with your portal password so we can sync your records for the new student system."
+    },
+    {
+      "id": "benign_professor_deadline",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "ambiguous_legitimate",
+      "educational_note": "Real academic deadline language without payment/credential traps.",
+      "message": "Assignment 3 is due Friday at 5pm. Submit on the course LMS. Email me before Thursday if you need clarification."
+    },
+    {
+      "id": "benign_housing_notice",
+      "expected": "benign",
+      "mode": "message",
+      "channel": "email",
+      "theme": "benign_university",
+      "educational_note": "Housing maintenance notice.",
+      "message": "Housing: hot water maintenance tomorrow 9am–noon in Building B. No action needed unless you need temporary shower access — see the RA desk."
+    },
+    {
+      "id": "suspicious_wire_holding",
+      "expected": "suspicious",
+      "mode": "message",
+      "channel": "chat",
+      "theme": "marketplace",
+      "educational_note": "Wire/gift-card holding fee with same-day urgency and avoid-checkout ask.",
+      "message": "I will buy your laptop today. Do not use marketplace checkout. Send gift cards for the holding fee now within 24 hours and reply with the card codes so we can finish today."
     }
   ]
 }

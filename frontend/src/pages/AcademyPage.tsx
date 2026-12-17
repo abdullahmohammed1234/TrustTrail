@@ -45,6 +45,9 @@ export function AcademyPage() {
             >
               {completedCount > 0 ? "Continue learning" : "Begin first challenge"}
             </Link>
+            <Link to="/academy/simulator" className="btn-secondary">
+              Student Safety Simulator
+            </Link>
             <a href="#safety-heading" className="btn-secondary">
               Student safety guide
             </a>
@@ -128,6 +131,23 @@ export function AcademyPage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="panel mt-14 border-emerald/30 p-5 sm:p-6" aria-labelledby="simulator-promo-heading">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald">
+            New · Decision practice
+          </p>
+          <h2 id="simulator-promo-heading" className="mt-2 font-display text-2xl font-bold text-ink">
+            Student Safety Simulator
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-mist">
+            Branching situations — scholarship fees, internship payments, account lockouts,
+            marketplace gift cards, and org impersonation. Choose a response, then get constructive
+            feedback before the next decision stage.
+          </p>
+          <Link to="/academy/simulator" className="btn-primary mt-4 inline-flex">
+            Open simulator
+          </Link>
         </section>
 
         <section className="mt-14" aria-labelledby="challenges-heading">

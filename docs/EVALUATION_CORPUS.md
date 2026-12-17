@@ -2,16 +2,17 @@
 
 **Status:** Internal / illustrative only  
 **Corpus file:** `backend/evaluation/corpus.json`  
-**Runner:** `backend/tests/evaluation/test_evaluation_corpus.py`
+**Runner:** `backend/tests/evaluation/test_evaluation_corpus.py`  
+**Version:** `2026-12-17.1` (P20 expansion)
 
 ## Purpose
 
-Provide a small, documented synthetic set of student-oriented messages and URL structures so contributors can see how the **frozen** detection engine behaves on representative benign and suspicious inputs.
+Provide a documented synthetic set of student-oriented messages and URL structures so contributors can see how the **frozen** detection engine behaves on representative benign and suspicious inputs.
 
 This is **not**:
 
 - an independent security benchmark
-- a claim of real-world detection accuracy
+- a claim of real-world detection accuracy or scam prevalence
 - permission to retune weights or thresholds to improve reported metrics
 
 ## Methodology
@@ -24,41 +25,46 @@ This is **not**:
 4. Compare to the case `expected` label (`benign` | `suspicious`).
 5. Compute TP / FP / TN / FN, plus precision and recall when denominators are non-zero.
 
-## Corpus composition
+Soft regression guards **scale with corpus size** (see test file). They catch catastrophic collapse, not accuracy SLAs.
 
-Includes:
+## Corpus composition (~35 cases)
 
-- Benign campus communications (newsletter, club reminder, office hours)
-- Suspicious student scenarios (account suspension, scholarship fee, internship banking, marketplace gift cards, financial-aid SMS)
-- Suspicious URL structures (IP-literal host, known shortener)
+Themes include:
 
-All content is synthetic. Shortener and IP examples use non-production documentation-style hosts where applicable.
+- Benign university communications
+- Ambiguous legitimate messages (deadlines, IT maintenance, library dues)
+- False-positive-prone payment mentions (dining dollars, roommate Venmo)
+- University impersonation / credential requests
+- Scholarships and advance fees
+- Employment / internships
+- Marketplace / off-platform payments
+- Student org impersonation
+- Urgency / emoji / obfuscation pressure
+- Suspicious URL structures (IP-literal, shortener)
+- Single-signal payment or credential asks (documented under-alert risk)
 
 ## Interpreting results
-
-Run:
 
 ```bash
 cd backend
 .\.venv\Scripts\python -m pytest tests/evaluation/test_evaluation_corpus.py -s
 ```
 
-Printed metrics reflect **this corpus only**. Soft assertion bounds catch catastrophic regressions; they are not accuracy SLAs.
-
 ### Latest recorded run (frozen engine, 2026-12-17)
 
 | Metric | Value |
 |---|---|
-| Cases | 10 |
-| TP / FP / TN / FN | 5 / 0 / 3 / 2 |
+| Cases | 35 |
+| TP / FP / TN / FN | 17 / 0 / 14 / 4 |
 | Precision | 1.000 |
-| Recall | 0.714 |
+| Recall | 0.810 |
 
-The two false negatives are **URL-only** fixtures (`suspicious_url_ip`, `suspicious_url_shortener`). Each still produces findings, but single structural indicators alone land in the **info** severity band (scores 14 and 8) under the frozen weights — below this corpus’s alert threshold. That outcome is documented, not “fixed” by retuning detection.
+URL-only cases and thin single-signal payment/credential messages are intentional under-alert illustrations and must not be “fixed” by retuning detection.
+
+Printed metrics reflect **this corpus only**.
 
 ## Honesty constraints
 
-- Do not invent metrics in docs or submission text.
-- Do not adjust detection weights solely to improve corpus scores.
-- Prefer citing qualitative demos and rule transparency over percentage claims.
-- TrustTrail is demonstrated locally for this competition submission — corpus metrics are not a hosted-service SLA.
+- Do not describe this corpus as representative of real-world scam prevalence.
+- Do not claim production detector accuracy from these numbers.
+- Document false negatives rather than changing scoring to erase them.

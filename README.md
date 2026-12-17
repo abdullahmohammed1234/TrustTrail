@@ -2,7 +2,7 @@
 
 **Don't just detect suspicious messages. Understand the threat.**
 
-TrustTrail is an **explainable, privacy-conscious student safety platform** for university students. It connects **scam investigation**, an **Evidence-to-Impact Trail**, **practical next steps**, and **interactive Academy learning** — without storing private messages, fetching submitted URLs, or claiming confirmed malice.
+TrustTrail is an **explainable, privacy-conscious student safety platform** for university students. It connects **scam investigation**, an **Evidence-to-Impact Trail** / **Manipulation Map**, **practical next steps**, a **Student Safety Simulator**, and **Academy learning** — without storing private messages, fetching submitted URLs, or claiming confirmed malice.
 
 **Primary category:** Cybersecurity & Digital Privacy · **Secondary:** Education & Learning Innovation
 
@@ -12,7 +12,8 @@ TrustTrail is an **explainable, privacy-conscious student safety platform** for 
 |---|---|
 | Opaque score | Evidence quotes from a deterministic API |
 | Stop at “suspicious” | **Evidence-to-Impact:** signal → possible tactic → potential student harm → safer response |
-| No practice loop | Academy **Signal Comparison** (quiz ≠ engine ground truth) |
+| No practice loop | Academy **Signal Comparison** + **Student Safety Simulator** (pedagogy ≠ engine ground truth) |
+| Findings without human stakes | **Manipulation Map** groups evidence → tactic → consequence → action |
 | Often retains or fetches data | No accounts, no DB, no message history, no URL fetch |
 
 **Intended impact:** help students slow down and verify independently. **Demonstrated:** working local product, synthetic scenarios, Academy + safety guide. **Not demonstrated:** measured learning gains, prevented-scam statistics, or real-world accuracy benchmarks.
@@ -36,6 +37,7 @@ Then open http://127.0.0.1:5173/ and follow `docs/DEMO_SCRIPT.md` (~2–3 min). 
 | `/investigate` | Investigation workspace |
 | `/report` | Evidence, **Impact Trail**, Act, Transparency, Learn |
 | `/academy` | Spot-the-Scam + Signal Comparison (session-only) |
+| `/academy/simulator` | Student Safety Simulator (branching decisions, session-only) |
 | `/product` `/how-it-works` `/privacy` `/about` | Product, methodology, privacy, limits |
 
 Results stay in React memory only (`localStorage` / `sessionStorage` unused for submissions). Refresh clears them by design.
@@ -49,7 +51,7 @@ Students are frequent targets of phishing and social-engineering: fake financial
 1. Choose **message** or **URL** mode; paste content or load a synthetic student demo.
 2. Analyze **text/URL structure only** — submitted URLs are **never** visited.
 3. Review evidence, the **Evidence-to-Impact Trail**, Action Center steps, and Transparency limits.
-4. Practice in Academy; compare pedagogical answers with the live engine (engine is not ground truth).
+4. Practice in Academy or the Student Safety Simulator; compare pedagogical answers with the live engine (engine is not ground truth).
 5. Content is analyzed in memory and **not stored**.
 
 ```text
@@ -74,6 +76,8 @@ Local demo only: Vite (:5173) + Flask (:5000). Not publicly deployed.
 - Action Center: contextual next steps from actual findings
 - Detection Transparency Center: checked / found / cannot verify
 - TrustTrail Academy: Spot-the-Scam challenges with **Signal Comparison** (pedagogy vs live engine; engine is not ground truth) + session learning recap + student digital safety guide (session-only progress)
+- **Student Safety Simulator:** branching student scenarios with constructive feedback (session-only; optional live investigate afterward)
+- **Manipulation Map:** relationship view derived from the Evidence-to-Impact Trail (observed vs interpretation labeled)
 - Privacy-first design: no accounts, no database, no message history
 
 ## Architecture overview

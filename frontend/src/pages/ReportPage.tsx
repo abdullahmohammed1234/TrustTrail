@@ -6,10 +6,12 @@ import { AppShell } from "../components/layout/AppShell";
 import { ActionCenter } from "../components/report/ActionCenter";
 import { BeforeYouAct } from "../components/report/BeforeYouAct";
 import { EvidenceImpactTrail } from "../components/report/EvidenceImpactTrail";
+import { ManipulationMap } from "../components/report/ManipulationMap";
 import { ReportTabs, type ReportTabId } from "../components/report/ReportTabs";
 import { TransparencyPanel } from "../components/report/TransparencyPanel";
 import { buildActionCenter } from "../lib/actionCenter";
 import { buildEvidenceImpactTrail } from "../lib/evidenceImpactTrail";
+import { buildManipulationMap } from "../lib/manipulationMap";
 import { severityClass, severityLabel } from "../lib/severity";
 import { useInvestigation } from "../context/InvestigationContext";
 
@@ -28,6 +30,7 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
 
   const action = buildActionCenter(report);
   const impactTrail = buildEvidenceImpactTrail(report);
+  const manipulationMap = buildManipulationMap(impactTrail);
   const topFindings = [...report.findings]
     .sort((a, b) => b.weight - a.weight)
     .slice(0, 3);
@@ -239,7 +242,12 @@ export function ReportPage({ apiOnline, apiVersion }: ReportPageProps) {
           {
             id: "impact",
             label: "Impact Trail",
-            panel: <EvidenceImpactTrail model={impactTrail} />,
+            panel: (
+              <div className="space-y-8">
+                <ManipulationMap model={manipulationMap} />
+                <EvidenceImpactTrail model={impactTrail} />
+              </div>
+            ),
           },
           {
             id: "act",

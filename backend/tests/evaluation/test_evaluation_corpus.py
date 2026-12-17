@@ -90,9 +90,12 @@ def test_evaluation_corpus_runs_and_reports_metrics(corpus, capsys):
             f"findings={row['findings']}"
         )
 
-    # Soft regression guards: corpus should remain mostly separable without
-    # claiming production accuracy. Fail only on catastrophic collapse.
-    assert tp >= 5, "expected majority of suspicious cases to alert"
-    assert tn >= 2, "expected majority of benign cases to stay non-alert"
-    assert fn <= 2, "too many false negatives on curated suspicious fixtures"
-    assert fp <= 1, "too many false positives on curated benign fixtures"
+    # Soft regression guards scale with corpus size. They catch catastrophic
+    # collapse without claiming production accuracy. Documented single-signal /
+    # URL-only under-alerts may appear as FN and are expected in the expanded set.
+    suspicious_n = sum(1 for c in corpus["cases"] if c["expected"] == "suspicious")
+    benign_n = len(rows) - suspicious_n
+    assert tp >= max(5, int(0.60 * suspicious_n)), "too few alerts on curated suspicious fixtures"
+    assert tn >= max(2, int(0.70 * benign_n)), "too few non-alerts on curated benign fixtures"
+    assert fn <= max(2, int(0.35 * suspicious_n) + 1), "too many false negatives for corpus size"
+    assert fp <= max(1, int(0.15 * benign_n) + 1), "too many false positives for corpus size"
