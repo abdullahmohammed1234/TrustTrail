@@ -24,19 +24,6 @@ TrustTrail is a **student-focused cybersecurity investigation and education plat
 
 ---
 
-## Judge quick start
-
-```powershell
-.\Start-Demo.ps1
-.\Check-DemoHealth.ps1
-```
-
-Then open http://127.0.0.1:5173/.
-
-- **Demo narration:** `docs/FINAL_DEMO_SCRIPT.md` (~2–3 min) · recording checklist: `docs/FINAL_DEMO_RECORDING_CHECKLIST.md`
-- **Screenshots:** `submission-assets/` (`01`–`12`, captured from the live local app)
-- **Video:** not claimed unless a separate recording is attached to the submission form
-
 ## Product experience
 
 | Route | Purpose |
@@ -48,7 +35,7 @@ Then open http://127.0.0.1:5173/.
 | `/academy/simulator` | Student Safety Simulator (branching decisions, session-only) |
 | `/product` `/how-it-works` `/privacy` `/about` | Product, methodology, privacy, limits |
 
-Results stay in React memory only (`localStorage` / `sessionStorage` unused for submissions). Refresh clears them by design.
+Results stay in React memory only. Refresh clears them by design.
 
 ## The problem
 
@@ -109,27 +96,13 @@ Detection rules are pure functions. Findings require evidence. Invalid highlight
 
 No authentication, database, AI/LLM detector, or live threat-intelligence API.
 
-## Honest limitations
-
-- Scores are **heuristic**, not probabilities and not malware verdicts.
-- There is **no live threat-intelligence** or blocklist lookup.
-- TrustTrail **does not fetch or detonate** submitted URLs.
-- Lookalike-domain detection is **best-effort** against a small static brand list.
-- Rate limiting is **process-local** (approximate under multiple workers). Prefer one worker for demos.
-- A low score does **not** mean content is safe.
-- An illustrative evaluation corpus exists for regression visibility — **not** a claim of real-world accuracy.
-
-## Local demonstration (recommended)
-
-TrustTrail is intended to be **run and demonstrated locally**. There is no public hosted URL for this submission.
-
-### Prerequisites
+## Prerequisites
 
 - Python 3.11+ recommended
 - Node.js 20+ and npm recommended
 - Windows PowerShell for the helper scripts (manual startup works cross-platform)
 
-### One-time setup
+## One-time setup
 
 ```powershell
 cd backend
@@ -141,7 +114,7 @@ npm install
 cd ..
 ```
 
-### Start demo (Windows)
+## Start demo (Windows)
 
 ```powershell
 .\Start-Demo.ps1
@@ -151,9 +124,7 @@ cd ..
 - UI: http://127.0.0.1:5173  
 - API health: http://127.0.0.1:5000/api/health  
 
-Full guide: `docs/LOCAL_DEMO.md`. Spoken demo: `docs/DEMO_SCRIPT.md`.
-
-### Manual startup
+## Manual startup
 
 ```bash
 # Backend
@@ -188,16 +159,12 @@ npm run dev -- --host 127.0.0.1 --port 5173
 | `TRUST_PROXY_HEADERS` | Use `X-Forwarded-For` only behind a trusted proxy |
 | `MAX_MESSAGE_CHARS` / `MAX_URL_CHARS` / `MAX_CONTENT_LENGTH` | Input limits |
 
-See `docs/DEPLOYMENT_NOTES.md` for optional self-host env details. This submission does **not** claim a public hosted instance.
-
 ## API overview
 
 | Method | Path | Purpose |
 |---|---|---|
 | `GET` | `/api/health` | Liveness / version |
 | `POST` | `/api/investigate` | Stateless investigation |
-
-Full contract: `docs/API_CONTRACT.md`.
 
 ## Privacy and security approach
 
@@ -208,9 +175,7 @@ Full contract: `docs/API_CONTRACT.md`.
 - Production CORS rejects empty lists and wildcard `*`
 - Frontend does not persist submissions in `localStorage` / `sessionStorage`
 
-Details: `docs/P3_SECURITY_REVIEW.md`, `docs/P11_SECURITY_PRIVACY_REVIEW.md`, `docs/P12_VERIFICATION_REPORT.md`, and `/privacy` in the app.
-
-### TrustTrail Signal Comparison
+## TrustTrail Signal Comparison
 
 Academy challenges ask learners to spot indicators **before** results. Submit runs the real investigation API on the same synthetic message, then compares:
 
@@ -219,7 +184,7 @@ Academy challenges ask learners to spot indicators **before** results. Submit ru
 
 Overlap is informational only. The engine is **not** ground truth for the quiz. API failure keeps educational feedback and does **not** invent engine results.
 
-### Evidence-to-Impact Trail & Manipulation Map
+## Evidence-to-Impact Trail & Manipulation Map
 
 Report **Impact** tab maps each returned finding to an educational trail: observed signal → possible manipulation → potential student impact → safer response. The **Manipulation Map** groups related findings into relationship clusters. Interpretations are cautious and separate from the Action Center checklist.
 
@@ -247,28 +212,6 @@ npm test
 npm run build
 npm run test:e2e
 ```
-
-## Documentation map
-
-| Doc | Contents |
-|---|---|
-| `docs/PRODUCT_REQUIREMENTS.md` | Product scope and acceptance |
-| `docs/SYSTEM_ARCHITECTURE.md` | System design |
-| `docs/DETECTION_ENGINE.md` | Rules and scoring |
-| `docs/API_CONTRACT.md` | Wire schemas |
-| `docs/EVALUATION_CORPUS.md` | Illustrative corpus methodology |
-| `docs/LOCAL_DEMO.md` | Local startup, health check, video checklist |
-| `docs/FINAL_DEMO_SCRIPT.md` | Final 2–3 min judge narration |
-| `docs/FINAL_DEMO_RECORDING_CHECKLIST.md` | Recording checklist (video not claimed) |
-| `docs/DEMO_SCRIPT.md` | Legacy demo script pointer |
-| `docs/HACKATHON_SUBMISSION.md` | Draft submission copy |
-| `docs/P21_FINAL_COMPETITION_READINESS.md` | Final readiness report |
-| `docs/P13_ORIGINALITY_AUDIT.md` | Originality / Evidence-to-Impact |
-| `docs/P14_EDUCATION_AND_IMPACT_AUDIT.md` | Education + evaluation plan |
-| `docs/P15_PRESENTATION_AUDIT.md` | Presentation notes |
-| `docs/P16_FINAL_VERIFICATION.md` | Final verification |
-| `docs/DEPLOYMENT_NOTES.md` | Env notes (optional self-host) |
-| `submission-assets/` | Screenshots for evaluation |
 
 ## License / authorship
 
