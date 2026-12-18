@@ -22,6 +22,8 @@ backend/.venv/
 # Local demo launcher logs
 demo-backend.log
 demo-frontend.log
+demo-logs/
+docs/
 
 # Ephemeral audit tooling (P12)
 .tmp-pip-audit/

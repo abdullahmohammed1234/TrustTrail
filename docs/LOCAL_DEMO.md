@@ -48,6 +48,9 @@ Expected URLs:
 
 Press **Enter** (or Ctrl+C) in that terminal to stop both processes.
 
+Launcher logs (separate stdout/stderr per process) are written under `demo-logs\`:
+`backend.stdout.log`, `backend.stderr.log`, `frontend.stdout.log`, `frontend.stderr.log`.
+
 If ports `5000` or `5173` are already in use, either stop those processes or skip the launcher and run `.\Check-DemoHealth.ps1` against the existing servers.
 
 ### Manual alternative

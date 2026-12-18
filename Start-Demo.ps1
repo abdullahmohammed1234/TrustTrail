@@ -137,17 +137,67 @@ if (Test-TcpOpen $UiHost $UiPort) {
   exit 1
 }
 
-Write-Step "Starting Flask backend"
-$backendLog = Join-Path $Root "demo-backend.log"
-$frontendLog = Join-Path $Root "demo-frontend.log"
-Remove-Item $backendLog, $frontendLog -ErrorAction SilentlyContinue
+Write-Step "Preparing demo log directory"
+# PowerShell Start-Process rejects RedirectStandardOutput and RedirectStandardError
+# pointing at the same file. Keep separate stdout/stderr logs per process.
+$LogDirectory = Join-Path $Root "demo-logs"
+if (-not (Test-Path $LogDirectory)) {
+  New-Item -ItemType Directory -Path $LogDirectory | Out-Null
+}
+$backendStdoutLog = Join-Path $LogDirectory "backend.stdout.log"
+$backendStderrLog = Join-Path $LogDirectory "backend.stderr.log"
+$frontendStdoutLog = Join-Path $LogDirectory "frontend.stdout.log"
+$frontendStderrLog = Join-Path $LogDirectory "frontend.stderr.log"
+Remove-Item $backendStdoutLog, $backendStderrLog, $frontendStdoutLog, $frontendStderrLog -ErrorAction SilentlyContinue
 
+function Write-LogTail([string]$Label, [string]$Path, [int]$Lines = 20) {
+  Write-Host "  $Label : $Path"
+  if (-not (Test-Path $Path)) {
+    Write-Host "    (file not created)"
+    return
+  }
+  try {
+    $tail = Get-Content -Path $Path -Tail $Lines -ErrorAction Stop
+    if ($null -eq $tail -or @($tail).Count -eq 0) {
+      Write-Host "    (empty)"
+      return
+    }
+    foreach ($line in @($tail)) {
+      Write-Host "    $line"
+    }
+  } catch {
+    Write-Host "    (unable to read: $($_.Exception.Message))"
+  }
+}
+
+function Show-DemoDiagnostics([string]$Reason) {
+  Write-Fail $Reason
+  if ($null -ne $backend) {
+    Write-Host ("  Backend PID: {0} HasExited={1}" -f $backend.Id, $backend.HasExited)
+  } else {
+    Write-Host "  Backend process: not started"
+  }
+  if ($null -ne $frontend) {
+    Write-Host ("  Frontend PID: {0} HasExited={1}" -f $frontend.Id, $frontend.HasExited)
+  } else {
+    Write-Host "  Frontend process: not started"
+  }
+  Write-LogTail "Backend stdout" $backendStdoutLog
+  Write-LogTail "Backend stderr" $backendStderrLog
+  Write-LogTail "Frontend stdout" $frontendStdoutLog
+  Write-LogTail "Frontend stderr" $frontendStderrLog
+}
+
+$backend = $null
+$frontend = $null
+
+Write-Step "Starting Flask backend"
 $backend = Start-Process `
   -FilePath $VenvPython `
   -ArgumentList "wsgi.py" `
   -WorkingDirectory $BackendDir `
-  -RedirectStandardOutput $backendLog `
-  -RedirectStandardError $backendLog `
+  -RedirectStandardOutput $backendStdoutLog `
+  -RedirectStandardError $backendStderrLog `
   -PassThru `
   -WindowStyle Hidden
 
@@ -156,8 +206,8 @@ $frontend = Start-Process `
   -FilePath "cmd.exe" `
   -ArgumentList @("/c", "npm run dev -- --host $UiHost --port $UiPort") `
   -WorkingDirectory $FrontendDir `
-  -RedirectStandardOutput $frontendLog `
-  -RedirectStandardError $frontendLog `
+  -RedirectStandardOutput $frontendStdoutLog `
+  -RedirectStandardError $frontendStderrLog `
   -PassThru `
   -WindowStyle Hidden
 
@@ -189,12 +239,12 @@ $deadline = (Get-Date).AddSeconds(45)
 Write-Step "Waiting for servers"
 while ((Get-Date) -lt $deadline) {
   if ($backend.HasExited) {
-    Write-Fail "Backend exited early. See $backendLog"
+    Show-DemoDiagnostics "Backend exited early (PID $($backend.Id))."
     Stop-DemoProcesses
     exit 1
   }
   if ($frontend.HasExited) {
-    Write-Fail "Frontend exited early. See $frontendLog"
+    Show-DemoDiagnostics "Frontend exited early (PID $($frontend.Id))."
     Stop-DemoProcesses
     exit 1
   }
@@ -215,9 +265,7 @@ while ((Get-Date) -lt $deadline) {
 }
 
 if (-not $readyApi -or -not $readyUi) {
-  Write-Fail "Timed out waiting for servers (API ready=$readyApi, UI ready=$readyUi)."
-  Write-Host "  Backend log:  $backendLog"
-  Write-Host "  Frontend log: $frontendLog"
+  Show-DemoDiagnostics "Timed out waiting for servers (API ready=$readyApi, UI ready=$readyUi)."
   Stop-DemoProcesses
   exit 1
 }
@@ -226,7 +274,9 @@ Write-Host ""
 Write-Host "TrustTrail is ready for local demo" -ForegroundColor Green
 Write-Host "  Frontend: $UiUrl"
 Write-Host "  Backend:  $ApiUrl/api/health"
-Write-Host "  Logs:     $backendLog | $frontendLog"
+Write-Host "  Logs:     $LogDirectory"
+Write-Host "            backend.stdout.log / backend.stderr.log"
+Write-Host "            frontend.stdout.log / frontend.stderr.log"
 Write-Host ""
 Write-Host "Optional pre-demo check:"
 Write-Host "  .\Check-DemoHealth.ps1"
